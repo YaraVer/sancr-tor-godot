@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "missions": [
+    {
+      "id": "sancr-tor",
+      "file": "sancr-tor.json",
+      "title": "Крипты Санкр-Тор",
+      "subtitle": "Поход за Зерексом Илийским",
+      "kind": "main",
+      "order": 1,
+      "available": true
+    }
+  ]
+}

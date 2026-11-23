@@ -1,0 +1,27 @@
+{
+  "name": "sancr-tor-godot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Крипты Санкр-Тор — desktop narrative RPG prototype on Godot 4 + GodotJS/TypeScript",
+  "scripts": {
+    "build": "godot-ts build",
+    "watch": "godot-ts watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "editor": "node scripts/open-editor.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "check": "npm run test && npm run build && npm run smoke"
+  },
+  "devDependencies": {
+    "@godot-js/godot-ts": "^0.0.8",
+    "@types/node": "^22.7.3",
+    "typescript": "5.8.3",
+    "vitest": "^3.0.1"
+  },
+  "godot-ts": {
+    "src": ".",
+    "out": "./.godot/GodotJS",
+    "minifyClasses": false
+  }
+}

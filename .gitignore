@@ -1,0 +1,29 @@
+# Godot 4+
+.godot/
+.import/
+export.cfg
+export_presets.cfg
+
+# GodotJS output
+generated/
+typings/gdscript/
+typings/godot*.gen.d.ts
+*.bundle.js
+
+# Node
+node_modules/
+dist/
+
+# Local data / secrets
+.env
+.env.*
+local-data/
+results/
+*.local.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.tsbuildinfo

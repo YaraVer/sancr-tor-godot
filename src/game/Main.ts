@@ -1,0 +1,269 @@
+import { Control, InputEvent, OS } from "godot";
+import type { MissionSession } from "../core/types";
+import { buildMissionResult } from "../core/endings";
+import { applyChoice, createSession } from "../core/choices";
+import { loadGameData, type GameData } from "../platform/data";
+import { GodotStore } from "../platform/godotStore";
+import { createBackdrop, type BackdropHandle } from "./backdrop";
+import {
+  buildAbout,
+  buildDebrief,
+  buildError,
+  buildMenu,
+  buildMission,
+  type AppContext,
+  type ScreenHandle,
+} from "./screens";
+
+const KEY_ESCAPE = 4194305;
+const KEY_ENTER = 4194309;
+const KEY_KP_ENTER = 4194310;
+const KEY_SPACE = 32;
+
+/**
+ * Корневой контроллер настольной версии.
+ * Держит данные, фон, текущий экран и локальное хранилище.
+ */
+export default class Main extends Control {
+  private data!: GameData;
+  private readonly store = new GodotStore();
+  private backdrop!: BackdropHandle;
+  private host!: Control;
+  private current: ScreenHandle | null = null;
+  private pending: ScreenHandle | null = null;
+  private context!: AppContext;
+  private readonly recordedSessions = new Set<string>();
+  private shotMode = false;
+  private shotStage = 0;
+  private shotTimer = 0;
+
+  _ready(): void {
+    this.set_anchors_and_offsets_preset(15);
+    this.mouse_filter = 2;
+
+    this.backdrop = createBackdrop();
+    this.add_child(this.backdrop.node);
+
+    this.host = new Control();
+    this.host.set_anchors_and_offsets_preset(15);
+    this.host.mouse_filter = 2;
+    this.add_child(this.host);
+
+    const result = loadGameData();
+    if (!result.data) {
+      this.swap(buildError(result.errors));
+      console.error("Не удалось загрузить данные:", result.errors.join("; "));
+      return;
+    }
+
+    this.data = result.data;
+    this.context = this.buildContext();
+
+    const rawArgs = OS.get_cmdline_user_args();
+    const tourMode = rawArgs.has("--tour");
+    const shotMode = rawArgs.has("--shot");
+    if (tourMode) {
+      this.runTour();
+      return;
+    }
+
+    this.showMenu();
+    if (shotMode) {
+      this.shotMode = true;
+      console.log("[sancr] screenshots dir:", OS.get_user_data_dir());
+    }
+  }
+
+  _process(delta: number): void {
+    if (this.pending) {
+      const next = this.pending;
+      this.pending = null;
+      this.applySwap(next);
+    }
+    this.backdrop.tick(delta);
+    this.current?.tick?.(delta);
+    if (this.shotMode) this.stepScreenshots(delta);
+  }
+
+  /** Проверка, что все экраны собираются и вся история проходима. */
+  private runTour(): void {
+    const missionId = this.context.firstMissionId;
+    const mission = this.data.missions[missionId];
+    let session = createSession(mission);
+    for (const episode of mission.episodes) {
+      session = applyChoice(session, mission, episode, episode.choice.options[0]).session;
+    }
+    const result = buildMissionResult(session, this.data.endings);
+    console.log(
+      `[tour] mission=${mission.id} episodes=${mission.episodes.length} ending=${result.endingId} index=${result.reactionIndex} losses=${result.losses.length}`,
+    );
+
+    const screens: ScreenHandle[] = [
+      buildMenu(this.context),
+      buildMission(this.context, missionId),
+      buildDebrief(this.context, session),
+      buildAbout(this.context),
+      buildError(["tour"]),
+    ];
+    for (const screen of screens) {
+      this.host.add_child(screen.node);
+      const children = screen.node.get_child_count();
+      console.log(`[tour] screen built: children=${children}`);
+      this.host.remove_child(screen.node);
+      screen.node.queue_free();
+    }
+
+    this.runMissionFlow(missionId);
+    console.log("[tour] TOUR OK");
+    this.get_tree().quit();
+  }
+
+  /** Полное прохождение миссии через те же обработчики, что и у игрока. */
+  private runMissionFlow(missionId: string): void {
+    const handle = buildMission(this.context, missionId);
+    this.host.add_child(handle.node);
+    this.current = handle;
+
+    let steps = 0;
+    let choices = 0;
+    while (steps < 2000) {
+      steps += 1;
+      if (this.pending) {
+        const next = this.pending;
+        this.pending = null;
+        this.applySwap(next);
+        break;
+      }
+      if (handle.debugPhase?.() === "choice") {
+        choices += 1;
+        handle.debugChooseFirst?.();
+        continue;
+      }
+      handle.advance?.();
+    }
+
+    console.log(`[tour] flow steps=${steps} choices=${choices} runs=${this.store.readRuns().length}`);
+  }
+
+  private stepScreenshots(delta: number): void {
+    this.shotTimer += delta;
+    if (this.shotTimer < 1.2) return;
+    this.shotTimer = 0;
+
+    if (this.shotStage === 0) {
+      this.saveShot("shot_menu.png");
+      this.showMission(this.context.firstMissionId);
+      this.shotStage = 1;
+      return;
+    }
+    if (this.shotStage === 1) {
+      this.current?.advance?.();
+      this.current?.advance?.();
+      this.saveShot("shot_mission.png");
+      this.showDebrief(this.sampleSession());
+      this.shotStage = 2;
+      return;
+    }
+    if (this.shotStage === 2) {
+      this.saveShot("shot_debrief.png");
+      this.swap(buildAbout(this.context));
+      this.shotStage = 3;
+      return;
+    }
+    this.saveShot("shot_about.png");
+    this.get_tree().quit();
+  }
+
+  private sampleSession(): MissionSession {
+    const mission = this.data.missions[this.context.firstMissionId];
+    let session = createSession(mission);
+    for (const episode of mission.episodes) {
+      session = applyChoice(session, mission, episode, episode.choice.options[0]).session;
+    }
+    return session;
+  }
+
+  private saveShot(name: string): void {
+    const image = this.get_viewport().get_texture().get_image();
+    const path = `${OS.get_user_data_dir()}/${name}`;
+    const error = image.save_png(path);
+    console.log(`[shot] ${name} -> ${path} (err=${error})`);
+  }
+
+  private buildContext(): AppContext {
+    const first = this.data.missionIndex.missions.find((entry) => entry.available && this.data.missions[entry.id]);
+    return {
+      ui: this.data.ui,
+      characters: this.data.characters,
+      endings: this.data.endings,
+      missions: this.data.missions,
+      store: this.store,
+      backdrop: this.backdrop,
+      firstMissionId: first ? first.id : "",
+      showMenu: () => this.showMenu(),
+      showMission: (missionId: string) => this.showMission(missionId),
+      showDebrief: (session: MissionSession) => this.showDebrief(session),
+      showAbout: () => this.swap(buildAbout(this.context)),
+      quit: () => this.quit(),
+    };
+  }
+
+  private swap(screen: ScreenHandle): void {
+    this.pending = screen;
+  }
+
+  private applySwap(screen: ScreenHandle): void {
+    if (this.current) {
+      this.current.node.queue_free();
+    }
+    this.current = screen;
+    this.host.add_child(screen.node);
+  }
+
+  private showMenu(): void {
+    if (!this.context) return;
+    this.swap(buildMenu(this.context));
+  }
+
+  private showMission(missionId: string): void {
+    if (!this.context || !this.data.missions[missionId]) return;
+    this.swap(buildMission(this.context, missionId));
+  }
+
+  private showDebrief(session: MissionSession): void {
+    if (!this.context) return;
+    if (!this.recordedSessions.has(session.id)) {
+      this.recordedSessions.add(session.id);
+      const result = buildMissionResult(session, this.data.endings);
+      this.store.appendRun({
+        sessionId: session.id,
+        missionId: session.missionId,
+        startedAt: session.startedAt,
+        endedAt: new Date().toISOString(),
+        endingId: result.endingId,
+        endingTitle: result.endingTitle,
+        reactionIndex: result.reactionIndex,
+        dominantTone: result.dominantTone,
+      });
+    }
+    this.swap(buildDebrief(this.context, session));
+  }
+
+  private quit(): void {
+    this.get_tree().quit();
+  }
+
+  _unhandled_input(event: InputEvent): void {
+    const key = (event as unknown as { keycode?: number }).keycode;
+    const pressed = (event as unknown as { pressed?: boolean }).pressed;
+    if (!key || !pressed || !this.current) return;
+
+    if (key === KEY_ESCAPE) {
+      this.current.back?.();
+      return;
+    }
+    if (key === KEY_SPACE || key === KEY_ENTER || key === KEY_KP_ENTER) {
+      this.current.advance?.();
+    }
+  }
+}

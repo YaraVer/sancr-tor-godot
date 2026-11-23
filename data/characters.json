@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "characters": [
+    {
+      "id": "celestina",
+      "name": "Селестина",
+      "shortName": "Селестина",
+      "role": "Паладин, командир отряда «Кинжал»",
+      "figure": "tall",
+      "palette": {
+        "cloak": "#2f4a5a",
+        "cloth": "#8fa3b0",
+        "skin": "#d8b9a0",
+        "hair": "#c9b18a",
+        "accent": "#e8b45a",
+        "metal": "#b9c4cc"
+      }
+    },
+    {
+      "id": "tan",
+      "name": "Тан «Громовая Наковальня»",
+      "shortName": "Тан",
+      "role": "Гном-хирдман, щит отряда",
+      "figure": "broad",
+      "palette": {
+        "cloak": "#4a3328",
+        "cloth": "#8a5c3c",
+        "skin": "#c99a74",
+        "hair": "#d9c9a8",
+        "accent": "#c46a3a",
+        "metal": "#8f9298"
+      }
+    },
+    {
+      "id": "hirdmen",
+      "name": "Хирдмены",
+      "shortName": "Хирд",
+      "role": "Четверо гномов со щитами",
+      "figure": "small",
+      "palette": {
+        "cloak": "#333a42",
+        "cloth": "#6d7682",
+        "skin": "#c99a74",
+        "hair": "#b9a888",
+        "accent": "#7d9ab0",
+        "metal": "#a8b0b8"
+      }
+    },
+    {
+      "id": "pyrok",
+      "name": "Пирокар",
+      "shortName": "Пирокар",
+      "role": "Маг огня",
+      "figure": "hooded",
+      "palette": {
+        "cloak": "#4a2420",
+        "cloth": "#a84a28",
+        "skin": "#d0a888",
+        "hair": "#7a3a28",
+        "accent": "#ff8a3c",
+        "metal": "#c0a070"
+      }
+    },
+    {
+      "id": "bronn",
+      "name": "Бронн",
+      "shortName": "Бронн",
+      "role": "Жрец с хрустальным посохом",
+      "figure": "hooded",
+      "palette": {
+        "cloak": "#cfc8b8",
+        "cloth": "#e4dcc8",
+        "skin": "#c8a888",
+        "hair": "#d8d0c0",
+        "accent": "#9fc8d8",
+        "metal": "#c8c0a8"
+      }
+    },
+    {
+      "id": "helga",
+      "name": "Хельга",
+      "shortName": "Хельга",
+      "role": "Жрица, рунная секира и лунница",
+      "figure": "armored",
+      "palette": {
+        "cloak": "#2e3a33",
+        "cloth": "#7a8a7a",
+        "skin": "#d0b090",
+        "hair": "#a87848",
+        "accent": "#a8c8b8",
+        "metal": "#9aa8a0"
+      }
+    },
+    {
+      "id": "lars",
+      "name": "Ларс",
+      "shortName": "Ларс",
+      "role": "Гвардеец с алебардой и арбалетом",
+      "figure": "armored",
+      "palette": {
+        "cloak": "#33404a",
+        "cloth": "#6a7a86",
+        "skin": "#c8a888",
+        "hair": "#8a6a48",
+        "accent": "#7aa0b8",
+        "metal": "#a8b4bc"
+      }
+    },
+    {
+      "id": "zereks",
+      "name": "Зерекс Илийский",
+      "shortName": "Зерекс",
+      "role": "Некромант",
+      "figure": "tall",
+      "palette": {
+        "cloak": "#1a1a22",
+        "cloth": "#3a3040",
+        "skin": "#d8c8b0",
+        "hair": "#2a2a30",
+        "accent": "#7ad0a0",
+        "metal": "#6a5a5a"
+      }
+    },
+    {
+      "id": "pale-guard",
+      "name": "Бледный Страж",
+      "shortName": "Страж",
+      "role": "Поднятая стража крипты",
+      "figure": "wraith",
+      "palette": {
+        "cloak": "#26323c",
+        "cloth": "#4a5a66",
+        "skin": "#c8d8e0",
+        "hair": "#8aa8b8",
+        "accent": "#8ad0ff",
+        "metal": "#7a8a94"
+      }
+    }
+  ]
+}
