@@ -105,6 +105,10 @@ export interface Episode {
   mood?: string;
   beats: Beat[];
   choice: Choice;
+  /** Ключ проверки d20 из data/checks.json (если есть). */
+  check?: string;
+  /** Ключ боя из data/combat.json (если есть). */
+  encounter?: string;
 }
 
 export interface Mission {
@@ -208,4 +212,52 @@ export interface UiStrings {
   about: Record<string, string>;
   common: Record<string, string>;
   [section: string]: unknown;
+}
+
+/* ------------------------------------------------------------------ */
+/* Механики из prototype.html: проверки, карта, бой                    */
+/* (без PSS и без опросников — в этой версии их нет)                   */
+/* ------------------------------------------------------------------ */
+
+export interface CheckSpec {
+  id: string;
+  episode: string;
+  label: string;
+  mod: number;
+  dc: number;
+  onSuccess: { effects: Record<string, number>; flags: string[] };
+  onFailure: { effects: Record<string, number>; flags: string[] };
+}
+
+export interface ChecksData {
+  version: number;
+  checks: CheckSpec[];
+}
+
+export interface WorldMarker {
+  episode: string;
+  x: number;
+  y: number;
+}
+
+export interface WorldZone {
+  id: string;
+  name: string;
+  order: number;
+  palette: { floor: string; wall: string; marker: string };
+  map: string[];
+  spawn: { x: number; y: number };
+  markers: WorldMarker[];
+}
+
+export interface WorldData {
+  version: number;
+  zones: WorldZone[];
+}
+
+export interface GameEvent {
+  t: string;
+  sessionId: string;
+  event: string;
+  detail?: Record<string, unknown>;
 }

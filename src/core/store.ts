@@ -1,4 +1,4 @@
-import type { ChoiceRecord, ChoiceTag } from "./types";
+import type { ChoiceRecord, ChoiceTag, GameEvent } from "./types";
 
 /**
  * Итог прохождения. Хранится локально, нужен только самой игре
@@ -23,17 +23,25 @@ export interface RunSummary {
  */
 export interface LocalStore {
   appendChoice(record: ChoiceRecord): void;
+  appendEvent(event: GameEvent): void;
   appendRun(summary: RunSummary): void;
   readRuns(): RunSummary[];
+  readEvents(): GameEvent[];
+  exportLog(): string;
   describeLocation(): string;
 }
 
 export class MemoryStore implements LocalStore {
   readonly choices: ChoiceRecord[] = [];
+  readonly events: GameEvent[] = [];
   readonly runs: RunSummary[] = [];
 
   appendChoice(record: ChoiceRecord): void {
     this.choices.push(record);
+  }
+
+  appendEvent(event: GameEvent): void {
+    this.events.push(event);
   }
 
   appendRun(summary: RunSummary): void {
@@ -42,6 +50,14 @@ export class MemoryStore implements LocalStore {
 
   readRuns(): RunSummary[] {
     return [...this.runs];
+  }
+
+  readEvents(): GameEvent[] {
+    return [...this.events];
+  }
+
+  exportLog(): string {
+    return [...this.choices, ...this.events].map((entry) => JSON.stringify(entry)).join("\n");
   }
 
   describeLocation(): string {

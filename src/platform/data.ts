@@ -1,10 +1,13 @@
 import { FileAccess } from "godot";
+import type { BattleDef, UnitDef } from "../core/combat";
 import type {
   CharactersData,
+  ChecksData,
   EndingsData,
   Mission,
   MissionIndex,
   UiStrings,
+  WorldData,
 } from "../core/types";
 import {
   validateCharacters,
@@ -14,12 +17,21 @@ import {
   type ValidationIssue,
 } from "../core/mission";
 
+export interface CombatData {
+  version: number;
+  units: Record<string, UnitDef>;
+  battles: BattleDef[];
+}
+
 export interface GameData {
   ui: UiStrings;
   characters: CharactersData;
   missionIndex: MissionIndex;
   missions: Record<string, Mission>;
   endings: EndingsData;
+  checks: ChecksData;
+  world: WorldData;
+  combat: CombatData;
 }
 
 export interface LoadResult {
@@ -52,10 +64,18 @@ export function loadGameData(): LoadResult {
     const characters = loadJson<CharactersData>("res://data/characters.json");
     const missionIndex = loadJson<MissionIndex>("res://data/missions/index.json");
     const endings = loadJson<EndingsData>("res://data/endings.json");
+    const checks = loadJson<ChecksData>("res://data/checks.json");
+    const world = loadJson<WorldData>("res://data/world.json");
+    const combat = loadJson<CombatData>("res://data/combat.json");
 
     errors.push(...formatIssues("characters", validateCharacters(characters)));
     errors.push(...formatIssues("missions/index", validateMissionIndex(missionIndex)));
     errors.push(...formatIssues("endings", validateEndings(endings)));
+
+    if (!Array.isArray(checks.checks)) errors.push("checks: проверки должны быть массивом");
+    if (!Array.isArray(world.zones) || world.zones.length === 0) errors.push("world: нет зон");
+    if (!Array.isArray(combat.battles) || combat.battles.length === 0) errors.push("combat: нет боёв");
+    if (!combat.units || typeof combat.units !== "object") errors.push("combat: нет таблицы юнитов");
 
     const missions: Record<string, Mission> = {};
     for (const entry of missionIndex.missions) {
@@ -75,7 +95,7 @@ export function loadGameData(): LoadResult {
     if (errors.length > 0) return { errors };
     return {
       errors: [],
-      data: { ui, characters, missionIndex, missions, endings },
+      data: { ui, characters, missionIndex, missions, endings, checks, world, combat },
     };
   } catch (error) {
     return { errors: [...errors, String(error)] };

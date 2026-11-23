@@ -1,5 +1,5 @@
 import { FileAccess } from "godot";
-import type { ChoiceRecord } from "../core/types";
+import type { ChoiceRecord, GameEvent } from "../core/types";
 import type { LocalStore, RunSummary } from "../core/store";
 
 /**
@@ -8,34 +8,54 @@ import type { LocalStore, RunSummary } from "../core/store";
  */
 export class GodotStore implements LocalStore {
   private readonly choicesPath = "user://choice_log.jsonl";
+  private readonly eventsPath = "user://event_log.jsonl";
   private readonly runsPath = "user://runs.jsonl";
 
   appendChoice(record: ChoiceRecord): void {
     this.appendLine(this.choicesPath, JSON.stringify(record));
   }
 
+  appendEvent(event: GameEvent): void {
+    this.appendLine(this.eventsPath, JSON.stringify(event));
+  }
+
   appendRun(summary: RunSummary): void {
     this.appendLine(this.runsPath, JSON.stringify(summary));
   }
 
+  readEvents(): GameEvent[] {
+    return this.readLines<GameEvent>(this.eventsPath);
+  }
+
+  exportLog(): string {
+    return [this.readText(this.choicesPath), this.readText(this.eventsPath)]
+      .filter((text) => text.length > 0)
+      .join("")
+      .trimEnd();
+  }
+
   readRuns(): RunSummary[] {
-    const raw = this.readText(this.runsPath);
-    if (!raw) return [];
-    const runs: RunSummary[] = [];
-    for (const line of raw.split("\n")) {
-      const trimmed = line.trim();
-      if (!trimmed) continue;
-      try {
-        runs.push(JSON.parse(trimmed) as RunSummary);
-      } catch {
-        // Повреждённую строку просто пропускаем: журнал не должен ломать игру.
-      }
-    }
-    return runs;
+    return this.readLines<RunSummary>(this.runsPath);
   }
 
   describeLocation(): string {
     return "user://";
+  }
+
+  private readLines<T>(path: string): T[] {
+    const raw = this.readText(path);
+    if (!raw) return [];
+    const items: T[] = [];
+    for (const line of raw.split("\n")) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      try {
+        items.push(JSON.parse(trimmed) as T);
+      } catch {
+        // Повреждённую строку просто пропускаем: журнал не должен ломать игру.
+      }
+    }
+    return items;
   }
 
   private readText(path: string): string {

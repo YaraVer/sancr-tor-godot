@@ -11,6 +11,7 @@ import {
   buildError,
   buildMenu,
   buildMission,
+  buildMapScreen,
   type AppContext,
   type ScreenHandle,
 } from "./screens";
@@ -100,6 +101,7 @@ export default class Main extends Control {
 
     const screens: ScreenHandle[] = [
       buildMenu(this.context),
+      buildMapScreen(this.context),
       buildMission(this.context, missionId),
       buildDebrief(this.context, session),
       buildAbout(this.context),
@@ -160,14 +162,34 @@ export default class Main extends Control {
       this.current?.advance?.();
       this.current?.advance?.();
       this.saveShot("shot_mission.png");
-      this.showDebrief(this.sampleSession());
+
+      for (let step = 0; step < 300; step += 1) {
+        if (this.pending) break;
+        const phase = this.current?.debugPhase?.();
+        if (phase === "battle") break;
+        if (phase === "choice") this.current?.debugChooseFirst?.();
+        else this.current?.advance?.();
+      }
+      this.shotStage = 5;
+      this.shotTimer = 0;
+      return;
+    }
+    if (this.shotStage === 5) {
+      this.saveShot("shot_battle.png");
+      this.swap(buildMapScreen(this.context));
       this.shotStage = 2;
       return;
     }
     if (this.shotStage === 2) {
+      this.saveShot("shot_map.png");
+      this.showDebrief(this.sampleSession());
+      this.shotStage = 3;
+      return;
+    }
+    if (this.shotStage === 3) {
       this.saveShot("shot_debrief.png");
       this.swap(buildAbout(this.context));
-      this.shotStage = 3;
+      this.shotStage = 4;
       return;
     }
     this.saveShot("shot_about.png");
@@ -197,13 +219,17 @@ export default class Main extends Control {
       characters: this.data.characters,
       endings: this.data.endings,
       missions: this.data.missions,
+      checks: this.data.checks,
+      world: this.data.world,
+      combat: this.data.combat,
       store: this.store,
       backdrop: this.backdrop,
       firstMissionId: first ? first.id : "",
       showMenu: () => this.showMenu(),
-      showMission: (missionId: string) => this.showMission(missionId),
+      showMission: (missionId: string, episodeIndex?: number) => this.showMission(missionId, episodeIndex),
       showDebrief: (session: MissionSession) => this.showDebrief(session),
       showAbout: () => this.swap(buildAbout(this.context)),
+      showMap: () => this.swap(buildMapScreen(this.context)),
       quit: () => this.quit(),
     };
   }
@@ -225,9 +251,14 @@ export default class Main extends Control {
     this.swap(buildMenu(this.context));
   }
 
-  private showMission(missionId: string): void {
+  private showMission(missionId: string, episodeIndex = 0): void {
     if (!this.context || !this.data.missions[missionId]) return;
-    this.swap(buildMission(this.context, missionId));
+    this.swap(buildMission(this.context, missionId, episodeIndex));
+  }
+
+  private showMap(): void {
+    if (!this.context) return;
+    this.swap(buildMapScreen(this.context));
   }
 
   private showDebrief(session: MissionSession): void {
@@ -262,6 +293,7 @@ export default class Main extends Control {
       this.current.back?.();
       return;
     }
+    this.current.input?.(event);
     if (key === KEY_SPACE || key === KEY_ENTER || key === KEY_KP_ENTER) {
       this.current.advance?.();
     }

@@ -7,7 +7,17 @@ import {
   validateMissionIndex,
 } from "../src/core/mission";
 import { tr } from "../src/core/ui";
-import { dataDirectory, loadCharacters, loadEndings, loadMission, loadMissionIndex, loadUi } from "./helpers";
+import type { ChecksData, WorldData } from "../src/core/types";
+import type { BattleDef, UnitDef } from "../src/core/combat";
+import {
+  dataDirectory,
+  loadCharacters,
+  loadEndings,
+  loadMission,
+  loadMissionIndex,
+  loadUi,
+  readData,
+} from "./helpers";
 
 describe("данные миссии", () => {
   const characters = loadCharacters();
@@ -82,6 +92,11 @@ describe("строки интерфейса", () => {
       "debrief.letter",
       "about.body",
       "common.back",
+      "menu.map",
+      "map.heading",
+      "mission.battle",
+      "mission.roll",
+      "debrief.exportLog",
     ]) {
       expect(tr(ui as unknown as Record<string, unknown>, key)).not.toBe(key);
     }
@@ -89,6 +104,46 @@ describe("строки интерфейса", () => {
 
   it("возвращает сам ключ, если строки нет", () => {
     expect(tr(ui as unknown as Record<string, unknown>, "missing.key")).toBe("missing.key");
+  });
+});
+
+describe("механики из prototype.html без PSS", () => {
+  const mission = loadMission();
+  const checks = readData<ChecksData>("checks.json");
+  const world = readData<WorldData>("world.json");
+  const combat = readData<{ version: number; units: Record<string, UnitDef>; battles: BattleDef[] }>("combat.json");
+
+  it("проверки и бои из миссии существуют в данных", () => {
+    const checkIds = new Set(checks.checks.map((check) => check.id));
+    const battleIds = new Set(combat.battles.map((battle) => battle.id));
+    for (const episode of mission.episodes) {
+      if (episode.check) expect(checkIds.has(episode.check)).toBe(true);
+      if (episode.encounter) expect(battleIds.has(episode.encounter)).toBe(true);
+    }
+    for (const check of checks.checks) {
+      for (const effect of [check.onSuccess.effects, check.onFailure.effects]) {
+        for (const key of Object.keys(effect)) expect(["faith", "unity", "frost"]).toContain(key);
+      }
+    }
+  });
+
+  it("карты имеют размер 10×20, а маркеры указывают на реальные эпизоды", () => {
+    expect(world.zones).toHaveLength(3);
+    const episodeIds = new Set(mission.episodes.map((episode) => episode.id));
+    for (const zone of world.zones) {
+      expect(zone.map).toHaveLength(10);
+      for (const row of zone.map) expect(row).toHaveLength(20);
+      for (const marker of zone.markers) expect(episodeIds.has(marker.episode)).toBe(true);
+    }
+  });
+
+  it("бои ссылаются только на известные типы юнитов", () => {
+    for (const battle of combat.battles) {
+      for (const unit of [...battle.party, ...battle.enemies]) {
+        expect(combat.units[unit.kind]).toBeDefined();
+      }
+    }
+    expect(combat.battles.some((battle) => battle.objective === "capture")).toBe(true);
   });
 });
 
@@ -103,6 +158,9 @@ describe("настольная версия без опросников", () => 
       endings: loadEndings(),
       characters: loadCharacters(),
       index: loadMissionIndex(),
+      checks: readData("checks.json"),
+      world: readData("world.json"),
+      combat: readData("combat.json"),
     });
     expect(raw).not.toMatch(/pss/i);
     expect(raw).not.toMatch(/опросник/i);
