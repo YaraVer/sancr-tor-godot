@@ -10,7 +10,7 @@ import type {
   WorldData,
 } from "../core/types";
 import type { BattleDef, BattleState, UnitDef } from "../core/combat";
-import { d20Check } from "../core/dice";
+import { evaluateCheck, conditionText } from "../core/checks";
 import { bfsPath, parseMap } from "../core/world";
 import {
   attack,
@@ -173,7 +173,7 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
   let fullText = "";
   let revealed = 0;
   let typing = false;
-  let checkResult: ReturnType<typeof d20Check> | null = null;
+  let checkResult: { success: boolean } | null = null;
   let battle: BattleState | null = null;
   let battleSelected = "";
   let battleMessage = "";
@@ -247,7 +247,7 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
   function updateHud(): void {
     const clamp = (value: number, max: number) => Math.max(0, Math.min(max, value));
     const faith = clamp(session.effects.faith ?? 0, 6);
-    const unity = clamp(session.effects.unity ?? 0, 6);
+    const unity = clamp(session.effects.cohesion ?? 0, 6);
     const frost = clamp(session.effects.frost ?? 0, 10);
     hudLabel.text = `${t(ctx, "mission.hud")}: ${faith} / ${unity} / ${frost}`;
   }
@@ -328,37 +328,30 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
     caption.add_theme_color_override("font_color", hex(C.gold, 0.9));
     box.add_child(caption);
     box.add_child(makeLabel(check.label, { size: 20, color: C.parchment }));
-    box.add_child(makeLabel(`d20 + ${check.mod} против ${check.dc}`, { size: 13, color: C.muted }));
+    const labels = { faith: "Вера", cohesion: "Сплочённость", frost: "Холод" };
+    box.add_child(makeLabel(`${t(ctx, "mission.checkCondition")}: ${conditionText(check, labels)}`, { size: 13, color: C.muted }));
 
     if (!checkResult) {
       box.add_child(spacer(8));
-      box.add_child(makeButton(t(ctx, "mission.roll"), () => advance(), { primary: true }));
+      box.add_child(makeButton(t(ctx, "mission.continue"), () => rollCheck(), { primary: true }));
       return;
     }
 
     const success = checkResult.success;
-    const outcome = success ? check.onSuccess : check.onFailure;
     box.add_child(makeLabel(
-      `${t(ctx, success ? "mission.checkSuccess" : "mission.checkFail")} — ${checkResult.total} (${checkResult.rolls.join(", ")})`,
+      t(ctx, success ? "mission.checkPass" : "mission.checkFail"),
       { size: 18, color: success ? C.gold : C.danger },
     ));
     box.add_child(makeLabel(t(ctx, "mission.continue"), { size: 13, color: C.muted, uppercase: true }));
-    // Результат применяется один раз — при броске, а не при отрисовке.
-    void outcome;
   }
 
   function rollCheck(): void {
     const check = currentCheck()!;
-    checkResult = d20Check({ label: check.label, mod: check.mod, dc: check.dc });
-    const branch = checkResult.success ? check.onSuccess : check.onFailure;
+    const success = evaluateCheck(check, session.effects);
+    checkResult = { success };
+    const branch = success ? check.onSuccess : check.onFailure;
     applyEffects(branch.effects, branch.flags);
-    logEvent("check", {
-      check: check.id,
-      roll: checkResult.rolls,
-      total: checkResult.total,
-      dc: check.dc,
-      success: checkResult.success,
-    });
+    logEvent("check", { check: check.id, success });
     renderCheck();
   }
 

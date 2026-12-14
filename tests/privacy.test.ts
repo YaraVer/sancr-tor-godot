@@ -50,6 +50,11 @@ describe("приватность и режимы", () => {
     expect(findAll("remove_absolute").every((file) => file === "platform/privacy.ts")).toBe(true);
   });
 
+  it("случайность запрещена вне platform/order.ts", () => {
+    const offenders = findAll("Math.random").filter((file) => file !== "platform/order.ts");
+    expect(offenders).toEqual([]);
+  });
+
   it("старые журналы перечислены только в privacy.ts", () => {
     expect(files).toContain("platform/privacy.ts");
     expect(code.get("platform/privacy.ts")).toContain("user://choice_log.jsonl");

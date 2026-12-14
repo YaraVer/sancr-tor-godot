@@ -8,8 +8,11 @@ import type {
   MissionSession,
 } from "./types";
 
+let sessionCounter = 0;
+
 export function createSessionId(now = Date.now()): string {
-  return `s${now.toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+  sessionCounter += 1;
+  return `s${now.toString(36)}${sessionCounter.toString(36)}`;
 }
 
 export function createSession(mission: Mission, mode: GameMode = 'play', now = new Date()): MissionSession {

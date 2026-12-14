@@ -13,15 +13,9 @@ import {
   unitAt,
 } from "../src/core/combat";
 import type { BattleDef, UnitDef, UnitState } from "../src/core/combat";
-import type { Rng } from "../src/core/dice";
 
 const units = combatData.units as Record<string, UnitDef>;
 const battle = (id: string): BattleDef => combatData.battles.find((entry) => entry.id === id) as BattleDef;
-
-function seq(values: number[]): Rng {
-  let index = 0;
-  return () => values[index++ % values.length];
-}
 
 function smallBattle(pawn: { x: number; y: number }, foe: { x: number; y: number }): BattleDef {
   return {
@@ -101,11 +95,11 @@ describe("combat", () => {
     expect(moveUnit(state, "pale-guard", { x: 1, y: 2 })).toBe(false);
   });
 
-  it("attack считает урон max(1, atk + d3 - def - guard)", () => {
+  it("attack считает урон max(1, atk - def + 2 - guard)", () => {
     const state = createBattle(smallBattle({ x: 1, y: 1 }, { x: 2, y: 1 }), units);
-    const result = attack(state, "celestina", "pale-guard", seq([0]));
+    const result = attack(state, "celestina", "pale-guard");
 
-    expect(result).toEqual({ damage: 5, targetHp: 15, killed: false });
+    expect(result).toEqual({ damage: 6, targetHp: 14, killed: false });
     expect(state.units.find((unit) => unit.id === "celestina")?.acted).toBe(true);
   });
 
@@ -113,18 +107,18 @@ describe("combat", () => {
     const guarding = createBattle(smallBattle({ x: 1, y: 1 }, { x: 2, y: 1 }), units);
     setGuard(guarding, "pale-guard");
     expect(guarding.units.find((unit) => unit.id === "pale-guard")?.acted).toBe(true);
-    expect(attack(guarding, "celestina", "pale-guard", seq([0]))?.damage).toBe(3);
+    expect(attack(guarding, "celestina", "pale-guard")?.damage).toBe(4);
 
     const weak = { ...units, "pale-guard": { ...units["pale-guard"], hp: 2 } };
     const state = createBattle(smallBattle({ x: 1, y: 1 }, { x: 2, y: 1 }), weak);
-    expect(attack(state, "celestina", "pale-guard", seq([0]))).toEqual({ damage: 5, targetHp: 0, killed: true });
+    expect(attack(state, "celestina", "pale-guard")).toEqual({ damage: 6, targetHp: 0, killed: true });
   });
 
   it("attack отклоняет цели вне дистанции и союзников", () => {
     const state = createBattle(smallBattle({ x: 1, y: 1 }, { x: 4, y: 1 }), units);
-    expect(attack(state, "celestina", "pale-guard", seq([0]))).toBeNull();
-    expect(attack(state, "celestina", "celestina", seq([0]))).toBeNull();
-    expect(attack(state, "нет", "pale-guard", seq([0]))).toBeNull();
+    expect(attack(state, "celestina", "pale-guard")).toBeNull();
+    expect(attack(state, "celestina", "celestina")).toBeNull();
+    expect(attack(state, "нет", "pale-guard")).toBeNull();
   });
 
   it("battleOutcome различает ongoing, victory и defeat", () => {
@@ -153,10 +147,41 @@ describe("combat", () => {
     endPartyTurn(state);
     expect(state.turn).toBe("enemy");
 
-    const log = enemyTurn(state, seq([0]));
-    expect(log).toEqual([{ attacker: "pale-guard", target: "celestina", damage: 3 }]);
-    expect(state.units.find((unit) => unit.id === "celestina")?.hp).toBe(25);
+    const log = enemyTurn(state);
+    expect(log).toEqual([{ attacker: "pale-guard", target: "celestina", damage: 4 }]);
+    expect(state.units.find((unit) => unit.id === "celestina")?.hp).toBe(24);
     expect(state.turn).toBe("party");
     expect(state.round).toBe(2);
+  });
+
+  it("оба боя проходимы детерминированной авто-тактикой", () => {
+    const distance = (a: { x: number; y: number }, b: { x: number; y: number }) =>
+      Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+
+    for (const def of combatData.battles as BattleDef[]) {
+      const state = createBattle(def, units);
+      for (let round = 0; round < 60; round += 1) {
+        const outcome = battleOutcome(state);
+        if (outcome !== "ongoing") break;
+
+        for (const hero of state.units.filter((unit) => unit.team === "party" && unit.hp > 0)) {
+          const foes = state.units.filter((unit) => unit.team === "enemy" && unit.hp > 0);
+          if (foes.length === 0) break;
+          const target = foes.reduce((best, foe) => distance(hero, foe) < distance(hero, best) ? foe : best, foes[0]);
+          if (distance(hero, target) > hero.rng) {
+            const step = reachable(state, hero.id)
+              .filter((cell) => !(cell.x === hero.x && cell.y === hero.y))
+              .sort((a, b) => distance(a, target) - distance(b, target))[0];
+            if (step && distance(step, target) < distance(hero, target)) moveUnit(state, hero.id, step);
+          }
+          attack(state, hero.id, target.id);
+        }
+
+        if (battleOutcome(state) !== "ongoing") break;
+        endPartyTurn(state);
+        enemyTurn(state);
+      }
+      expect(battleOutcome(state), def.id).toBe("victory");
+    }
   });
 });

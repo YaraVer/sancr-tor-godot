@@ -97,7 +97,8 @@ describe("строки интерфейса", () => {
       "menu.map",
       "map.heading",
       "mission.battle",
-      "mission.roll",
+      "mission.check",
+      "mission.checkCondition",
     ]) {
       expect(tr(ui as unknown as Record<string, unknown>, key)).not.toBe(key);
     }
@@ -123,7 +124,7 @@ describe("механики из prototype.html без PSS", () => {
     }
     for (const check of checks.checks) {
       for (const effect of [check.onSuccess.effects, check.onFailure.effects]) {
-        for (const key of Object.keys(effect)) expect(["faith", "unity", "frost"]).toContain(key);
+        for (const key of Object.keys(effect)) expect(["faith", "cohesion", "frost"]).toContain(key);
       }
     }
   });

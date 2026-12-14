@@ -226,8 +226,7 @@ export interface CheckSpec {
   id: string;
   episode: string;
   label: string;
-  mod: number;
-  dc: number;
+  requires: { resource: string; min: number };
   onSuccess: { effects: Record<string, number>; flags: string[] };
   onFailure: { effects: Record<string, number>; flags: string[] };
 }

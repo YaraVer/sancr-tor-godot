@@ -2,7 +2,6 @@
  * Тактический бой на сетке. Чистая логика: никаких импортов "godot".
  */
 
-import type { Rng } from "./dice";
 
 export interface UnitDef {
   hp: number;
@@ -63,7 +62,6 @@ const DIRECTIONS: ReadonlyArray<readonly [number, number]> = [
 const isAlive = (unit: UnitState): boolean => unit.hp > 0;
 const distance = (a: Point, b: Point): number => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 const key = (x: number, y: number): string => `${x},${y}`;
-const rollDie = (sides: number, rng: Rng): number => 1 + Math.floor(rng() * sides);
 
 export function createBattle(def: BattleDef, unitDefs: Record<string, UnitDef>): BattleState {
   const units: UnitState[] = [];
@@ -163,14 +161,13 @@ export function attack(
   state: BattleState,
   attackerId: string,
   targetId: string,
-  rng: Rng = Math.random,
 ): { damage: number; targetHp: number; killed: boolean } | null {
   const attacker = state.units.find((unit) => unit.id === attackerId && isAlive(unit));
   const target = state.units.find((unit) => unit.id === targetId && isAlive(unit));
   if (!attacker || !target || attacker.team === target.team) return null;
   if (distance(attacker, target) > attacker.rng) return null;
 
-  const damage = Math.max(1, attacker.atk + rollDie(3, rng) - target.def - (target.guard ? 2 : 0));
+  const damage = Math.max(1, attacker.atk - target.def + 2 - (target.guard ? 2 : 0));
   target.hp = Math.max(0, target.hp - damage);
   attacker.acted = true;
 
@@ -196,7 +193,7 @@ function closest(origin: Point, candidates: UnitState[]): UnitState | undefined 
 }
 
 /** Простой ИИ: сближение с ближайшим противником в пределах mv и атака, если в зоне поражения. */
-export function enemyTurn(state: BattleState, rng: Rng = Math.random): Array<{ attacker: string; target: string; damage: number }> {
+export function enemyTurn(state: BattleState): Array<{ attacker: string; target: string; damage: number }> {
   for (const unit of state.units) {
     if (unit.team === "enemy" && isAlive(unit)) {
       unit.acted = false;
@@ -230,7 +227,7 @@ export function enemyTurn(state: BattleState, rng: Rng = Math.random): Array<{ a
     target = closest(enemy, foes) as UnitState;
 
     if (distance(enemy, target) <= enemy.rng) {
-      const result = attack(state, enemy.id, target.id, rng);
+      const result = attack(state, enemy.id, target.id);
       if (result) log.push({ attacker: enemy.id, target: target.id, damage: result.damage });
     }
   }
