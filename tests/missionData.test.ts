@@ -86,7 +86,9 @@ describe("строки интерфейса", () => {
     for (const key of [
       "app.title",
       "app.epigraph",
-      "menu.start",
+      "menu.play",
+      "menu.research",
+      "menu.researchNote",
       "mission.choose",
       "debrief.heading",
       "debrief.letter",
@@ -96,7 +98,6 @@ describe("строки интерфейса", () => {
       "map.heading",
       "mission.battle",
       "mission.roll",
-      "debrief.exportLog",
     ]) {
       expect(tr(ui as unknown as Record<string, unknown>, key)).not.toBe(key);
     }

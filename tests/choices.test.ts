@@ -59,7 +59,7 @@ function synthetic(): { mission: Mission; episode: Episode } {
 describe("choices", () => {
   it("создаёт пустую сессию", () => {
     const { mission } = synthetic();
-    const session = createSession(mission, new Date("2026-01-01T00:00:00.000Z"));
+    const session = createSession(mission, "play", new Date("2026-01-01T00:00:00.000Z"));
     expect(session.missionId).toBe("test");
     expect(session.records).toHaveLength(0);
     expect(session.effects).toEqual({});

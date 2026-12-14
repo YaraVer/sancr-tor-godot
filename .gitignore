@@ -21,6 +21,9 @@ local-data/
 results/
 *.local.json
 
+# Local sources (do not commit)
+docs/source/*.docx
+
 # OS / editors
 .DS_Store
 Thumbs.db

@@ -1,9 +1,10 @@
 import { Control, InputEvent, OS } from "godot";
 import type { MissionSession } from "../core/types";
+import type { GameMode } from "../core/session/mode";
 import { buildMissionResult } from "../core/endings";
 import { applyChoice, createSession } from "../core/choices";
 import { loadGameData, type GameData } from "../platform/data";
-import { GodotStore } from "../platform/godotStore";
+import { cleanupLegacyLogs } from "../platform/privacy";
 import { createBackdrop, type BackdropHandle } from "./backdrop";
 import {
   buildAbout,
@@ -27,13 +28,12 @@ const KEY_SPACE = 32;
  */
 export default class Main extends Control {
   private data!: GameData;
-  private readonly store = new GodotStore();
+  private mode: GameMode = 'play';
   private backdrop!: BackdropHandle;
   private host!: Control;
   private current: ScreenHandle | null = null;
   private pending: ScreenHandle | null = null;
   private context!: AppContext;
-  private readonly recordedSessions = new Set<string>();
   private shotMode = false;
   private shotStage = 0;
   private shotTimer = 0;
@@ -49,6 +49,9 @@ export default class Main extends Control {
     this.host.set_anchors_and_offsets_preset(15);
     this.host.mouse_filter = 2;
     this.add_child(this.host);
+
+    // Старые журналы предыдущих версий удаляются при запуске; user://research/ не трогается.
+    cleanupLegacyLogs();
 
     const result = loadGameData();
     if (!result.data) {
@@ -90,7 +93,7 @@ export default class Main extends Control {
   private runTour(): void {
     const missionId = this.context.firstMissionId;
     const mission = this.data.missions[missionId];
-    let session = createSession(mission);
+    let session = createSession(mission, this.mode);
     for (const episode of mission.episodes) {
       session = applyChoice(session, mission, episode, episode.choice.options[0]).session;
     }
@@ -144,7 +147,7 @@ export default class Main extends Control {
       handle.advance?.();
     }
 
-    console.log(`[tour] flow steps=${steps} choices=${choices} runs=${this.store.readRuns().length}`);
+    console.log(`[tour] flow steps=${steps} choices=${choices}`);
   }
 
   private stepScreenshots(delta: number): void {
@@ -198,7 +201,7 @@ export default class Main extends Control {
 
   private sampleSession(): MissionSession {
     const mission = this.data.missions[this.context.firstMissionId];
-    let session = createSession(mission);
+    let session = createSession(mission, this.mode);
     for (const episode of mission.episodes) {
       session = applyChoice(session, mission, episode, episode.choice.options[0]).session;
     }
@@ -222,14 +225,16 @@ export default class Main extends Control {
       checks: this.data.checks,
       world: this.data.world,
       combat: this.data.combat,
-      store: this.store,
+      mode: this.mode,
       backdrop: this.backdrop,
       firstMissionId: first ? first.id : "",
       showMenu: () => this.showMenu(),
+      startPlay: () => this.startPlay(),
+      startResearch: () => this.startResearch(),
       showMission: (missionId: string, episodeIndex?: number) => this.showMission(missionId, episodeIndex),
       showDebrief: (session: MissionSession) => this.showDebrief(session),
       showAbout: () => this.swap(buildAbout(this.context)),
-      showMap: () => this.swap(buildMapScreen(this.context)),
+      showMap: () => this.showMap(),
       quit: () => this.quit(),
     };
   }
@@ -251,32 +256,31 @@ export default class Main extends Control {
     this.swap(buildMenu(this.context));
   }
 
+  private startPlay(): void {
+    this.mode = 'play';
+    this.context = this.buildContext();
+    this.showMission(this.context.firstMissionId, 0);
+  }
+
+  private startResearch(): void {
+    this.mode = 'research';
+    this.context = this.buildContext();
+    // P3 добавит согласие и PSS-10 до пролога; сейчас только тестовый вход.
+    this.showMission(this.context.firstMissionId, 0);
+  }
+
   private showMission(missionId: string, episodeIndex = 0): void {
     if (!this.context || !this.data.missions[missionId]) return;
     this.swap(buildMission(this.context, missionId, episodeIndex));
   }
 
   private showMap(): void {
-    if (!this.context) return;
+    if (!this.context || this.mode !== 'play') return;
     this.swap(buildMapScreen(this.context));
   }
 
   private showDebrief(session: MissionSession): void {
     if (!this.context) return;
-    if (!this.recordedSessions.has(session.id)) {
-      this.recordedSessions.add(session.id);
-      const result = buildMissionResult(session, this.data.endings);
-      this.store.appendRun({
-        sessionId: session.id,
-        missionId: session.missionId,
-        startedAt: session.startedAt,
-        endedAt: new Date().toISOString(),
-        endingId: result.endingId,
-        endingTitle: result.endingTitle,
-        reactionIndex: result.reactionIndex,
-        dominantTone: result.dominantTone,
-      });
-    }
     this.swap(buildDebrief(this.context, session));
   }
 

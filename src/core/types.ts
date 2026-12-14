@@ -9,6 +9,8 @@
  * концовки) и не превращается в тест.
  */
 
+import type { GameMode } from "./session/mode";
+
 /** Скрытая служебная метка реакции на событие. Игроку не показывается. */
 export type ChoiceTag = "D" | "C" | "G";
 
@@ -143,6 +145,7 @@ export interface ChoiceRecord {
 export interface MissionSession {
   id: string;
   missionId: string;
+  mode: GameMode;
   startedAt: string;
   records: ChoiceRecord[];
   effects: Record<string, number>;

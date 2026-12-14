@@ -1,3 +1,4 @@
+import type { GameMode } from "./session/mode";
 import type {
   ChoiceOption,
   ChoiceRecord,
@@ -11,10 +12,11 @@ export function createSessionId(now = Date.now()): string {
   return `s${now.toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 }
 
-export function createSession(mission: Mission, now = new Date()): MissionSession {
+export function createSession(mission: Mission, mode: GameMode = 'play', now = new Date()): MissionSession {
   return {
     id: createSessionId(now.getTime()),
     missionId: mission.id,
+    mode,
     startedAt: now.toISOString(),
     records: [],
     effects: {},

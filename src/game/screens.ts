@@ -1,4 +1,4 @@
-import { Control, DisplayServer, Label, ScrollContainer, VBoxContainer, Vector2 } from "godot";
+import { Control, Label, ScrollContainer, VBoxContainer, Vector2 } from "godot";
 import type {
   CharactersData,
   ChecksData,
@@ -24,8 +24,8 @@ import {
 } from "../core/combat";
 import { applyChoice, createSession } from "../core/choices";
 import { resolveOutcome } from "../core/mission";
-import { buildMissionResult, letterForResult } from "../core/endings";
-import type { LocalStore } from "../core/store";
+import { buildMissionResult } from "../core/endings";
+import type { GameMode } from "../core/session/mode";
 import { tr } from "../core/ui";
 import type { BackdropHandle } from "./backdrop";
 import {
@@ -52,10 +52,12 @@ export interface AppContext {
   checks: ChecksData;
   world: WorldData;
   combat: { units: Record<string, UnitDef>; battles: BattleDef[] };
-  store: LocalStore;
+  mode: GameMode;
   backdrop: BackdropHandle;
   firstMissionId: string;
   showMenu(): void;
+  startPlay(): void;
+  startResearch(): void;
   showMission(missionId: string, episodeIndex?: number): void;
   showDebrief(session: MissionSession): void;
   showAbout(): void;
@@ -132,27 +134,22 @@ export function buildMenu(ctx: AppContext): ScreenHandle {
   const buttons = vbox(10);
   buttons.custom_minimum_size = new Vector2(300, 0);
   column.add_child(buttons);
-  buttons.add_child(makeButton(t(ctx, "menu.start"), () => ctx.showMission(ctx.firstMissionId), { primary: true, align: "left" }));
-  buttons.add_child(makeButton(t(ctx, "menu.map"), () => ctx.showMap(), { align: "left" }));
+  buttons.add_child(makeButton(t(ctx, "menu.play"), () => ctx.startPlay(), { primary: true, align: "left" }));
+  buttons.add_child(makeButton(t(ctx, "menu.research"), () => ctx.startResearch(), { align: "left" }));
+  if (ctx.mode === 'play') {
+    buttons.add_child(makeButton(t(ctx, "menu.map"), () => ctx.showMap(), { align: "left" }));
+  }
   buttons.add_child(makeButton(t(ctx, "menu.about"), () => ctx.showAbout(), { align: "left" }));
   buttons.add_child(makeButton(t(ctx, "menu.quit"), () => ctx.quit(), { align: "left" }));
 
-  column.add_child(spacer(30));
-
-  const runs = ctx.store.readRuns();
-  const stats = vbox(4);
-  column.add_child(stats);
-  stats.add_child(makeCaption(`${t(ctx, "menu.runs")}: ${runs.length}`));
-  if (runs.length > 0) {
-    const last = runs[runs.length - 1];
-    stats.add_child(makeLabel(`${t(ctx, "menu.lastRun")}: ${last.endingTitle}`, { size: 14, color: C.muted }));
-  }
+  column.add_child(spacer(18));
+  column.add_child(makeLabel(t(ctx, "menu.researchNote"), { size: 12, color: C.muted, width: 470 }));
 
   row.add_child(hSpacer());
 
   return {
     node,
-    advance: () => ctx.showMission(ctx.firstMissionId),
+    advance: () => ctx.startPlay(),
     back: () => undefined,
   };
 }
@@ -169,7 +166,7 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
   node.set_anchors_and_offsets_preset(15);
   node.mouse_filter = 2;
 
-  let session: MissionSession = { ...createSession(mission), episodeIndex: startIndex };
+  let session: MissionSession = { ...createSession(mission, ctx.mode), episodeIndex: startIndex };
   let index = startIndex;
   let beatIndex = 0;
   let phase: MissionPhase = "beats";
@@ -268,13 +265,9 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
     updateHud();
   }
 
-  function logEvent(event: string, detail?: Record<string, unknown>): void {
-    ctx.store.appendEvent({
-      t: new Date().toISOString(),
-      sessionId: session.id,
-      event,
-      detail: { episode: currentEpisode().id, ...(detail ?? {}) },
-    });
+  /** События в обычной игре не сохраняются; в research буфер появится в P3. */
+  function logEvent(_event: string, _detail?: Record<string, unknown>): void {
+    // намеренно пусто
   }
 
   function currentCheck() {
@@ -392,7 +385,6 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
   function choose(option: ChoiceOption): void {
     const result = applyChoice(session, mission, currentEpisode(), option);
     session = result.session;
-    ctx.store.appendChoice(result.record);
     updateHud();
     logEvent("choice", {
       option: option.id,
@@ -810,23 +802,17 @@ export function buildDebrief(ctx: AppContext, session: MissionSession): ScreenHa
   box.add_child(rule(0, C.goldDim, 0.35));
   box.add_child(spacer(12));
   box.add_child(makeCaption(t(ctx, "debrief.letter")));
-  box.add_child(makeLabel(letterForResult(result, ctx.endings), { size: 17, color: C.parchmentDim }));
+  box.add_child(makeLabel(ctx.endings.letters.mixed ?? "", { size: 17, color: C.parchmentDim }));
   box.add_child(spacer(8));
   box.add_child(makeLabel(ctx.endings.disclaimer, { size: 12, color: C.muted }));
 
   box.add_child(spacer(18));
   const actions = hbox(10);
   box.add_child(actions);
-  actions.add_child(makeButton(t(ctx, "debrief.replay"), () => ctx.showMission(session.missionId), { primary: true }));
+  if (ctx.mode === 'play') {
+    actions.add_child(makeButton(t(ctx, "debrief.replay"), () => ctx.showMission(session.missionId), { primary: true }));
+  }
   actions.add_child(makeButton(t(ctx, "debrief.menu"), () => ctx.showMenu()));
-  actions.add_child(makeButton(t(ctx, "debrief.exportLog"), () => {
-    try {
-      DisplayServer.clipboard_set(ctx.store.exportLog());
-      box.add_child(makeLabel(t(ctx, "debrief.logSaved"), { size: 12, color: C.muted }));
-    } catch (error) {
-      box.add_child(makeLabel(`Логи остались в ${ctx.store.describeLocation()} (${String(error)})`, { size: 12, color: C.muted }));
-    }
-  }, { size: 13 }));
   actions.add_child(hSpacer());
 
   return {
