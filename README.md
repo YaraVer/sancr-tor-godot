@@ -42,7 +42,7 @@ npm run editor         # GodotJS 4.6.1 с GODOT_BIN по умолчанию
 ## Проверки
 
 ```bash
-npm test               # vitest: 54 теста (логика, данные, карта, бой, проверки, приватность)
+npm test               # vitest: 58 тестов (логика, данные, карта, бой, проверки, приватность, кодировочная книга)
 npm run build
 npm run smoke          # headless-запуск без JS-исключений
 godot --headless --path . -- --tour    # полное прохождение всех 10 эпизодов через игровые обработчики
@@ -61,6 +61,8 @@ data/
   missions/index.json      список миссий
   missions/sancr-tor.json  сценарий: эпизоды, check/encounter-ключи
   checks.json              условия проверок (E4/E6/E8/E9)
+  psych/codebook.json      кодировочная книга реакций (draft)
+  authoring/archetypes.json профили для авторов (draft, игрой не читаются)
   world.json               3 зоны, карты 10×20, маркеры
   combat.json              юниты и 2 боя
 src/
@@ -79,7 +81,7 @@ src/
   game/backdrop.ts         фон и силуэты
   game/kit.ts              палитра, кнопки, панели
   game/screens.ts          меню, миссия (проверки/бой), карта, итоги, «об игре»
-tests/                     7 файлов, 54 теста
+tests/                     8 файлов, 58 тестов
 ```
 
 ## Как добавить механику/миссию

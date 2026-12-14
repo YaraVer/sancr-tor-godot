@@ -257,6 +257,41 @@ export interface WorldData {
   zones: WorldZone[];
 }
 
+export interface CodebookData {
+  version: number;
+  status: "draft" | "approved";
+  note?: string;
+  categories: Record<string, { name: string; marker: string }>;
+  map: Record<string, string>;
+  lowConfidence: string[];
+  thresholds: {
+    minAvailability: number;
+    minN: number;
+    minP: number;
+    maxPatterns: number;
+    minSituations: number;
+  };
+  texts: Record<string, string>;
+}
+
+export interface ArchetypesData {
+  version: number;
+  status: "draft" | "approved";
+  note?: string;
+  archetypes: Array<{
+    id: string;
+    name: string;
+    lead: string;
+    support: string;
+    want: string;
+    fear: string;
+    shadow: string;
+    evidence: string;
+    confidence: "high" | "medium" | "low";
+    growth: string;
+  }>;
+}
+
 export interface GameEvent {
   t: string;
   sessionId: string;
