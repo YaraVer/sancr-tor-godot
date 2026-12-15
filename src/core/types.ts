@@ -310,6 +310,14 @@ export interface CodebookData {
   texts: Record<string, string>;
 }
 
+export interface PrologueMapData {
+  version: number;
+  status: "draft" | "approved";
+  note?: string;
+  layerA: Record<string, string>;
+  layerB: Record<string, string>;
+}
+
 export interface ArchetypesData {
   version: number;
   status: "draft" | "approved";

@@ -8,6 +8,7 @@ import type {
   EndingsData,
   Mission,
   MissionSession,
+  PrologueMapData,
   UiStrings,
   WorldData,
 } from "../core/types";
@@ -62,6 +63,7 @@ export interface AppContext {
   pss: PSSQuestionnaire;
   codebook: CodebookData;
   prologue: { id: string; version: number; start: string; variables: Record<string, number>; nodes: DialogueNode[] };
+  prologueMap: PrologueMapData;
   buffer: SessionBuffer;
   pssAnswers: Record<number, number>;
   researchOrder: Record<string, string[]>;

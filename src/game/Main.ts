@@ -255,6 +255,7 @@ export default class Main extends Control {
       pss: this.data.pss,
       codebook: this.data.codebook,
       prologue: this.data.prologue,
+      prologueMap: this.data.prologueMap,
       buffer: this.buffer,
       pssAnswers: this.pssAnswers,
       researchOrder: this.researchOrder,
@@ -343,6 +344,7 @@ export default class Main extends Control {
       available,
       labels,
       codebook: this.data.codebook,
+      prologueMap: this.data.prologueMap,
     });
     saveResearchRecord({
       buildVersion: this.data.ui.app.version,

@@ -11,7 +11,7 @@ import type {
   WorldData,
 } from "../core/types";
 import type { PSSQuestionnaire } from "../core/types/pss";
-import type { DialogueNode } from "../core/types";
+import type { DialogueNode, PrologueMapData } from "../core/types";
 import {
   validateCharacters,
   validateEndings,
@@ -37,7 +37,7 @@ export interface GameData {
   combat: CombatData;
   pss: PSSQuestionnaire;
   codebook: CodebookData;
-  prologue: { id: string; version: number; start: string; variables: Record<string, number>; nodes: DialogueNode[] };
+  prologueMap: PrologueMapData;
 }
 
 export interface LoadResult {
@@ -76,6 +76,7 @@ export function loadGameData(): LoadResult {
     const pss = loadJson<PSSQuestionnaire>("res://data/psych/pss10.json");
     const codebook = loadJson<CodebookData>("res://data/psych/codebook.json");
     const prologue = loadJson<GameData["prologue"]>("res://data/missions/prologue.json");
+    const prologueMap = loadJson<PrologueMapData>("res://data/psych/prologueMap.json");
 
     errors.push(...formatIssues("characters", validateCharacters(characters)));
     errors.push(...formatIssues("missions/index", validateMissionIndex(missionIndex)));
@@ -88,6 +89,7 @@ export function loadGameData(): LoadResult {
     if (!Array.isArray(pss.items) || pss.items.length !== 10) errors.push("pss10: ожидается 10 пунктов");
     if (!codebook.map || Object.keys(codebook.map).length === 0) errors.push("codebook: пустая книга");
     if (!Array.isArray(prologue.nodes) || prologue.nodes.length === 0) errors.push("prologue: нет узлов");
+    if (!prologueMap.layerA || !prologueMap.layerB) errors.push("prologueMap: нет слоёв");
 
     const missions: Record<string, Mission> = {};
     for (const entry of missionIndex.missions) {
@@ -107,7 +109,7 @@ export function loadGameData(): LoadResult {
     if (errors.length > 0) return { errors };
     return {
       errors: [],
-      data: { ui, characters, missionIndex, missions, endings, checks, world, combat, pss, codebook, prologue },
+      data: { ui, characters, missionIndex, missions, endings, checks, world, combat, pss, codebook, prologue, prologueMap },
     };
   } catch (error) {
     return { errors: [...errors, String(error)] };

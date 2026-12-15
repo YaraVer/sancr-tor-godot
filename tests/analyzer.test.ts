@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import codebook from "../data/psych/codebook.json";
-import type { CodebookData } from "../src/types/story";
+import prologueMap from "../data/psych/prologueMap.json";
+import type { CodebookData, PrologueMapData } from "../src/types/story";
 import type { BufferEntry } from "../src/core/psych/sessionBuffer";
 import { analyze } from "../src/core/psych/analyzer";
 
 const book = codebook as unknown as CodebookData;
+const pmap = prologueMap as unknown as PrologueMapData;
 const available: Record<string, string[]> = {
   E1: ["e1-crypt", "e1-fire", "e1-doubt"],
   E2: ["e2-storm", "e2-pray", "e2-scout"],
@@ -52,5 +54,27 @@ describe("анализ поступков", () => {
     ];
     const result = analyze({ records, available, labels, codebook: book });
     expect(result.patterns.length).toBeLessThanOrEqual(2);
+  });
+
+  it("слой Б пролога описывает поступки без долей и порогов", () => {
+    const records = [
+      record("prologue/s2_room", "s2-sleep"),
+      record("prologue/s3_pyrokar", "pyro-listen"),
+    ];
+    const result = analyze({ records, labels, codebook: book, prologueMap: pmap });
+    expect(result.actions).toEqual(["вы дослушали рассказ Пирокара"]);
+    expect(result.text).toContain("вы дослушали рассказ Пирокара");
+    expect(result.text).toContain("отсутствие действия не означает отказ");
+    expect(result.text).not.toMatch(/\d+[/,]\d+/);
+  });
+
+  it("слой А пролога считает только реально показанные варианты", () => {
+    const records = [
+      { situation: "prologue/s2_room", optionId: "s2-sleep", order: ["s2-sleep"] },
+      { situation: "prologue/s3_other", optionId: "x", order: ["s2-sleep", "pyro-listen"] },
+    ];
+    const result = analyze({ records, labels, codebook: book, prologueMap: pmap });
+    const ss = result.patterns.find((entry) => entry.code === "SS");
+    expect(ss).toBeUndefined(); // доступность 2 < минимума 4
   });
 });
