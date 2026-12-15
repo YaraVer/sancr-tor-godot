@@ -4,6 +4,7 @@ import type {
   ChecksData,
   ChoiceOption,
   CodebookData,
+  DialogueNode,
   EndingsData,
   Mission,
   MissionSession,
@@ -16,6 +17,7 @@ import type { SessionBuffer } from "../core/psych/sessionBuffer";
 import type { BattleDef, BattleState, UnitDef } from "../core/combat";
 import { evaluateCheck, conditionText } from "../core/checks";
 import { balancedOrder } from "../platform/order";
+import { applyOption, resolveNext } from "../core/dialogue";
 import { bfsPath, parseMap } from "../core/world";
 import {
   attack,
@@ -59,6 +61,7 @@ export interface AppContext {
   combat: { units: Record<string, UnitDef>; battles: BattleDef[] };
   pss: PSSQuestionnaire;
   codebook: CodebookData;
+  prologue: { id: string; version: number; start: string; variables: Record<string, number>; nodes: DialogueNode[] };
   buffer: SessionBuffer;
   pssAnswers: Record<number, number>;
   researchOrder: Record<string, string[]>;
@@ -72,6 +75,7 @@ export interface AppContext {
   startResearch(): void;
   showConsent(): void;
   showPss(): void;
+  showPrologue(): void;
   showControls(): void;
   showConfirm(): void;
   showReport(): void;
@@ -898,6 +902,52 @@ export function buildAbout(ctx: AppContext): ScreenHandle {
 }
 
 /* ------------------------------------------------------------------ */
+/* Пролог: диалоговый движок с авторской разметкой                    */
+/* ------------------------------------------------------------------ */
+
+export function buildPrologueScreen(ctx: AppContext): ScreenHandle {
+  const { node, box } = researchScreen();
+  setMood(ctx, "mission", "charles");
+
+  const nodes = ctx.prologue.nodes;
+  const byId = new Map(nodes.map((entry) => [entry.id, entry]));
+  let currentId = ctx.prologue.start;
+  let dialogue = {
+    flags: [] as string[],
+    variables: { ...ctx.prologue.variables },
+    quests: [] as string[],
+  };
+
+  function render(): void {
+    clearChildren(box);
+    const current = byId.get(currentId);
+    if (!current) return;
+    box.add_child(makeCaption(`Пролог · сцена ${current.scene}`));
+    if (current.speaker) box.add_child(makeLabel(current.speaker, { size: 15, color: C.gold, wrap: false }));
+    current.text.forEach((line) => box.add_child(makeLabel(line, { size: 14, color: C.parchment, width: 1040 })));
+    box.add_child(spacer(6));
+
+    for (const option of resolveNext(current, dialogue)) {
+      box.add_child(makeButton(option.label, () => {
+        dialogue = applyOption(option, dialogue);
+        if (ctx.mode === "research") {
+          ctx.buffer.add(`prologue/${currentId}`, option.id, current.options.map((entry) => entry.id));
+        }
+        if (option.next) {
+          currentId = option.next;
+          render();
+          return;
+        }
+        if (option.leadsToScene) ctx.showMission(ctx.firstMissionId, 0);
+      }, { size: 14, align: "left", width: 1040 }));
+    }
+  }
+
+  render();
+  return { node, back: () => ctx.showMenu() };
+}
+
+/* ------------------------------------------------------------------ */
 /* Исследовательский режим: согласие, PSS-10, вопросы, отчёт          */
 /* ------------------------------------------------------------------ */
 
@@ -991,7 +1041,7 @@ export function buildPssScreen(ctx: AppContext): ScreenHandle {
         render();
         return;
       }
-      ctx.showMission(ctx.firstMissionId, 0);
+      ctx.showPrologue();
     }, { primary: true, width: 170 }));
   }
 

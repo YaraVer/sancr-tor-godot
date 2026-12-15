@@ -11,6 +11,42 @@
 
 import type { GameMode } from "./session/mode";
 
+export interface DialogueCondition {
+  flags?: string[];
+  variables?: Record<string, number>;
+  notFlags?: string[];
+}
+
+export interface DialogueOption {
+  id: string;
+  label: string;
+  next?: string;
+  requires?: DialogueCondition;
+  set?: {
+    flags?: string[];
+    variables?: Record<string, number>;
+    quests?: string[];
+  };
+  /** Служебная разметка автора () — игроку не показывается. */
+  authorNote?: string;
+  /** Сцена, к которой ведёт вариант (разметка ()). */
+  leadsToScene?: number;
+}
+
+export interface DialogueNode {
+  id: string;
+  scene: 1 | 2 | 3;
+  speaker?: string;
+  text: string[];
+  options: DialogueOption[];
+}
+
+export interface DialogueState {
+  flags: string[];
+  variables: Record<string, number>;
+  quests: string[];
+}
+
 /** Скрытая служебная метка реакции на событие. Игроку не показывается. */
 export type ChoiceTag = "D" | "C" | "G";
 

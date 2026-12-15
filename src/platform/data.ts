@@ -11,6 +11,7 @@ import type {
   WorldData,
 } from "../core/types";
 import type { PSSQuestionnaire } from "../core/types/pss";
+import type { DialogueNode } from "../core/types";
 import {
   validateCharacters,
   validateEndings,
@@ -36,6 +37,7 @@ export interface GameData {
   combat: CombatData;
   pss: PSSQuestionnaire;
   codebook: CodebookData;
+  prologue: { id: string; version: number; start: string; variables: Record<string, number>; nodes: DialogueNode[] };
 }
 
 export interface LoadResult {
@@ -73,6 +75,7 @@ export function loadGameData(): LoadResult {
     const combat = loadJson<CombatData>("res://data/combat.json");
     const pss = loadJson<PSSQuestionnaire>("res://data/psych/pss10.json");
     const codebook = loadJson<CodebookData>("res://data/psych/codebook.json");
+    const prologue = loadJson<GameData["prologue"]>("res://data/missions/prologue.json");
 
     errors.push(...formatIssues("characters", validateCharacters(characters)));
     errors.push(...formatIssues("missions/index", validateMissionIndex(missionIndex)));
@@ -84,6 +87,7 @@ export function loadGameData(): LoadResult {
     if (!combat.units || typeof combat.units !== "object") errors.push("combat: нет таблицы юнитов");
     if (!Array.isArray(pss.items) || pss.items.length !== 10) errors.push("pss10: ожидается 10 пунктов");
     if (!codebook.map || Object.keys(codebook.map).length === 0) errors.push("codebook: пустая книга");
+    if (!Array.isArray(prologue.nodes) || prologue.nodes.length === 0) errors.push("prologue: нет узлов");
 
     const missions: Record<string, Mission> = {};
     for (const entry of missionIndex.missions) {
@@ -103,7 +107,7 @@ export function loadGameData(): LoadResult {
     if (errors.length > 0) return { errors };
     return {
       errors: [],
-      data: { ui, characters, missionIndex, missions, endings, checks, world, combat, pss, codebook },
+      data: { ui, characters, missionIndex, missions, endings, checks, world, combat, pss, codebook, prologue },
     };
   } catch (error) {
     return { errors: [...errors, String(error)] };
