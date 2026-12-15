@@ -19,6 +19,7 @@ dist/
 .env.*
 local-data/
 results/
+tools/analysis/data/
 *.local.json
 
 # Local sources (do not commit)

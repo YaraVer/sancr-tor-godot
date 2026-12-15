@@ -42,9 +42,10 @@ npm run editor         # GodotJS 4.6.1 с GODOT_BIN по умолчанию
 ## Проверки
 
 ```bash
-npm test               # vitest: 72 теста (логика, данные, карта, бой, проверки, приватность, PSS, анализ, пролог, имена)
+npm test               # vitest: 79 тестов (логика, данные, карта, бой, проверки, приватность, PSS, анализ, пролог, имена, статистика)
 npm run build
 npm run smoke          # headless-запуск без JS-исключений
+npm run analysis -- <папка-записей>   # внеигровой анализ (см. tools/analysis/README.md)
 godot --headless --path . -- --tour           # полное прохождение в режиме play
 godot --headless --path . -- --tour-research  # построение экранов research и проход в research
 godot --path . -- --shot               # скриншоты меню/миссии/боя/карты/итогов в user://
@@ -65,6 +66,7 @@ data/
   checks.json              условия проверок (E4/E6/E8/E9)
   psych/codebook.json      кодировочная книга реакций (draft)
   psych/pss10.json         PSS-10 дословно по приложению Золотаревой (2023)
+  psych/prologueMap.json   слои А и Б анализа пролога (draft)
   authoring/archetypes.json профили для авторов (draft, игрой не читаются)
   world.json               3 зоны, карты 10×20, маркеры
   combat.json              юниты и 2 боя
@@ -90,8 +92,9 @@ src/
   game/Main.ts             экраны, ввод, фон
   game/backdrop.ts         фон и силуэты
   game/kit.ts              палитра, кнопки, панели
-  game/screens.ts          меню, миссия (проверки/бой), карта, итоги, «об игре»
-tests/                     12 файлов, 72 теста
+  game/screens.ts          меню, миссия (проверки/бой), карта, пролог, итоги, «об игре»
+tools/analysis/            внеигровой анализ: alpha, логистика, Holm, чувствительность
+tests/                     13 файлов, 79 тестов
 ```
 
 ## Как добавить механику/миссию

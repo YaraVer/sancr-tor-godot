@@ -11,6 +11,7 @@
     "test:watch": "vitest",
     "editor": "node scripts/open-editor.mjs",
     "smoke": "node scripts/smoke.mjs",
+    "analysis": "node tools/analysis/analyze.mjs",
     "check": "npm run test && npm run build && npm run smoke"
   },
   "devDependencies": {
