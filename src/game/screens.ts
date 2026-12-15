@@ -920,6 +920,24 @@ export function buildPrologueScreen(ctx: AppContext): ScreenHandle {
     quests: [] as string[],
   };
 
+  function select(option: { id: string; next?: string; leadsToScene?: number; set?: any }): void {
+    dialogue = applyOption(option as any, dialogue);
+    if (ctx.mode === "research") {
+      const current = byId.get(currentId);
+      ctx.buffer.add(
+        `prologue/${currentId}`,
+        option.id,
+        current ? current.options.map((entry) => entry.id) : [option.id],
+      );
+    }
+    if (option.next) {
+      currentId = option.next;
+      render();
+      return;
+    }
+    if (option.leadsToScene) ctx.showMission(ctx.firstMissionId, 0);
+  }
+
   function render(): void {
     clearChildren(box);
     const current = byId.get(currentId);
@@ -930,23 +948,22 @@ export function buildPrologueScreen(ctx: AppContext): ScreenHandle {
     box.add_child(spacer(6));
 
     for (const option of resolveNext(current, dialogue)) {
-      box.add_child(makeButton(option.label, () => {
-        dialogue = applyOption(option, dialogue);
-        if (ctx.mode === "research") {
-          ctx.buffer.add(`prologue/${currentId}`, option.id, current.options.map((entry) => entry.id));
-        }
-        if (option.next) {
-          currentId = option.next;
-          render();
-          return;
-        }
-        if (option.leadsToScene) ctx.showMission(ctx.firstMissionId, 0);
-      }, { size: 14, align: "left", width: 1040 }));
+      box.add_child(makeButton(option.label, () => select(option), { size: 14, align: "left", width: 1040 }));
     }
   }
 
   render();
-  return { node, back: () => ctx.showMenu() };
+  return {
+    node,
+    back: () => ctx.showMenu(),
+    debugPhase: () => `prologue/${currentId}`,
+    debugChooseFirst: () => {
+      const current = byId.get(currentId);
+      if (!current) return;
+      const option = resolveNext(current, dialogue)[0];
+      if (option) select(option);
+    },
+  };
 }
 
 /* ------------------------------------------------------------------ */

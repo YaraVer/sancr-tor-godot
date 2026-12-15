@@ -145,9 +145,31 @@ export default class Main extends Control {
       screen.node.queue_free();
     }
 
+    this.runPrologueFlow();
     this.runMissionFlow(missionId);
     console.log("[tour] TOUR OK");
     this.get_tree().quit();
+  }
+
+  /** Автопроход пролога до перехода в E1. */
+  private runPrologueFlow(): void {
+    const handle = buildPrologueScreen(this.context);
+    this.host.add_child(handle.node);
+    this.current = handle;
+
+    let steps = 0;
+    while (steps < 300) {
+      steps += 1;
+      if (this.pending) {
+        const next = this.pending;
+        this.pending = null;
+        this.applySwap(next);
+        break;
+      }
+      if (!handle.debugPhase?.().startsWith("prologue/")) break;
+      handle.debugChooseFirst?.();
+    }
+    console.log(`[tour] prologue steps=${steps}`);
   }
 
   /** Полное прохождение миссии через те же обработчики, что и у игрока. */
