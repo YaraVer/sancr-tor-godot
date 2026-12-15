@@ -19,7 +19,11 @@ dist/
 .env.*
 local-data/
 results/
+tools/analysis/data/
 *.local.json
+
+# Local sources (do not commit)
+docs/source/*.docx
 
 # OS / editors
 .DS_Store

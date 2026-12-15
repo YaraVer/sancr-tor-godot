@@ -9,6 +9,44 @@
  * концовки) и не превращается в тест.
  */
 
+import type { GameMode } from "./session/mode";
+
+export interface DialogueCondition {
+  flags?: string[];
+  variables?: Record<string, number>;
+  notFlags?: string[];
+}
+
+export interface DialogueOption {
+  id: string;
+  label: string;
+  next?: string;
+  requires?: DialogueCondition;
+  set?: {
+    flags?: string[];
+    variables?: Record<string, number>;
+    quests?: string[];
+  };
+  /** Служебная разметка автора () — игроку не показывается. */
+  authorNote?: string;
+  /** Сцена, к которой ведёт вариант (разметка ()). */
+  leadsToScene?: number;
+}
+
+export interface DialogueNode {
+  id: string;
+  scene: 1 | 2 | 3;
+  speaker?: string;
+  text: string[];
+  options: DialogueOption[];
+}
+
+export interface DialogueState {
+  flags: string[];
+  variables: Record<string, number>;
+  quests: string[];
+}
+
 /** Скрытая служебная метка реакции на событие. Игроку не показывается. */
 export type ChoiceTag = "D" | "C" | "G";
 
@@ -143,6 +181,7 @@ export interface ChoiceRecord {
 export interface MissionSession {
   id: string;
   missionId: string;
+  mode: GameMode;
   startedAt: string;
   records: ChoiceRecord[];
   effects: Record<string, number>;
@@ -223,8 +262,7 @@ export interface CheckSpec {
   id: string;
   episode: string;
   label: string;
-  mod: number;
-  dc: number;
+  requires: { resource: string; min: number };
   onSuccess: { effects: Record<string, number>; flags: string[] };
   onFailure: { effects: Record<string, number>; flags: string[] };
 }
@@ -253,6 +291,49 @@ export interface WorldZone {
 export interface WorldData {
   version: number;
   zones: WorldZone[];
+}
+
+export interface CodebookData {
+  version: number;
+  status: "draft" | "approved";
+  note?: string;
+  categories: Record<string, { name: string; marker: string }>;
+  map: Record<string, string>;
+  lowConfidence: string[];
+  thresholds: {
+    minAvailability: number;
+    minN: number;
+    minP: number;
+    maxPatterns: number;
+    minSituations: number;
+  };
+  texts: Record<string, string>;
+}
+
+export interface PrologueMapData {
+  version: number;
+  status: "draft" | "approved";
+  note?: string;
+  layerA: Record<string, string>;
+  layerB: Record<string, string>;
+}
+
+export interface ArchetypesData {
+  version: number;
+  status: "draft" | "approved";
+  note?: string;
+  archetypes: Array<{
+    id: string;
+    name: string;
+    lead: string;
+    support: string;
+    want: string;
+    fear: string;
+    shadow: string;
+    evidence: string;
+    confidence: "high" | "medium" | "low";
+    growth: string;
+  }>;
 }
 
 export interface GameEvent {

@@ -1,16 +1,24 @@
-import { Control, DisplayServer, Label, ScrollContainer, VBoxContainer, Vector2 } from "godot";
+import { Callable, Color, ColorRect, Control, Label, ScrollContainer, VBoxContainer, Vector2 } from "godot";
 import type {
   CharactersData,
   ChecksData,
   ChoiceOption,
+  CodebookData,
+  DialogueNode,
   EndingsData,
   Mission,
   MissionSession,
+  PrologueMapData,
   UiStrings,
   WorldData,
 } from "../core/types";
+import type { PSSQuestionnaire } from "../core/types/pss";
+import type { AnalysisResult } from "../core/psych/analyzer";
+import type { SessionBuffer } from "../core/psych/sessionBuffer";
 import type { BattleDef, BattleState, UnitDef } from "../core/combat";
-import { d20Check } from "../core/dice";
+import { evaluateCheck, conditionText } from "../core/checks";
+import { balancedOrder } from "../platform/order";
+import { applyOption, resolveNext } from "../core/dialogue";
 import { bfsPath, parseMap } from "../core/world";
 import {
   attack,
@@ -24,8 +32,8 @@ import {
 } from "../core/combat";
 import { applyChoice, createSession } from "../core/choices";
 import { resolveOutcome } from "../core/mission";
-import { buildMissionResult, letterForResult } from "../core/endings";
-import type { LocalStore } from "../core/store";
+import { buildMissionResult } from "../core/endings";
+import type { GameMode } from "../core/session/mode";
 import { tr } from "../core/ui";
 import type { BackdropHandle } from "./backdrop";
 import {
@@ -52,10 +60,29 @@ export interface AppContext {
   checks: ChecksData;
   world: WorldData;
   combat: { units: Record<string, UnitDef>; battles: BattleDef[] };
-  store: LocalStore;
+  pss: PSSQuestionnaire;
+  codebook: CodebookData;
+  prologue: { id: string; version: number; start: string; variables: Record<string, number>; nodes: DialogueNode[] };
+  prologueMap: PrologueMapData;
+  buffer: SessionBuffer;
+  pssAnswers: Record<number, number>;
+  researchOrder: Record<string, string[]>;
+  controls: { likeSelf: number; firstRun: boolean; gender?: string; ageGroup?: string };
+  analysis: AnalysisResult | null;
+  mode: GameMode;
   backdrop: BackdropHandle;
   firstMissionId: string;
   showMenu(): void;
+  startPlay(): void;
+  startResearch(): void;
+  showConsent(): void;
+  showPss(): void;
+  showPrologue(): void;
+  showControls(): void;
+  showConfirm(): void;
+  showReport(): void;
+  confirmSave(): void;
+  clearResearch(): void;
   showMission(missionId: string, episodeIndex?: number): void;
   showDebrief(session: MissionSession): void;
   showAbout(): void;
@@ -132,27 +159,22 @@ export function buildMenu(ctx: AppContext): ScreenHandle {
   const buttons = vbox(10);
   buttons.custom_minimum_size = new Vector2(300, 0);
   column.add_child(buttons);
-  buttons.add_child(makeButton(t(ctx, "menu.start"), () => ctx.showMission(ctx.firstMissionId), { primary: true, align: "left" }));
-  buttons.add_child(makeButton(t(ctx, "menu.map"), () => ctx.showMap(), { align: "left" }));
+  buttons.add_child(makeButton(t(ctx, "menu.play"), () => ctx.startPlay(), { primary: true, align: "left" }));
+  buttons.add_child(makeButton(t(ctx, "menu.research"), () => ctx.startResearch(), { align: "left" }));
+  if (ctx.mode === 'play') {
+    buttons.add_child(makeButton(t(ctx, "menu.map"), () => ctx.showMap(), { align: "left" }));
+  }
   buttons.add_child(makeButton(t(ctx, "menu.about"), () => ctx.showAbout(), { align: "left" }));
   buttons.add_child(makeButton(t(ctx, "menu.quit"), () => ctx.quit(), { align: "left" }));
 
-  column.add_child(spacer(30));
-
-  const runs = ctx.store.readRuns();
-  const stats = vbox(4);
-  column.add_child(stats);
-  stats.add_child(makeCaption(`${t(ctx, "menu.runs")}: ${runs.length}`));
-  if (runs.length > 0) {
-    const last = runs[runs.length - 1];
-    stats.add_child(makeLabel(`${t(ctx, "menu.lastRun")}: ${last.endingTitle}`, { size: 14, color: C.muted }));
-  }
+  column.add_child(spacer(18));
+  column.add_child(makeLabel(t(ctx, "menu.researchNote"), { size: 12, color: C.muted, width: 470 }));
 
   row.add_child(hSpacer());
 
   return {
     node,
-    advance: () => ctx.showMission(ctx.firstMissionId),
+    advance: () => ctx.startPlay(),
     back: () => undefined,
   };
 }
@@ -169,18 +191,19 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
   node.set_anchors_and_offsets_preset(15);
   node.mouse_filter = 2;
 
-  let session: MissionSession = { ...createSession(mission), episodeIndex: startIndex };
+  let session: MissionSession = { ...createSession(mission, ctx.mode), episodeIndex: startIndex };
   let index = startIndex;
   let beatIndex = 0;
   let phase: MissionPhase = "beats";
   let fullText = "";
   let revealed = 0;
   let typing = false;
-  let checkResult: ReturnType<typeof d20Check> | null = null;
+  let checkResult: { success: boolean } | null = null;
   let battle: BattleState | null = null;
   let battleSelected = "";
   let battleMessage = "";
   let battleDone = false;
+  let displayOrder: string[] | null = null;
   let outcomeText = "";
 
   const root = screenMargin(64, 40, 64, 40);
@@ -198,6 +221,7 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
   const episodeLabel = makeCaption("");
   const locationLabel = makeLabel("", { size: 14, color: C.parchmentDim, wrap: false });
   const hudLabel = makeLabel("", { size: 12, color: C.muted, wrap: false });
+  hudLabel.visible = ctx.mode === "play";
   left.add_child(episodeLabel);
   left.add_child(locationLabel);
   left.add_child(hudLabel);
@@ -250,7 +274,7 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
   function updateHud(): void {
     const clamp = (value: number, max: number) => Math.max(0, Math.min(max, value));
     const faith = clamp(session.effects.faith ?? 0, 6);
-    const unity = clamp(session.effects.unity ?? 0, 6);
+    const unity = clamp(session.effects.cohesion ?? 0, 6);
     const frost = clamp(session.effects.frost ?? 0, 10);
     hudLabel.text = `${t(ctx, "mission.hud")}: ${faith} / ${unity} / ${frost}`;
   }
@@ -268,13 +292,9 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
     updateHud();
   }
 
-  function logEvent(event: string, detail?: Record<string, unknown>): void {
-    ctx.store.appendEvent({
-      t: new Date().toISOString(),
-      sessionId: session.id,
-      event,
-      detail: { episode: currentEpisode().id, ...(detail ?? {}) },
-    });
+  /** События в обычной игре не сохраняются; в research буфер появится в P3. */
+  function logEvent(_event: string, _detail?: Record<string, unknown>): void {
+    // намеренно пусто
   }
 
   function currentCheck() {
@@ -319,6 +339,7 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
     updateHud();
 
     checkResult = null;
+    displayOrder = null;
     if (currentCheck()) {
       renderCheck();
       return;
@@ -335,37 +356,30 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
     caption.add_theme_color_override("font_color", hex(C.gold, 0.9));
     box.add_child(caption);
     box.add_child(makeLabel(check.label, { size: 20, color: C.parchment }));
-    box.add_child(makeLabel(`d20 + ${check.mod} против ${check.dc}`, { size: 13, color: C.muted }));
+    const labels = { faith: "Вера", cohesion: "Сплочённость", frost: "Холод" };
+    box.add_child(makeLabel(`${t(ctx, "mission.checkCondition")}: ${conditionText(check, labels)}`, { size: 13, color: C.muted }));
 
     if (!checkResult) {
       box.add_child(spacer(8));
-      box.add_child(makeButton(t(ctx, "mission.roll"), () => advance(), { primary: true }));
+      box.add_child(makeButton(t(ctx, "mission.continue"), () => rollCheck(), { primary: true }));
       return;
     }
 
     const success = checkResult.success;
-    const outcome = success ? check.onSuccess : check.onFailure;
     box.add_child(makeLabel(
-      `${t(ctx, success ? "mission.checkSuccess" : "mission.checkFail")} — ${checkResult.total} (${checkResult.rolls.join(", ")})`,
+      t(ctx, success ? "mission.checkPass" : "mission.checkFail"),
       { size: 18, color: success ? C.gold : C.danger },
     ));
     box.add_child(makeLabel(t(ctx, "mission.continue"), { size: 13, color: C.muted, uppercase: true }));
-    // Результат применяется один раз — при броске, а не при отрисовке.
-    void outcome;
   }
 
   function rollCheck(): void {
     const check = currentCheck()!;
-    checkResult = d20Check({ label: check.label, mod: check.mod, dc: check.dc });
-    const branch = checkResult.success ? check.onSuccess : check.onFailure;
+    const success = evaluateCheck(check, session.effects);
+    checkResult = { success };
+    const branch = success ? check.onSuccess : check.onFailure;
     applyEffects(branch.effects, branch.flags);
-    logEvent("check", {
-      check: check.id,
-      roll: checkResult.rolls,
-      total: checkResult.total,
-      dc: check.dc,
-      success: checkResult.success,
-    });
+    logEvent("check", { check: check.id, success });
     renderCheck();
   }
 
@@ -382,9 +396,17 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
     const options = vbox(8);
     box.add_child(options);
 
-    for (const option of choice.options) {
+    if (ctx.mode === "research" && !displayOrder) {
+      displayOrder = balancedOrder(choice.options.map((option) => option.id));
+      ctx.researchOrder[currentEpisode().id] = [...displayOrder];
+    }
+    const ordered = displayOrder
+      ? displayOrder.map((id) => choice.options.find((option) => option.id === id)!).filter(Boolean)
+      : choice.options;
+
+    for (const option of ordered) {
       const button = makeButton(option.label, () => choose(option), { align: "left", size: 17 });
-      if (option.hint) button.tooltip_text = option.hint;
+      if (option.hint && ctx.mode === "play") button.tooltip_text = option.hint;
       options.add_child(button);
     }
   }
@@ -392,8 +414,14 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
   function choose(option: ChoiceOption): void {
     const result = applyChoice(session, mission, currentEpisode(), option);
     session = result.session;
-    ctx.store.appendChoice(result.record);
     updateHud();
+    if (ctx.mode === "research") {
+      ctx.buffer.add(
+        currentEpisode().id,
+        option.id,
+        ctx.researchOrder[currentEpisode().id] ?? currentEpisode().choice.options.map((entry) => entry.id),
+      );
+    }
     logEvent("choice", {
       option: option.id,
       tag: option.tag,
@@ -577,6 +605,10 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
       loadEpisode(index + 1);
       return;
     }
+    if (ctx.mode === "research") {
+      ctx.showControls();
+      return;
+    }
     ctx.showDebrief(session);
   }
 
@@ -649,14 +681,20 @@ export function buildMapScreen(ctx: AppContext): ScreenHandle {
   node.mouse_filter = 2;
   setMood(ctx, "mission", "celestina");
 
-  const root = screenMargin(64, 44, 64, 40);
+  const root = screenMargin(52, 32, 52, 32);
   node.add_child(root);
-  const box = vbox(12);
+  const box = vbox(10);
   root.add_child(box);
 
   let zoneIndex = 0;
   let player = { ...ctx.world.zones[0].spawn };
+  let path: Array<{ x: number; y: number }> = [];
   const trail: Array<{ x: number; y: number }> = [];
+  const tileSize = 32;
+  const followIds = ["tan", "bronn", "pyrok", "lars", "hirdmen"];
+  let canvas: Control;
+  let statusLabel: Label;
+  let tick = 0;
 
   function zone() {
     return ctx.world.zones[zoneIndex];
@@ -666,94 +704,315 @@ export function buildMapScreen(ctx: AppContext): ScreenHandle {
     return zone().markers.find((marker) => marker.x === player.x && marker.y === player.y);
   }
 
-  function mapText(): string {
-    return zone().map
-      .map((row, y) =>
-        [...row]
-          .map((cell, x) => {
-            if (player.x === x && player.y === y) return " @";
-            if (trail.some((point) => point.x === x && point.y === y)) return " +";
-            return ` ${cell}`;
-          })
-          .join(""),
-      )
-      .join("\n");
+  function parsedForCurrentZone() {
+    return parseMap(zone().map);
+  }
+
+  function step(dx: number, dy: number): boolean {
+    const next = { x: player.x + dx, y: player.y + dy };
+    if (!parseMap(zone().map).walkable.has(`${next.x},${next.y}`)) return false;
+    trail.push({ ...player });
+    if (trail.length > 8) trail.shift();
+    player = next;
+    return true;
+  }
+
+  function paintTile(parent: Control, x: number, y: number, color: string, inset = 0): void {
+    const tile = new ColorRect();
+    tile.position = new Vector2(x * tileSize + inset, y * tileSize + inset);
+    tile.custom_minimum_size = new Vector2(tileSize - inset * 2, tileSize - inset * 2);
+    tile.color = hex(color);
+    tile.mouse_filter = 2;
+    parent.add_child(tile);
+  }
+
+  function pixel(parent: Control, x: number, y: number, color: string, width: number, height: number): void {
+    const block = new ColorRect();
+    block.position = new Vector2(x, y);
+    block.custom_minimum_size = new Vector2(width, height);
+    block.color = hex(color);
+    block.mouse_filter = 2;
+    parent.add_child(block);
+  }
+
+  function hash(x: number, y: number): number {
+    let value = (Math.imul(x, 374761393) + Math.imul(y, 668265263)) ^ 0x5bd1e995;
+    value = Math.imul(value ^ (value >>> 13), 1274126177);
+    return ((value ^ (value >>> 16)) >>> 0) % 100;
+  }
+
+  function drawTile(x: number, y: number, cell: string): void {
+    const palette = zone().palette;
+    const variation = hash(x, y);
+    const px = x * tileSize;
+    const py = y * tileSize;
+    if (cell === "#") {
+      pixel(canvas, px, py, palette.wall, tileSize, tileSize);
+      pixel(canvas, px + 3, py + 3, zoneIndex === 0 ? "#2a3a34" : "#3a4455", 10, 11);
+      pixel(canvas, px + 17, py + 15, zoneIndex === 0 ? "#2a3a34" : "#3a4455", 12, 13);
+      if (zoneIndex === 0) pixel(canvas, px + 11, py + 2, "#1a221f", 9, 28);
+      return;
+    }
+    if (cell === "X") {
+      pixel(canvas, px, py, zoneIndex === 2 ? "#050608" : "#3b5a66", tileSize, tileSize);
+      pixel(canvas, px + (variation % 19), py + (variation % 15), zoneIndex === 2 ? "#0b0d12" : "#4a6f8a", 9, 2);
+      return;
+    }
+
+    pixel(canvas, px, py, variation % 3 ? palette.floor : (zoneIndex === 0 ? "#454d57" : palette.floor), tileSize, tileSize);
+    pixel(canvas, px + (variation % 24), py + (variation % 26), zoneIndex === 0 ? "#454d57" : "#3a4455", 6, 2);
+    if (cell === "~") {
+      pixel(canvas, px, py, "#3b5a66", tileSize, tileSize);
+      pixel(canvas, px + (variation % 20), py + 8, "#5a7a86", 8, 2);
+    } else if (cell === "b") {
+      pixel(canvas, px, py + 6, "#6b7480", tileSize, 20);
+      pixel(canvas, px, py + 6, "#8d97a6", tileSize, 3);
+    } else if (cell === "C") {
+      pixel(canvas, px + 2, py + 6, "#14161c", 28, 24);
+      pixel(canvas, px + 6, py + 4, "#7fd6c2", 20, 5);
+      pixel(canvas, px + 10 + (tick >> 3) % 6, py - 4, "#9ff0dc", 6, 6);
+    } else if (cell === "D") {
+      pixel(canvas, px, py, "#14161c", tileSize, tileSize);
+      pixel(canvas, px + 4, py + 2, "#8a6a3a", 24, 28);
+      pixel(canvas, px + 10, py + 10, "#7fd6c2", 4, 10);
+      pixel(canvas, px + 18, py + 8, "#7fd6c2", 4, 12);
+    }
+    if (zoneIndex === 1 && y === 5 && x >= 12) {
+      pixel(canvas, px, py, "#8fa6bf", tileSize, tileSize);
+      pixel(canvas, px + 3, py + 3, "#cfe3f0", 26, 4);
+    }
+    if (zoneIndex === 0 && cell === "." && variation < 4) pixel(canvas, px + 8, py + 8, "#2a3a34", 6, 6);
+    if (zoneIndex === 1 && cell === "." && variation > 92) pixel(canvas, px + 10, py + 12, "#e6e0cc", 10, 3);
+    if (zoneIndex === 2 && cell === "." && variation < 6) pixel(canvas, px + 6, py + 22, "#9fd0f0", 8, 2);
+  }
+
+  function drawSprite(parent: Control, kind: string, x: number, y: number, scale = 1): void {
+    const data = ctx.characters.characters.find((character) => character.id === kind);
+    const px = x * tileSize;
+    const py = y * tileSize;
+    if (kind === "pale-guard" || kind === "skeleton" || kind === "shadow") {
+      if (kind === "skeleton") {
+        pixel(parent, px + 11, py + 4, "#e6e0cc", 10, 9);
+        pixel(parent, px + 13, py + 7, "#14161c", 2, 3);
+        pixel(parent, px + 18, py + 7, "#14161c", 2, 3);
+        pixel(parent, px + 13, py + 14, "#e6e0cc", 6, 10);
+        pixel(parent, px + 11, py + 24, "#e6e0cc", 3, 6);
+        pixel(parent, px + 18, py + 24, "#e6e0cc", 3, 6);
+        pixel(parent, px + 24, py + 8, "#9fa8b5", 2, 16);
+      } else if (kind === "shadow") {
+        pixel(parent, px + 7, py + 7, "#3b4a66", 18, 23);
+        pixel(parent, px + 12, py + 11, "#9fd0f0", 3, 3);
+        pixel(parent, px + 19, py + 11, "#9fd0f0", 3, 3);
+      } else {
+        pixel(parent, px + 8, py + 3, "#9fd0f0", 16, 26);
+        pixel(parent, px + 10, py + 5, "#6b95b5", 12, 12);
+        pixel(parent, px + 11, py + 8, "#14161c", 10, 5);
+        pixel(parent, px + 12, py + 9, "#6fb4ff", 3, 3);
+        pixel(parent, px + 18, py + 9, "#6fb4ff", 3, 3);
+        pixel(parent, px + 6, py + 16, "#e6f3ff", 3, 10);
+        pixel(parent, px + 23, py + 16, "#e6f3ff", 3, 10);
+      }
+      return;
+    }
+
+    const palette = data?.palette;
+    const hair = palette?.hair ?? "#3a4455";
+    const skin = palette?.skin ?? "#98a2b3";
+    const armor = palette?.metal ?? "#8d97a6";
+    const cloak = palette?.cloak ?? "#2c3646";
+    const offsetY = kind === "tan" || kind === "hirdmen" ? 3 : 0;
+    const sy = py + offsetY;
+    // Prototype sprite proportions: 30px tall, sharp 2px pixel grid.
+    pixel(parent, px + 8, sy + 29, "#07090e", 16, 2);
+    pixel(parent, px + 11, sy + 25, armor, 4, 5);
+    pixel(parent, px + 17, sy + 25, armor, 4, 5);
+    pixel(parent, px + 7, sy + 14, cloak, 3, 11);
+    pixel(parent, px + 22, sy + 14, cloak, 3, 11);
+    pixel(parent, px + 9, sy + 14, armor, 14, 12);
+    pixel(parent, px + 12, sy + 15, cloak, 8, 3);
+    pixel(parent, px + 11, sy + 4, skin, 10, 10);
+    pixel(parent, px + 10, sy + 3, hair, 12, 4);
+    pixel(parent, px + 10, sy + 3, hair, 2, 8);
+    pixel(parent, px + 20, sy + 3, hair, 2, 8);
+    pixel(parent, px + 13, sy + 8, "#222222", 2, 2);
+    pixel(parent, px + 18, sy + 8, "#222222", 2, 2);
+
+    if (kind === "celestina") {
+      pixel(parent, px + 25, sy + 6, "#e8c65a", 2, 9);
+      pixel(parent, px + 25, sy + 2, "#fff3b0", 2, 5);
+      pixel(parent, px + 23, sy + 15, "#e8c65a", 6, 2);
+      pixel(parent, px + 19, sy + 1, hair, 4, 4);
+    } else if (kind === "tan" || kind === "hirdmen") {
+      pixel(parent, px + 10, sy + 1, "#cfd5de", 12, 4);
+      if (kind === "tan") {
+        pixel(parent, px + 8, sy, "#e6e0cc", 3, 4);
+        pixel(parent, px + 21, sy, "#e6e0cc", 3, 4);
+      }
+      pixel(parent, px + 11, sy + 11, hair, 10, 6);
+      pixel(parent, px + 25, sy + 12, "#9fa8b5", 5, 9);
+    } else if (kind === "bronn") {
+      pixel(parent, px + 9, sy + 22, "#e6e9ee", 14, 8);
+      pixel(parent, px + 26, sy + 6, "#8a6a3a", 2, 22);
+      pixel(parent, px + 24, sy + 2, "#9fd0f0", 6, 5);
+    } else if (kind === "pyrok") {
+      pixel(parent, px + 10, sy, "#b8532e", 12, 4);
+      pixel(parent, px + 13, sy - 3, "#b8532e", 6, 4);
+      pixel(parent, px + 9, sy + 22, "#e8c65a", 14, 2);
+      pixel(parent, px + 25, sy + 6, "#ff9a3c", 4, 4);
+    } else if (kind === "lars") {
+      pixel(parent, px + 22, sy + 16, "#2a2f38", 9, 3);
+      pixel(parent, px + 26, sy + 13, "#8a6a3a", 2, 8);
+    } else if (kind === "helga") {
+      pixel(parent, px + 12, sy + 6, "#8a6fb0", 3, 1);
+      pixel(parent, px + 25, sy + 8, "#6b7480", 6, 3);
+      pixel(parent, px + 27, sy + 3, "#8a6fb0", 2, 10);
+    } else if (kind === "zereks") {
+      pixel(parent, px + 22, sy + 18, "#6b3a3a", 3, 3);
+      pixel(parent, px + 10, sy + 1, "#14161c", 12, 3);
+      pixel(parent, px + 13, sy + 6, "#e6e0cc", 2, 3);
+      pixel(parent, px + 18, sy + 6, "#e6e0cc", 2, 3);
+      pixel(parent, px + 24, sy + 10, "#5a2a3a", 2, 16);
+    } else if (data?.figure === "hooded") {
+      pixel(parent, px + 9, sy + 3, cloak, 14, 11);
+      pixel(parent, px + 11, sy + 7, skin, 10, 8);
+      pixel(parent, px + 12, sy + 22, palette?.accent ?? "#9fd0f0", 8, 2);
+    } else if (data?.figure === "armored") {
+      pixel(parent, px + 9, sy + 12, armor, 14, 4);
+      pixel(parent, px + 10, sy + 20, palette?.accent ?? "#9fd0f0", 12, 2);
+    }
+    // Make the scale parameter useful for future marker-sized/enemy sprites.
+    if (scale !== 1) pixel(parent, px, sy, cloak, Math.max(1, Math.round(2 * scale)), Math.max(1, Math.round(2 * scale)));
+  }
+
+  function drawMap(): void {
+    clearChildren(canvas);
+    tick += 1;
+    const data = zone();
+    const parsed = parseMap(data.map);
+    const trailKeys = new Set(trail.map((point) => `${point.x},${point.y}`));
+    const markerByPosition = new Map(data.markers.map((entry) => [`${entry.x},${entry.y}`, entry]));
+    for (let y = 0; y < parsed.height; y += 1) {
+      for (let x = 0; x < parsed.width; x += 1) {
+        const cell = data.map[y][x];
+        const marker = markerByPosition.get(`${x},${y}`);
+        drawTile(x, y, cell);
+        if (marker) {
+          const pulse = tick % 18 < 9 ? 5 : 8;
+          pixel(canvas, x * tileSize + pulse, y * tileSize + pulse, C.gold, tileSize - pulse * 2, tileSize - pulse * 2);
+        }
+        if (trailKeys.has(`${x},${y}`)) pixel(canvas, x * tileSize + 9, y * tileSize + 9, "#c8763c", 14, 14);
+      }
+    }
+    if (path.length > 1) {
+      for (const point of path.slice(1)) pixel(canvas, point.x * tileSize + 13, point.y * tileSize + 13, "#e8c65a", 6, 6);
+    }
+
+    // The prototype's followers occupy the trail; map data lists companions separately from the active marker.
+    for (let index = Math.min(followIds.length, trail.length) - 1; index >= 0; index -= 1) {
+      const point = trail[Math.max(0, trail.length - index - 1)];
+      const id = followIds[index];
+      if (point) drawSprite(canvas, id, point.x, point.y);
+    }
+    drawSprite(canvas, "celestina", player.x, player.y);
+
+    statusLabel.text = reachedMarker()
+      ? `${t(ctx, "map.enter")}: ${reachedMarker()!.episode}`
+      : `${t(ctx, "map.position")}: ${player.x + 1}, ${player.y + 1}  ·  ${t(ctx, "map.moveHint")}`;
+  }
+
+  function moveAlongPath(): void {
+    if (path.length < 2) return;
+    const next = path[1];
+    if (step(next.x - player.x, next.y - player.y)) path.shift();
+    else path = [];
+    drawMap();
   }
 
   function render(): void {
     clearChildren(box);
     box.add_child(makeCaption(t(ctx, "map.heading")));
-    box.add_child(makeLabel(`${t(ctx, "map.zone")}: ${zone().name}`, { size: 22, color: C.parchment, wrap: false }));
+    const heading = hbox(12);
+    box.add_child(heading);
+    const zoneTitle = makeLabel(zone().name, { size: 22, color: C.parchment, wrap: false });
+    zoneTitle.size_flags_horizontal = 3;
+    heading.add_child(zoneTitle);
+    heading.add_child(hSpacer());
+    heading.add_child(makeButton(t(ctx, "mission.menu"), () => ctx.showMenu(), { size: 12 }));
 
     const zones = hbox(8);
     box.add_child(zones);
     ctx.world.zones.forEach((item, index) => {
-      zones.add_child(makeButton(item.name, () => {
+      zones.add_child(makeButton(`${String(index + 1).padStart(2, "0")}  ${item.name}`, () => {
         zoneIndex = index;
         player = { ...item.spawn };
+        path = [];
         trail.length = 0;
         render();
-      }, { size: 13, width: 220, primary: index === zoneIndex }));
+      }, { size: 12, width: 0, primary: index === zoneIndex }));
     });
 
-    box.add_child(spacer(6));
-    box.add_child(makeLabel(mapText(), { size: 15, color: C.parchmentDim, wrap: false }));
-    box.add_child(makeLabel(t(ctx, "map.moveHint"), { size: 12, color: C.muted }));
+    const board = hbox(12);
+    box.add_child(board);
+    canvas = new Control();
+    canvas.custom_minimum_size = new Vector2(zone().map[0].length * tileSize, zone().map.length * tileSize);
+    canvas.size_flags_horizontal = 3;
+    canvas.mouse_filter = 0;
+    const mapCanvas = canvas;
+    mapCanvas.gui_input.connect(Callable.create((event: unknown) => {
+      const pointer = event as { position?: { x: number; y: number }; pressed?: boolean; button_index?: number };
+      if (!pointer.pressed || pointer.button_index !== 1 || !pointer.position) return;
+      const target = { x: Math.floor(pointer.position.x / tileSize), y: Math.floor(pointer.position.y / tileSize) };
+      path = bfsPath(parsedForCurrentZone(), player, target) ?? [];
+      if (path.length > 1) moveAlongPath();
+    }));
+    board.add_child(canvas);
+    const side = vbox(8);
+    side.custom_minimum_size = new Vector2(230, 0);
+    board.add_child(side);
+    side.add_child(makeCaption(t(ctx, "map.legend")));
+    side.add_child(makeLabel(`●  ${t(ctx, "map.player")}`, { size: 14, color: C.parchment }));
+    side.add_child(makeLabel(`◆  ${t(ctx, "map.event")}`, { size: 14, color: C.gold }));
+    side.add_child(makeLabel(`■  ${t(ctx, "map.path")}`, { size: 14, color: C.warm }));
+    side.add_child(spacer(4));
+    side.add_child(makeLabel(t(ctx, "map.moveHint"), { size: 12, color: C.muted }));
+    statusLabel = makeLabel("", { size: 13, color: C.cold });
+    side.add_child(statusLabel);
+    side.add_child(makeButton(t(ctx, "map.autoMove"), () => {
+      const target = zone().markers[0];
+      if (!target) return;
+      path = bfsPath(parseMap(zone().map), player, target) ?? [];
+      moveAlongPath();
+    }, { primary: true, width: 0 }));
 
     const marker = reachedMarker();
     if (marker) {
       const mission = ctx.missions[ctx.firstMissionId];
       const episodeIndex = mission.episodes.findIndex((episode) => episode.id === marker.episode);
-      box.add_child(makeButton(`${t(ctx, "map.enter")}: ${marker.episode}`, () => {
+      side.add_child(makeButton(`${t(ctx, "map.enter")}: ${marker.episode}`, () => {
         if (episodeIndex >= 0) ctx.showMission(mission.id, episodeIndex);
-      }, { primary: true, width: 300 }));
-    } else {
-      box.add_child(makeButton("→ " + t(ctx, "map.marker"), () => {
-        const target = zone().markers[0];
-        if (!target) return;
-        const path = bfsPath(parseMap(zone().map), player, { x: target.x, y: target.y });
-        if (!path || path.length < 2) return;
-        trail.push({ ...player });
-        if (trail.length > 6) trail.shift();
-        player = { x: path[1].x, y: path[1].y };
-        render();
-      }, { width: 300 }));
+      }, { primary: true, width: 0 }));
     }
-
-    box.add_child(makeButton(t(ctx, "common.back"), () => ctx.showMenu(), { size: 13, width: 180 }));
-  }
-
-  function step(dx: number, dy: number): void {
-    const next = { x: player.x + dx, y: player.y + dy };
-    if (!parseMap(zone().map).walkable.has(`${next.x},${next.y}`)) return;
-    trail.push({ ...player });
-    if (trail.length > 6) trail.shift();
-    player = next;
-    render();
+    box.add_child(makeLabel(t(ctx, "map.clickHint"), { size: 12, color: C.muted }));
+    drawMap();
   }
 
   render();
 
   return {
     node,
-    advance: () => {
-      const target = zone().markers[0];
-      if (!target) return;
-      const path = bfsPath(parseMap(zone().map), player, { x: target.x, y: target.y });
-      if (path && path.length > 1) step(path[1].x - player.x, path[1].y - player.y);
-    },
+    advance: moveAlongPath,
     back: () => ctx.showMenu(),
     input: (event: unknown) => {
-      const key = (event as { keycode?: number; pressed?: boolean });
+      const key = event as { keycode?: number; pressed?: boolean };
       if (!key.pressed || !key.keycode) return;
-      const KEY_UP = 4194320;
-      const KEY_DOWN = 4194322;
-      const KEY_LEFT = 4194319;
-      const KEY_RIGHT = 4194321;
-      if (key.keycode === KEY_UP) step(0, -1);
-      if (key.keycode === KEY_DOWN) step(0, 1);
-      if (key.keycode === KEY_LEFT) step(-1, 0);
-      if (key.keycode === KEY_RIGHT) step(1, 0);
+      const directions: Record<number, [number, number]> = {
+        4194320: [0, -1], 4194322: [0, 1], 4194319: [-1, 0], 4194321: [1, 0],
+      };
+      const direction = directions[key.keycode];
+      if (direction) {
+        path = [];
+        if (step(direction[0], direction[1])) drawMap();
+      }
     },
   };
 }
@@ -810,23 +1069,17 @@ export function buildDebrief(ctx: AppContext, session: MissionSession): ScreenHa
   box.add_child(rule(0, C.goldDim, 0.35));
   box.add_child(spacer(12));
   box.add_child(makeCaption(t(ctx, "debrief.letter")));
-  box.add_child(makeLabel(letterForResult(result, ctx.endings), { size: 17, color: C.parchmentDim }));
+  box.add_child(makeLabel(ctx.endings.letters.mixed ?? "", { size: 17, color: C.parchmentDim }));
   box.add_child(spacer(8));
   box.add_child(makeLabel(ctx.endings.disclaimer, { size: 12, color: C.muted }));
 
   box.add_child(spacer(18));
   const actions = hbox(10);
   box.add_child(actions);
-  actions.add_child(makeButton(t(ctx, "debrief.replay"), () => ctx.showMission(session.missionId), { primary: true }));
+  if (ctx.mode === 'play') {
+    actions.add_child(makeButton(t(ctx, "debrief.replay"), () => ctx.showMission(session.missionId), { primary: true }));
+  }
   actions.add_child(makeButton(t(ctx, "debrief.menu"), () => ctx.showMenu()));
-  actions.add_child(makeButton(t(ctx, "debrief.exportLog"), () => {
-    try {
-      DisplayServer.clipboard_set(ctx.store.exportLog());
-      box.add_child(makeLabel(t(ctx, "debrief.logSaved"), { size: 12, color: C.muted }));
-    } catch (error) {
-      box.add_child(makeLabel(`Логи остались в ${ctx.store.describeLocation()} (${String(error)})`, { size: 12, color: C.muted }));
-    }
-  }, { size: 13 }));
   actions.add_child(hSpacer());
 
   return {
@@ -875,6 +1128,273 @@ export function buildAbout(ctx: AppContext): ScreenHandle {
     advance: () => ctx.showMenu(),
     back: () => ctx.showMenu(),
   };
+}
+
+/* ------------------------------------------------------------------ */
+/* Пролог: диалоговый движок с авторской разметкой                    */
+/* ------------------------------------------------------------------ */
+
+export function buildPrologueScreen(ctx: AppContext): ScreenHandle {
+  const { node, box } = researchScreen();
+  setMood(ctx, "mission", "charles");
+
+  const nodes = ctx.prologue.nodes;
+  const byId = new Map(nodes.map((entry) => [entry.id, entry]));
+  let currentId = ctx.prologue.start;
+  let dialogue = {
+    flags: [] as string[],
+    variables: { ...ctx.prologue.variables },
+    quests: [] as string[],
+  };
+
+  function select(option: { id: string; next?: string; leadsToScene?: number; set?: any }): void {
+    dialogue = applyOption(option as any, dialogue);
+    if (ctx.mode === "research") {
+      const current = byId.get(currentId);
+      ctx.buffer.add(
+        `prologue/${currentId}`,
+        option.id,
+        current ? current.options.map((entry) => entry.id) : [option.id],
+      );
+    }
+    if (option.next) {
+      currentId = option.next;
+      render();
+      return;
+    }
+    if (option.leadsToScene) ctx.showMission(ctx.firstMissionId, 0);
+  }
+
+  function render(): void {
+    clearChildren(box);
+    const current = byId.get(currentId);
+    if (!current) return;
+    box.add_child(makeCaption(`Пролог · сцена ${current.scene}`));
+    if (current.speaker) box.add_child(makeLabel(current.speaker, { size: 15, color: C.gold, wrap: false }));
+    current.text.forEach((line) => box.add_child(makeLabel(line, { size: 14, color: C.parchment, width: 1040 })));
+    box.add_child(spacer(6));
+
+    for (const option of resolveNext(current, dialogue)) {
+      box.add_child(makeButton(option.label, () => select(option), { size: 14, align: "left", width: 1040 }));
+    }
+  }
+
+  render();
+  return {
+    node,
+    back: () => ctx.showMenu(),
+    debugPhase: () => `prologue/${currentId}`,
+    debugChooseFirst: () => {
+      const current = byId.get(currentId);
+      if (!current) return;
+      const option = resolveNext(current, dialogue)[0];
+      if (option) select(option);
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Исследовательский режим: согласие, PSS-10, вопросы, отчёт          */
+/* ------------------------------------------------------------------ */
+
+function researchScreen(): { node: Control; box: VBoxContainer } {
+  const node = new Control();
+  node.set_anchors_and_offsets_preset(15);
+  node.mouse_filter = 2;
+  const root = screenMargin(80, 48, 80, 48);
+  node.add_child(root);
+  const panel = makePanel(C.panel, 0.95, C.goldDim, 10, 30);
+  root.add_child(panel);
+  const box = vbox(12);
+  panel.add_child(box);
+  return { node, box };
+}
+
+function researchText(box: VBoxContainer, text: string, size = 14, color = C.parchmentDim, width = 1040): void {
+  box.add_child(makeLabel(text, { size, color, width }));
+}
+
+export function buildConsentScreen(ctx: AppContext): ScreenHandle {
+  const { node, box } = researchScreen();
+  setMood(ctx, "dark", "celestina");
+  let adult = false;
+
+  box.add_child(makeCaption(t(ctx, "research.consentTitle")));
+  researchText(box, t(ctx, "research.consentText"), 13, C.parchmentDim, 1020);
+
+  const check = makeButton(t(ctx, "research.adult"), () => {
+    adult = !adult;
+    check.text = `${adult ? "[x]" : "[ ]"} ${t(ctx, "research.adult")}`;
+  }, { size: 14, color: C.muted, width: 340 });
+  check.text = `[ ] ${t(ctx, "research.adult")}`;
+  box.add_child(check);
+
+  const actions = hbox(10);
+  box.add_child(actions);
+  actions.add_child(makeButton(t(ctx, "research.agree"), () => {
+    if (!adult) return;
+    ctx.showPss();
+  }, { primary: true, width: 180 }));
+  actions.add_child(makeButton(t(ctx, "research.back"), () => ctx.showMenu(), { width: 160, color: C.muted }));
+
+  return { node, back: () => ctx.showMenu() };
+}
+
+export function buildPssScreen(ctx: AppContext): ScreenHandle {
+  const { node, box } = researchScreen();
+  setMood(ctx, "menu", "celestina");
+  const q = ctx.pss;
+  let index = 0;
+  let errorLabel: Label | null = null;
+
+  function render(): void {
+    clearChildren(box);
+    const item = q.items[index];
+    box.add_child(makeCaption(t(ctx, "research.pssIntro")));
+    researchText(box, q.instruction, 12, C.muted, 1020);
+    box.add_child(spacer(4));
+    researchText(box, `${q.prompt} ${item.text}`, 17, C.parchment, 1020);
+    box.add_child(spacer(6));
+
+    const options = hbox(6);
+    box.add_child(options);
+    for (const option of q.scale.options) {
+      const selected = ctx.pssAnswers[item.id] === option.value;
+      options.add_child(makeButton(`${option.value} — ${option.label}`, () => {
+        ctx.pssAnswers[item.id] = option.value;
+        if (errorLabel) errorLabel.text = "";
+        render();
+      }, { size: 13, width: 170, color: selected ? C.gold : C.parchmentDim }));
+    }
+
+    errorLabel = makeLabel("", { size: 12, color: C.danger });
+    box.add_child(errorLabel);
+
+    const actions = hbox(10);
+    box.add_child(actions);
+    if (index > 0) actions.add_child(makeButton(t(ctx, "research.prev"), () => {
+      index -= 1;
+      render();
+    }, { width: 150, color: C.muted }));
+    actions.add_child(makeButton(index < q.items.length - 1 ? t(ctx, "research.next") : t(ctx, "research.continue"), () => {
+      const current = q.items[index];
+      if (ctx.pssAnswers[current.id] === undefined) {
+        if (errorLabel) errorLabel.text = t(ctx, "research.required");
+        return;
+      }
+      if (index < q.items.length - 1) {
+        index += 1;
+        render();
+        return;
+      }
+      ctx.showPrologue();
+    }, { primary: true, width: 170 }));
+  }
+
+  render();
+  return { node, back: () => ctx.showMenu() };
+}
+
+export function buildControlsScreen(ctx: AppContext): ScreenHandle {
+  const { node, box } = researchScreen();
+  setMood(ctx, "dawn", "bronn");
+
+  function render(): void {
+    clearChildren(box);
+    box.add_child(makeCaption(t(ctx, "research.controlsTitle")));
+    researchText(box, t(ctx, "research.likeSelf"), 14);
+    const selfRow = hbox(6);
+    box.add_child(selfRow);
+    for (let value = 1; value <= 5; value += 1) {
+      selfRow.add_child(makeButton(String(value), () => {
+        ctx.controls.likeSelf = value;
+        render();
+      }, {
+        size: 14,
+        width: 80,
+        color: ctx.controls.likeSelf === value ? C.gold : C.parchmentDim,
+      }));
+    }
+
+    researchText(box, t(ctx, "research.firstRun"), 14);
+    const runRow = hbox(8);
+    box.add_child(runRow);
+    runRow.add_child(makeButton(t(ctx, "research.yes"), () => {
+      ctx.controls.firstRun = true;
+      render();
+    }, { width: 120, color: ctx.controls.firstRun ? C.gold : C.parchmentDim }));
+    runRow.add_child(makeButton(t(ctx, "research.no"), () => {
+      ctx.controls.firstRun = false;
+      render();
+    }, { width: 120, color: !ctx.controls.firstRun ? C.gold : C.parchmentDim }));
+
+    researchText(box, t(ctx, "research.gender"), 12, C.muted);
+    const genderRow = hbox(6);
+    box.add_child(genderRow);
+    const genders: Array<[string, string]> = [
+      ["female", t(ctx, "research.genderFemale")],
+      ["male", t(ctx, "research.genderMale")],
+      ["other", t(ctx, "research.genderOther")],
+    ];
+    for (const [value, label] of genders) {
+      genderRow.add_child(makeButton(label, () => {
+        ctx.controls.gender = value;
+        render();
+      }, { size: 12, width: 150, color: ctx.controls.gender === value ? C.gold : C.parchmentDim }));
+    }
+
+    researchText(box, t(ctx, "research.ageGroup"), 12, C.muted);
+    const ageRow = hbox(6);
+    box.add_child(ageRow);
+    const ages: Array<[string, string]> = [
+      ["18-24", t(ctx, "research.age18_24")],
+      ["25-34", t(ctx, "research.age25_34")],
+      ["35-44", t(ctx, "research.age35_44")],
+      ["45+", t(ctx, "research.age45Plus")],
+    ];
+    for (const [value, label] of ages) {
+      ageRow.add_child(makeButton(label, () => {
+        ctx.controls.ageGroup = value;
+        render();
+      }, { size: 12, width: 150, color: ctx.controls.ageGroup === value ? C.gold : C.parchmentDim }));
+    }
+
+    box.add_child(makeButton(t(ctx, "research.skip"), () => {
+      ctx.controls.gender = undefined;
+      ctx.controls.ageGroup = undefined;
+      render();
+    }, { size: 12, width: 180, color: C.muted }));
+    box.add_child(makeButton(t(ctx, "research.continue"), () => ctx.showConfirm(), { primary: true, width: 180 }));
+  }
+
+  render();
+  return { node, back: () => ctx.showMenu() };
+}
+
+export function buildConfirmScreen(ctx: AppContext): ScreenHandle {
+  const { node, box } = researchScreen();
+  setMood(ctx, "dark", "bronn");
+  box.add_child(makeCaption(t(ctx, "research.confirmTitle")));
+  researchText(box, t(ctx, "research.confirmText"), 14, C.parchmentDim, 1020);
+  const actions = hbox(10);
+  box.add_child(actions);
+  actions.add_child(makeButton(t(ctx, "research.save"), () => ctx.confirmSave(), { primary: true, width: 220 }));
+  actions.add_child(makeButton(t(ctx, "research.cancel"), () => ctx.showMenu(), { width: 200, color: C.muted }));
+  return { node, back: () => ctx.showMenu() };
+}
+
+export function buildReportScreen(ctx: AppContext): ScreenHandle {
+  const { node, box } = researchScreen();
+  setMood(ctx, "dawn", "bronn");
+  box.add_child(makeCaption(t(ctx, "research.reportTitle")));
+  researchText(box, t(ctx, "research.saved"), 13, C.muted, 1020);
+  box.add_child(spacer(6));
+  researchText(box, ctx.analysis?.text ?? t(ctx, "research.insufficient"), 16, C.parchment, 1020);
+  box.add_child(makeButton(t(ctx, "research.menu"), () => {
+    ctx.clearResearch();
+    ctx.showMenu();
+  }, { primary: true, width: 180 }));
+  return { node, back: () => ctx.showMenu() };
 }
 
 /* ------------------------------------------------------------------ */
