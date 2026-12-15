@@ -3,14 +3,19 @@ import type {
   CharactersData,
   ChecksData,
   ChoiceOption,
+  CodebookData,
   EndingsData,
   Mission,
   MissionSession,
   UiStrings,
   WorldData,
 } from "../core/types";
+import type { PSSQuestionnaire } from "../core/types/pss";
+import type { AnalysisResult } from "../core/psych/analyzer";
+import type { SessionBuffer } from "../core/psych/sessionBuffer";
 import type { BattleDef, BattleState, UnitDef } from "../core/combat";
 import { evaluateCheck, conditionText } from "../core/checks";
+import { balancedOrder } from "../platform/order";
 import { bfsPath, parseMap } from "../core/world";
 import {
   attack,
@@ -52,12 +57,26 @@ export interface AppContext {
   checks: ChecksData;
   world: WorldData;
   combat: { units: Record<string, UnitDef>; battles: BattleDef[] };
+  pss: PSSQuestionnaire;
+  codebook: CodebookData;
+  buffer: SessionBuffer;
+  pssAnswers: Record<number, number>;
+  researchOrder: Record<string, string[]>;
+  controls: { likeSelf: number; firstRun: boolean; gender?: string; ageGroup?: string };
+  analysis: AnalysisResult | null;
   mode: GameMode;
   backdrop: BackdropHandle;
   firstMissionId: string;
   showMenu(): void;
   startPlay(): void;
   startResearch(): void;
+  showConsent(): void;
+  showPss(): void;
+  showControls(): void;
+  showConfirm(): void;
+  showReport(): void;
+  confirmSave(): void;
+  clearResearch(): void;
   showMission(missionId: string, episodeIndex?: number): void;
   showDebrief(session: MissionSession): void;
   showAbout(): void;
@@ -178,6 +197,7 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
   let battleSelected = "";
   let battleMessage = "";
   let battleDone = false;
+  let displayOrder: string[] | null = null;
   let outcomeText = "";
 
   const root = screenMargin(64, 40, 64, 40);
@@ -195,6 +215,7 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
   const episodeLabel = makeCaption("");
   const locationLabel = makeLabel("", { size: 14, color: C.parchmentDim, wrap: false });
   const hudLabel = makeLabel("", { size: 12, color: C.muted, wrap: false });
+  hudLabel.visible = ctx.mode === "play";
   left.add_child(episodeLabel);
   left.add_child(locationLabel);
   left.add_child(hudLabel);
@@ -312,6 +333,7 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
     updateHud();
 
     checkResult = null;
+    displayOrder = null;
     if (currentCheck()) {
       renderCheck();
       return;
@@ -368,9 +390,17 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
     const options = vbox(8);
     box.add_child(options);
 
-    for (const option of choice.options) {
+    if (ctx.mode === "research" && !displayOrder) {
+      displayOrder = balancedOrder(choice.options.map((option) => option.id));
+      ctx.researchOrder[currentEpisode().id] = [...displayOrder];
+    }
+    const ordered = displayOrder
+      ? displayOrder.map((id) => choice.options.find((option) => option.id === id)!).filter(Boolean)
+      : choice.options;
+
+    for (const option of ordered) {
       const button = makeButton(option.label, () => choose(option), { align: "left", size: 17 });
-      if (option.hint) button.tooltip_text = option.hint;
+      if (option.hint && ctx.mode === "play") button.tooltip_text = option.hint;
       options.add_child(button);
     }
   }
@@ -379,6 +409,13 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
     const result = applyChoice(session, mission, currentEpisode(), option);
     session = result.session;
     updateHud();
+    if (ctx.mode === "research") {
+      ctx.buffer.add(
+        currentEpisode().id,
+        option.id,
+        ctx.researchOrder[currentEpisode().id] ?? currentEpisode().choice.options.map((entry) => entry.id),
+      );
+    }
     logEvent("choice", {
       option: option.id,
       tag: option.tag,
@@ -560,6 +597,10 @@ export function buildMission(ctx: AppContext, missionId: string, startIndex = 0)
   function nextEpisode(): void {
     if (index + 1 < mission.episodes.length) {
       loadEpisode(index + 1);
+      return;
+    }
+    if (ctx.mode === "research") {
+      ctx.showControls();
       return;
     }
     ctx.showDebrief(session);
@@ -854,6 +895,161 @@ export function buildAbout(ctx: AppContext): ScreenHandle {
     advance: () => ctx.showMenu(),
     back: () => ctx.showMenu(),
   };
+}
+
+/* ------------------------------------------------------------------ */
+/* Исследовательский режим: согласие, PSS-10, вопросы, отчёт          */
+/* ------------------------------------------------------------------ */
+
+function researchScreen(): { node: Control; box: VBoxContainer } {
+  const node = new Control();
+  node.set_anchors_and_offsets_preset(15);
+  node.mouse_filter = 2;
+  const root = screenMargin(80, 48, 80, 48);
+  node.add_child(root);
+  const panel = makePanel(C.panel, 0.95, C.goldDim, 10, 30);
+  root.add_child(panel);
+  const box = vbox(12);
+  panel.add_child(box);
+  return { node, box };
+}
+
+function researchText(box: VBoxContainer, text: string, size = 14, color = C.parchmentDim, width = 1040): void {
+  box.add_child(makeLabel(text, { size, color, width }));
+}
+
+export function buildConsentScreen(ctx: AppContext): ScreenHandle {
+  const { node, box } = researchScreen();
+  setMood(ctx, "dark", "celestina");
+  let adult = false;
+
+  box.add_child(makeCaption(t(ctx, "research.consentTitle")));
+  researchText(box, t(ctx, "research.consentText"), 13, C.parchmentDim, 1020);
+
+  const check = makeButton(t(ctx, "research.adult"), () => {
+    adult = !adult;
+    check.text = `${adult ? "[x]" : "[ ]"} ${t(ctx, "research.adult")}`;
+  }, { size: 14, color: C.muted, width: 340 });
+  check.text = `[ ] ${t(ctx, "research.adult")}`;
+  box.add_child(check);
+
+  const actions = hbox(10);
+  box.add_child(actions);
+  actions.add_child(makeButton(t(ctx, "research.agree"), () => {
+    if (!adult) return;
+    ctx.showPss();
+  }, { primary: true, width: 180 }));
+  actions.add_child(makeButton(t(ctx, "research.back"), () => ctx.showMenu(), { width: 160, color: C.muted }));
+
+  return { node, back: () => ctx.showMenu() };
+}
+
+export function buildPssScreen(ctx: AppContext): ScreenHandle {
+  const { node, box } = researchScreen();
+  setMood(ctx, "menu", "celestina");
+  const q = ctx.pss;
+  let index = 0;
+  let errorLabel: Label | null = null;
+
+  function render(): void {
+    clearChildren(box);
+    const item = q.items[index];
+    box.add_child(makeCaption(t(ctx, "research.pssIntro")));
+    researchText(box, q.instruction, 12, C.muted, 1020);
+    box.add_child(spacer(4));
+    researchText(box, `${q.prompt} ${item.text}`, 17, C.parchment, 1020);
+    box.add_child(spacer(6));
+
+    const options = hbox(6);
+    box.add_child(options);
+    for (const option of q.scale.options) {
+      const selected = ctx.pssAnswers[item.id] === option.value;
+      options.add_child(makeButton(`${option.value} — ${option.label}`, () => {
+        ctx.pssAnswers[item.id] = option.value;
+        if (errorLabel) errorLabel.text = "";
+        render();
+      }, { size: 13, width: 170, color: selected ? C.gold : C.parchmentDim }));
+    }
+
+    errorLabel = makeLabel("", { size: 12, color: C.danger });
+    box.add_child(errorLabel);
+
+    const actions = hbox(10);
+    box.add_child(actions);
+    if (index > 0) actions.add_child(makeButton(t(ctx, "research.prev"), () => {
+      index -= 1;
+      render();
+    }, { width: 150, color: C.muted }));
+    actions.add_child(makeButton(index < q.items.length - 1 ? t(ctx, "research.next") : t(ctx, "research.continue"), () => {
+      const current = q.items[index];
+      if (ctx.pssAnswers[current.id] === undefined) {
+        if (errorLabel) errorLabel.text = t(ctx, "research.required");
+        return;
+      }
+      if (index < q.items.length - 1) {
+        index += 1;
+        render();
+        return;
+      }
+      ctx.showMission(ctx.firstMissionId, 0);
+    }, { primary: true, width: 170 }));
+  }
+
+  render();
+  return { node, back: () => ctx.showMenu() };
+}
+
+export function buildControlsScreen(ctx: AppContext): ScreenHandle {
+  const { node, box } = researchScreen();
+  setMood(ctx, "dawn", "bronn");
+
+  box.add_child(makeCaption(t(ctx, "research.controlsTitle")));
+  researchText(box, t(ctx, "research.likeSelf"), 14);
+  const selfRow = hbox(6);
+  box.add_child(selfRow);
+  for (let value = 1; value <= 5; value += 1) {
+    selfRow.add_child(makeButton(String(value), () => { ctx.controls.likeSelf = value; }, {
+      size: 14,
+      width: 80,
+      color: ctx.controls.likeSelf === value ? C.gold : C.parchmentDim,
+    }));
+  }
+
+  researchText(box, t(ctx, "research.firstRun"), 14);
+  const runRow = hbox(8);
+  box.add_child(runRow);
+  runRow.add_child(makeButton(t(ctx, "research.yes"), () => { ctx.controls.firstRun = true; }, { width: 120 }));
+  runRow.add_child(makeButton(t(ctx, "research.no"), () => { ctx.controls.firstRun = false; }, { width: 120, color: C.muted }));
+  researchText(box, `${t(ctx, "research.gender")} · ${t(ctx, "research.ageGroup")} — ${t(ctx, "research.skip")}`, 12, C.muted);
+
+  box.add_child(makeButton(t(ctx, "research.continue"), () => ctx.showConfirm(), { primary: true, width: 180 }));
+  return { node, back: () => ctx.showMenu() };
+}
+
+export function buildConfirmScreen(ctx: AppContext): ScreenHandle {
+  const { node, box } = researchScreen();
+  setMood(ctx, "dark", "bronn");
+  box.add_child(makeCaption(t(ctx, "research.confirmTitle")));
+  researchText(box, t(ctx, "research.confirmText"), 14, C.parchmentDim, 1020);
+  const actions = hbox(10);
+  box.add_child(actions);
+  actions.add_child(makeButton(t(ctx, "research.save"), () => ctx.confirmSave(), { primary: true, width: 220 }));
+  actions.add_child(makeButton(t(ctx, "research.cancel"), () => ctx.showMenu(), { width: 200, color: C.muted }));
+  return { node, back: () => ctx.showMenu() };
+}
+
+export function buildReportScreen(ctx: AppContext): ScreenHandle {
+  const { node, box } = researchScreen();
+  setMood(ctx, "dawn", "bronn");
+  box.add_child(makeCaption(t(ctx, "research.reportTitle")));
+  researchText(box, t(ctx, "research.saved"), 13, C.muted, 1020);
+  box.add_child(spacer(6));
+  researchText(box, ctx.analysis?.text ?? t(ctx, "research.insufficient"), 16, C.parchment, 1020);
+  box.add_child(makeButton(t(ctx, "research.menu"), () => {
+    ctx.clearResearch();
+    ctx.showMenu();
+  }, { primary: true, width: 180 }));
+  return { node, back: () => ctx.showMenu() };
 }
 
 /* ------------------------------------------------------------------ */

@@ -149,23 +149,12 @@ describe("механики из prototype.html без PSS", () => {
   });
 });
 
-describe("настольная версия без опросников", () => {
-  it("в данных нет PSS-10 и полей опросника", () => {
+describe("режим play без психологического опросника", () => {
+  it("PSS лежит только в research-данных", () => {
     const files = readdirSync(dataDirectory).filter((name) => name.endsWith(".json"));
     expect(files.some((name) => /pss/i.test(name))).toBe(false);
-
-    const raw = JSON.stringify({
-      ui: loadUi(),
-      mission: loadMission(),
-      endings: loadEndings(),
-      characters: loadCharacters(),
-      index: loadMissionIndex(),
-      checks: readData("checks.json"),
-      world: readData("world.json"),
-      combat: readData("combat.json"),
-    });
-    expect(raw).not.toMatch(/pss/i);
-    expect(raw).not.toMatch(/опросник/i);
     expect(loadUi()).not.toHaveProperty("pss");
+    expect(loadUi().research).toBeDefined();
+    expect(readData("checks.json")).toBeDefined();
   });
 });

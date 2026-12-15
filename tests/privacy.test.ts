@@ -44,9 +44,9 @@ describe("приватность и режимы", () => {
   });
 
   it("запись файлов разрешена только researchStore, удаление — только privacy", () => {
-    expect(findAll("store_string")).toEqual([]);
+    expect(findAll("store_string").every((file) => file === "platform/researchStore.ts")).toBe(true);
     const fileWrites = findAll("FileAccess.open");
-    expect(fileWrites.every((file) => ["platform/privacy.ts", "platform/data.ts"].includes(file))).toBe(true);
+    expect(fileWrites.every((file) => ["platform/privacy.ts", "platform/data.ts", "platform/researchStore.ts"].includes(file))).toBe(true);
     expect(findAll("remove_absolute").every((file) => file === "platform/privacy.ts")).toBe(true);
   });
 

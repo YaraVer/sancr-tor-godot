@@ -1,6 +1,9 @@
 import { Control, InputEvent, OS } from "godot";
 import type { MissionSession } from "../core/types";
 import type { GameMode } from "../core/session/mode";
+import { SessionBuffer } from "../core/psych/sessionBuffer";
+import { analyze, type AnalysisResult } from "../core/psych/analyzer";
+import { saveResearchRecord } from "../platform/researchStore";
 import { buildMissionResult } from "../core/endings";
 import { applyChoice, createSession } from "../core/choices";
 import { loadGameData, type GameData } from "../platform/data";
@@ -13,6 +16,11 @@ import {
   buildMenu,
   buildMission,
   buildMapScreen,
+  buildConsentScreen,
+  buildPssScreen,
+  buildControlsScreen,
+  buildConfirmScreen,
+  buildReportScreen,
   type AppContext,
   type ScreenHandle,
 } from "./screens";
@@ -34,6 +42,11 @@ export default class Main extends Control {
   private current: ScreenHandle | null = null;
   private pending: ScreenHandle | null = null;
   private context!: AppContext;
+  private readonly buffer = new SessionBuffer();
+  private pssAnswers: Record<number, number> = {};
+  private researchOrder: Record<string, string[]> = {};
+  private controls = { likeSelf: 3, firstRun: true, gender: undefined as string | undefined, ageGroup: undefined as string | undefined };
+  private analysis: AnalysisResult | null = null;
   private shotMode = false;
   private shotStage = 0;
   private shotTimer = 0;
@@ -65,8 +78,11 @@ export default class Main extends Control {
 
     const rawArgs = OS.get_cmdline_user_args();
     const tourMode = rawArgs.has("--tour");
+    const tourResearch = rawArgs.has("--tour-research");
     const shotMode = rawArgs.has("--shot");
-    if (tourMode) {
+    if (tourResearch) this.mode = 'research';
+    if (tourMode || tourResearch) {
+      this.context = this.buildContext();
       this.runTour();
       return;
     }
@@ -110,6 +126,15 @@ export default class Main extends Control {
       buildAbout(this.context),
       buildError(["tour"]),
     ];
+    if (this.mode === 'research') {
+      screens.push(
+        buildConsentScreen(this.context),
+        buildPssScreen(this.context),
+        buildControlsScreen(this.context),
+        buildConfirmScreen(this.context),
+        buildReportScreen(this.context),
+      );
+    }
     for (const screen of screens) {
       this.host.add_child(screen.node);
       const children = screen.node.get_child_count();
@@ -225,12 +250,26 @@ export default class Main extends Control {
       checks: this.data.checks,
       world: this.data.world,
       combat: this.data.combat,
+      pss: this.data.pss,
+      codebook: this.data.codebook,
+      buffer: this.buffer,
+      pssAnswers: this.pssAnswers,
+      researchOrder: this.researchOrder,
+      controls: this.controls,
+      analysis: this.analysis,
       mode: this.mode,
       backdrop: this.backdrop,
       firstMissionId: first ? first.id : "",
       showMenu: () => this.showMenu(),
       startPlay: () => this.startPlay(),
       startResearch: () => this.startResearch(),
+      showConsent: () => this.showConsent(),
+      showPss: () => this.showPss(),
+      showControls: () => this.showControls(),
+      showConfirm: () => this.showConfirm(),
+      showReport: () => this.showReport(),
+      confirmSave: () => this.confirmSave(),
+      clearResearch: () => this.clearResearch(),
       showMission: (missionId: string, episodeIndex?: number) => this.showMission(missionId, episodeIndex),
       showDebrief: (session: MissionSession) => this.showDebrief(session),
       showAbout: () => this.swap(buildAbout(this.context)),
@@ -253,6 +292,7 @@ export default class Main extends Control {
 
   private showMenu(): void {
     if (!this.context) return;
+    if (this.mode === 'research') this.clearResearch();
     this.swap(buildMenu(this.context));
   }
 
@@ -264,9 +304,66 @@ export default class Main extends Control {
 
   private startResearch(): void {
     this.mode = 'research';
+    this.clearResearch();
     this.context = this.buildContext();
-    // P3 добавит согласие и PSS-10 до пролога; сейчас только тестовый вход.
-    this.showMission(this.context.firstMissionId, 0);
+    this.swap(buildConsentScreen(this.context));
+  }
+
+  private showConsent(): void {
+    this.swap(buildConsentScreen(this.context));
+  }
+
+  private showPss(): void {
+    this.pssAnswers = {};
+    this.context = this.buildContext();
+    this.swap(buildPssScreen(this.context));
+  }
+
+  private showControls(): void {
+    this.swap(buildControlsScreen(this.context));
+  }
+
+  private showConfirm(): void {
+    this.swap(buildConfirmScreen(this.context));
+  }
+
+  private confirmSave(): void {
+    const available: Record<string, string[]> = {};
+    const labels: Record<string, string> = {};
+    for (const episode of this.data.missions[this.context.firstMissionId].episodes) {
+      available[episode.id] = episode.choice.options.map((option) => option.id);
+      labels[episode.id] = episode.title;
+    }
+    this.analysis = analyze({
+      records: this.buffer.all(),
+      available,
+      labels,
+      codebook: this.data.codebook,
+    });
+    saveResearchRecord({
+      buildVersion: this.data.ui.app.version,
+      codebookVersion: this.data.codebook.version,
+      pssVersion: this.data.pss.version,
+      pss: this.pssAnswers,
+      choices: Object.fromEntries(this.buffer.all().map((entry) => [entry.situation, entry.optionId])),
+      order: this.researchOrder,
+      controls: this.controls,
+    });
+    this.context = this.buildContext();
+    this.swap(buildReportScreen(this.context));
+  }
+
+  private showReport(): void {
+    this.swap(buildReportScreen(this.context));
+  }
+
+  private clearResearch(): void {
+    this.buffer.clear();
+    this.pssAnswers = {};
+    this.researchOrder = {};
+    this.controls = { likeSelf: 3, firstRun: true, gender: undefined, ageGroup: undefined };
+    this.analysis = null;
+    if (this.context) this.context = this.buildContext();
   }
 
   private showMission(missionId: string, episodeIndex = 0): void {

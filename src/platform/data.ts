@@ -3,12 +3,14 @@ import type { BattleDef, UnitDef } from "../core/combat";
 import type {
   CharactersData,
   ChecksData,
+  CodebookData,
   EndingsData,
   Mission,
   MissionIndex,
   UiStrings,
   WorldData,
 } from "../core/types";
+import type { PSSQuestionnaire } from "../core/types/pss";
 import {
   validateCharacters,
   validateEndings,
@@ -32,6 +34,8 @@ export interface GameData {
   checks: ChecksData;
   world: WorldData;
   combat: CombatData;
+  pss: PSSQuestionnaire;
+  codebook: CodebookData;
 }
 
 export interface LoadResult {
@@ -67,6 +71,8 @@ export function loadGameData(): LoadResult {
     const checks = loadJson<ChecksData>("res://data/checks.json");
     const world = loadJson<WorldData>("res://data/world.json");
     const combat = loadJson<CombatData>("res://data/combat.json");
+    const pss = loadJson<PSSQuestionnaire>("res://data/psych/pss10.json");
+    const codebook = loadJson<CodebookData>("res://data/psych/codebook.json");
 
     errors.push(...formatIssues("characters", validateCharacters(characters)));
     errors.push(...formatIssues("missions/index", validateMissionIndex(missionIndex)));
@@ -76,6 +82,8 @@ export function loadGameData(): LoadResult {
     if (!Array.isArray(world.zones) || world.zones.length === 0) errors.push("world: нет зон");
     if (!Array.isArray(combat.battles) || combat.battles.length === 0) errors.push("combat: нет боёв");
     if (!combat.units || typeof combat.units !== "object") errors.push("combat: нет таблицы юнитов");
+    if (!Array.isArray(pss.items) || pss.items.length !== 10) errors.push("pss10: ожидается 10 пунктов");
+    if (!codebook.map || Object.keys(codebook.map).length === 0) errors.push("codebook: пустая книга");
 
     const missions: Record<string, Mission> = {};
     for (const entry of missionIndex.missions) {
@@ -95,7 +103,7 @@ export function loadGameData(): LoadResult {
     if (errors.length > 0) return { errors };
     return {
       errors: [],
-      data: { ui, characters, missionIndex, missions, endings, checks, world, combat },
+      data: { ui, characters, missionIndex, missions, endings, checks, world, combat, pss, codebook },
     };
   } catch (error) {
     return { errors: [...errors, String(error)] };
