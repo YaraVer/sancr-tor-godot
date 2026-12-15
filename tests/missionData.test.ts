@@ -99,6 +99,9 @@ describe("строки интерфейса", () => {
       "mission.battle",
       "mission.check",
       "mission.checkCondition",
+      "research.consentText",
+      "research.genderFemale",
+      "research.age45Plus",
     ]) {
       expect(tr(ui as unknown as Record<string, unknown>, key)).not.toBe(key);
     }

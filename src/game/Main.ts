@@ -304,7 +304,8 @@ export default class Main extends Control {
   private startPlay(): void {
     this.mode = 'play';
     this.context = this.buildContext();
-    this.showMission(this.context.firstMissionId, 0);
+    // Пролог проходят оба режима; PSS-10 и согласие — только research.
+    this.swap(buildPrologueScreen(this.context));
   }
 
   private startResearch(): void {

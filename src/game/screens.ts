@@ -1055,26 +1055,75 @@ export function buildControlsScreen(ctx: AppContext): ScreenHandle {
   const { node, box } = researchScreen();
   setMood(ctx, "dawn", "bronn");
 
-  box.add_child(makeCaption(t(ctx, "research.controlsTitle")));
-  researchText(box, t(ctx, "research.likeSelf"), 14);
-  const selfRow = hbox(6);
-  box.add_child(selfRow);
-  for (let value = 1; value <= 5; value += 1) {
-    selfRow.add_child(makeButton(String(value), () => { ctx.controls.likeSelf = value; }, {
-      size: 14,
-      width: 80,
-      color: ctx.controls.likeSelf === value ? C.gold : C.parchmentDim,
-    }));
+  function render(): void {
+    clearChildren(box);
+    box.add_child(makeCaption(t(ctx, "research.controlsTitle")));
+    researchText(box, t(ctx, "research.likeSelf"), 14);
+    const selfRow = hbox(6);
+    box.add_child(selfRow);
+    for (let value = 1; value <= 5; value += 1) {
+      selfRow.add_child(makeButton(String(value), () => {
+        ctx.controls.likeSelf = value;
+        render();
+      }, {
+        size: 14,
+        width: 80,
+        color: ctx.controls.likeSelf === value ? C.gold : C.parchmentDim,
+      }));
+    }
+
+    researchText(box, t(ctx, "research.firstRun"), 14);
+    const runRow = hbox(8);
+    box.add_child(runRow);
+    runRow.add_child(makeButton(t(ctx, "research.yes"), () => {
+      ctx.controls.firstRun = true;
+      render();
+    }, { width: 120, color: ctx.controls.firstRun ? C.gold : C.parchmentDim }));
+    runRow.add_child(makeButton(t(ctx, "research.no"), () => {
+      ctx.controls.firstRun = false;
+      render();
+    }, { width: 120, color: !ctx.controls.firstRun ? C.gold : C.parchmentDim }));
+
+    researchText(box, t(ctx, "research.gender"), 12, C.muted);
+    const genderRow = hbox(6);
+    box.add_child(genderRow);
+    const genders: Array<[string, string]> = [
+      ["female", t(ctx, "research.genderFemale")],
+      ["male", t(ctx, "research.genderMale")],
+      ["other", t(ctx, "research.genderOther")],
+    ];
+    for (const [value, label] of genders) {
+      genderRow.add_child(makeButton(label, () => {
+        ctx.controls.gender = value;
+        render();
+      }, { size: 12, width: 150, color: ctx.controls.gender === value ? C.gold : C.parchmentDim }));
+    }
+
+    researchText(box, t(ctx, "research.ageGroup"), 12, C.muted);
+    const ageRow = hbox(6);
+    box.add_child(ageRow);
+    const ages: Array<[string, string]> = [
+      ["18-24", t(ctx, "research.age18_24")],
+      ["25-34", t(ctx, "research.age25_34")],
+      ["35-44", t(ctx, "research.age35_44")],
+      ["45+", t(ctx, "research.age45Plus")],
+    ];
+    for (const [value, label] of ages) {
+      ageRow.add_child(makeButton(label, () => {
+        ctx.controls.ageGroup = value;
+        render();
+      }, { size: 12, width: 150, color: ctx.controls.ageGroup === value ? C.gold : C.parchmentDim }));
+    }
+
+    box.add_child(makeButton(t(ctx, "research.skip"), () => {
+      ctx.controls.gender = undefined;
+      ctx.controls.ageGroup = undefined;
+      render();
+    }, { size: 12, width: 180, color: C.muted }));
+    box.add_child(makeButton(t(ctx, "research.continue"), () => ctx.showConfirm(), { primary: true, width: 180 }));
   }
 
-  researchText(box, t(ctx, "research.firstRun"), 14);
-  const runRow = hbox(8);
-  box.add_child(runRow);
-  runRow.add_child(makeButton(t(ctx, "research.yes"), () => { ctx.controls.firstRun = true; }, { width: 120 }));
-  runRow.add_child(makeButton(t(ctx, "research.no"), () => { ctx.controls.firstRun = false; }, { width: 120, color: C.muted }));
-  researchText(box, `${t(ctx, "research.gender")} · ${t(ctx, "research.ageGroup")} — ${t(ctx, "research.skip")}`, 12, C.muted);
-
-  box.add_child(makeButton(t(ctx, "research.continue"), () => ctx.showConfirm(), { primary: true, width: 180 }));
+  render();
   return { node, back: () => ctx.showMenu() };
 }
 
