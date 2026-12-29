@@ -1,0 +1,160 @@
+{
+ "charles": {
+  "name": "Шарль де Крон",
+  "role": "Сержант Легиона Норд-Альт",
+  "sprite": "assets/characters/pixel/charles_walk.png",
+  "party": true,
+  "portrait": "assets/portraits/charles.png",
+  "spriteKey": "charles",
+  "combatStats": {
+   "hp": 22,
+   "attack": 5,
+   "defense": 2
+  },
+  "pixelSprite": "assets/characters/pixel/charles.png",
+  "idleSprite": "assets/characters/pixel/charles_idle.png",
+  "bedSprite": "assets/characters/pixel/charles_lying.png",
+  "blanketSprite": "assets/props/room/charles_blanket.png"
+ },
+ "celestina": {
+  "name": "Селестина",
+  "role": "Паладин · командир отряда",
+  "sprite": "assets/characters/pixel/celestina_walk.png",
+  "party": true,
+  "portrait": "assets/portraits/celestina.png",
+  "spriteKey": "celestina",
+  "combatStats": {
+   "hp": 26,
+   "attack": 6,
+   "defense": 3
+  },
+  "pixelSprite": "assets/characters/pixel/celestina.png",
+  "idleSprite": "assets/characters/pixel/celestina_idle.png"
+ },
+ "katarina": {
+  "name": "Катарина",
+  "role": "Боевая сестра паладинов Мелиокса",
+  "sprite": "assets/characters/pixel/katarina_walk.png",
+  "party": false,
+  "portrait": "assets/portraits/katarina.png",
+  "spriteKey": "katarina",
+  "combatStats": {
+   "hp": 20,
+   "attack": 4,
+   "defense": 2
+  },
+  "pixelSprite": "assets/characters/pixel/katarina.png",
+  "idleSprite": "assets/characters/pixel/katarina_idle.png"
+ },
+ "tan": {
+  "name": "Тан Громвал Громовой Молот",
+  "role": "Дварф · командир 12-го хирда",
+  "sprite": "assets/characters/pixel/tan_walk.png",
+  "portrait": "assets/portraits/tan.png",
+  "spriteKey": "tan",
+  "combatStats": {
+   "hp": 30,
+   "attack": 7,
+   "defense": 4
+  },
+  "pixelSprite": "assets/characters/pixel/tan.png",
+  "idleSprite": "assets/characters/pixel/tan_idle.png"
+ },
+ "bronn": {
+  "name": "Бронн из Мирдрана",
+  "role": "Дварф · жрец Предков",
+  "sprite": "assets/characters/pixel/bronn_walk.png",
+  "portrait": "assets/portraits/bronn.png",
+  "spriteKey": "bronn",
+  "combatStats": {
+   "hp": 20,
+   "attack": 4,
+   "defense": 3
+  },
+  "pixelSprite": "assets/characters/pixel/bronn.png",
+  "idleSprite": "assets/characters/pixel/bronn_idle.png"
+ },
+ "pyrokar": {
+  "name": "Пирокар Чигаро",
+  "role": "Маг Огня · наставник Ксанда",
+  "sprite": "assets/characters/pixel/pyrokar_walk.png",
+  "portrait": "assets/portraits/pyrokar.png",
+  "spriteKey": "pyrokar",
+  "combatStats": {
+   "hp": 18,
+   "attack": 6,
+   "defense": 2
+  },
+  "pixelSprite": "assets/characters/pixel/pyrokar.png",
+  "idleSprite": "assets/characters/pixel/pyrokar_idle.png"
+ },
+ "xand": {
+  "name": "Ксанд из Нивии",
+  "role": "Ученик Пирокара",
+  "sprite": "assets/characters/pixel/xand_walk.png",
+  "portrait": "assets/portraits/xand.png",
+  "spriteKey": "xand",
+  "pixelSprite": "assets/characters/pixel/xand.png",
+  "idleSprite": "assets/characters/pixel/xand_idle.png"
+ },
+ "herrick": {
+  "name": "Геррик",
+  "role": "Хозяин Последнего Приюта",
+  "sprite": "assets/characters/pixel/herrick_walk.png",
+  "portrait": "assets/portraits/herrick.png",
+  "spriteKey": "herrick",
+  "pixelSprite": "assets/characters/pixel/herrick.png",
+  "idleSprite": "assets/characters/pixel/herrick_idle.png"
+ },
+ "tardin": {
+  "name": "Тардин",
+  "role": "Командир из двадцатки Тана",
+  "portrait": "assets/portraits/tardin.png",
+  "idleSprite": "assets/atlas/tardin.png"
+ },
+ "grudo": {
+  "name": "Грудо",
+  "role": "Командир из двадцатки Тана",
+  "portrait": "assets/portraits/grudo.png",
+  "idleSprite": "assets/atlas/grudo.png"
+ },
+ "balin": {
+  "name": "Балин",
+  "role": "Дварф · хозяин трофейных бочонков",
+  "portrait": "assets/portraits/balin.png",
+  "idleSprite": "assets/atlas/balin.png"
+ },
+ "dvalin": {
+  "name": "Двалин",
+  "role": "Дварф · брат Балина",
+  "portrait": "assets/portraits/dvalin.png",
+  "idleSprite": "assets/atlas/dvalin.png"
+ },
+ "hillmi": {
+  "name": "Хиллми",
+  "role": "Полуросличка · контакт в лагере",
+  "portrait": "assets/portraits/hillmi.png",
+  "idleSprite": "assets/atlas/hillmi.png"
+ },
+ "patrol_guard": {
+  "name": "Дварфийский патруль",
+  "role": "Караул на горной дороге",
+  "portrait": "assets/portraits/patrol_guard.png",
+  "idleSprite": "assets/atlas/patrol_guard.png",
+  "spriteKey": "patrol_guard"
+ },
+ "minzen": {
+  "name": "Минзен",
+  "role": "Алхимик из Нивия · торговец на первом этаже",
+  "portrait": "assets/portraits/minzen.png",
+  "party": false,
+  "status": "dialogue_not_authored",
+  "idleSprite": "assets/atlas/minzen.png"
+ },
+ "zereks": {
+  "name": "Зерекс Илийский",
+  "role": "Некромант",
+  "portrait": "assets/portraits/zereks.png",
+  "idleSprite": "assets/atlas/zereks.png"
+ }
+}

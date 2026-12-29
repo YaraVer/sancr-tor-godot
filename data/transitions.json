@@ -1,0 +1,262 @@
+{
+ "charles_room": {
+  "room_door": {
+   "map": "corridor_2f",
+   "label": "Выйти в коридор",
+   "source": "charles_room",
+   "trigger": "room_door",
+   "spawn": [
+    1,
+    1,
+    0
+   ],
+   "require": "prologue1Complete",
+   "setFlag": "entered_corridor_2f"
+  }
+ },
+ "corridor_2f": {
+  "door_charles": {
+   "map": "charles_room",
+   "source": "corridor_2f",
+   "trigger": "door_charles",
+   "spawn": [
+    4,
+    4,
+    2
+   ],
+   "require": null,
+   "setFlag": "entered_charles_room"
+  },
+  "door_celestina": {
+   "map": "celestina_room",
+   "source": "corridor_2f",
+   "trigger": "door_celestina",
+   "spawn": [
+    4,
+    4,
+    2
+   ],
+   "require": null,
+   "setFlag": "entered_celestina_room"
+  },
+  "stairs_down": {
+   "map": "hall_1f",
+   "source": "corridor_2f",
+   "trigger": "stairs_down",
+   "spawn": [
+    8,
+    7,
+    0
+   ],
+   "require": "prologue2Complete",
+   "setFlag": "entered_hall_1f"
+  },
+  "door_katarina": {
+   "map": "katarina_room",
+   "label": "Комната Катарины",
+   "source": "corridor_2f",
+   "trigger": "door_katarina",
+   "spawn": [
+    4,
+    4,
+    2
+   ],
+   "require": null,
+   "setFlag": "entered_katarina_room"
+  },
+  "door_iledai": {
+   "action": "room_unavailable",
+   "source": "corridor_2f",
+   "trigger": "door_iledai"
+  },
+  "door_aylin": {
+   "action": "room_unavailable",
+   "source": "corridor_2f",
+   "trigger": "door_aylin"
+  },
+  "door_pyrokar": {
+   "action": "room_unavailable",
+   "source": "corridor_2f",
+   "trigger": "door_pyrokar"
+  }
+ },
+ "celestina_room": {
+  "back_corridor": {
+   "map": "corridor_2f",
+   "source": "celestina_room",
+   "trigger": "back_corridor",
+   "spawn": [
+    1,
+    7,
+    0
+   ],
+   "require": null,
+   "setFlag": "entered_corridor_2f"
+  }
+ },
+ "hall_1f": {
+  "stairs_up": {
+   "map": "corridor_2f",
+   "source": "hall_1f",
+   "trigger": "stairs_up",
+   "spawn": [
+    7,
+    8,
+    0
+   ],
+   "require": null,
+   "setFlag": "entered_corridor_2f"
+  },
+  "stairs_cellar": {
+   "map": "cellar",
+   "label": "Спуск в подвал",
+   "lock": {
+    "item": "Key002-Pdvl",
+    "consume": false,
+    "keep": true,
+    "text": "Заперто."
+   },
+   "source": "hall_1f",
+   "trigger": "stairs_cellar",
+   "spawn": [
+    4,
+    4,
+    3
+   ],
+   "require": null,
+   "setFlag": "entered_cellar"
+  },
+  "kitchen_door": {
+   "map": "kitchen",
+   "source": "hall_1f",
+   "trigger": "kitchen_door",
+   "spawn": [
+    4,
+    4,
+    0
+   ],
+   "require": null,
+   "setFlag": "entered_kitchen"
+  },
+  "front_door": {
+   "map": "refugee_camp",
+   "source": "hall_1f",
+   "trigger": "front_door",
+   "spawn": [
+    4,
+    5,
+    1
+   ],
+   "require": null,
+   "setFlag": "entered_refugee_camp"
+  }
+ },
+ "kitchen": {
+  "back_hall": {
+   "map": "hall_1f",
+   "source": "kitchen",
+   "trigger": "back_hall",
+   "spawn": [
+    8,
+    7,
+    0
+   ],
+   "require": null,
+   "setFlag": "entered_hall_1f"
+  }
+ },
+ "cellar": {
+  "stairs_hall": {
+   "map": "hall_1f",
+   "source": "cellar",
+   "trigger": "stairs_hall",
+   "spawn": [
+    8,
+    7,
+    0
+   ],
+   "require": null,
+   "setFlag": "entered_hall_1f"
+  }
+ },
+ "refugee_camp": {
+  "back_to_tavern": {
+   "map": "hall_1f",
+   "source": "refugee_camp",
+   "trigger": "back_to_tavern",
+   "spawn": [
+    8,
+    7,
+    0
+   ],
+   "require": null,
+   "setFlag": "entered_hall_1f"
+  },
+  "mountain_gate": {
+   "map": "hideout",
+   "source": "refugee_camp",
+   "trigger": "mountain_gate",
+   "spawn": [
+    4,
+    5,
+    3
+   ],
+   "require": "letterReceived",
+   "setFlag": "entered_hideout"
+  }
+ },
+ "hideout": {
+  "cave_exit": {
+   "map": "refugee_camp",
+   "source": "hideout",
+   "trigger": "cave_exit",
+   "spawn": [
+    4,
+    5,
+    1
+   ],
+   "require": null,
+   "setFlag": "entered_refugee_camp"
+  },
+  "road_exit": {
+   "map": "patrol_road",
+   "source": "hideout",
+   "trigger": "road_exit",
+   "spawn": [
+    4,
+    5,
+    0
+   ],
+   "require": "kegsSwapped",
+   "setFlag": "entered_patrol_road"
+  }
+ },
+ "patrol_road": {
+  "road_back": {
+   "map": "refugee_camp",
+   "source": "patrol_road",
+   "trigger": "road_back",
+   "spawn": [
+    4,
+    5,
+    1
+   ],
+   "require": null,
+   "setFlag": "entered_refugee_camp"
+  }
+ },
+ "katarina_room": {
+  "back_corridor": {
+   "map": "corridor_2f",
+   "source": "katarina_room",
+   "trigger": "back_corridor",
+   "spawn": [
+    1,
+    4,
+    0
+   ],
+   "require": null,
+   "setFlag": "entered_corridor_2f"
+  }
+ }
+}

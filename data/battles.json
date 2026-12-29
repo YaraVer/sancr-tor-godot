@@ -1,0 +1,173 @@
+{
+  "rules": {
+    "damage": "rawHit → reduction → absorbed (src/systems/combat.js, progression.js)",
+    "randomness": "Огонь использует сохраняемое состояние генератора. Физические атаки детерминированы.",
+    "note": "Характеристики юнитов - тестовые игровые значения, не психологические переменные.",
+    "projectiles": {
+      "pyrokar": {
+        "range": 5,
+        "effect": "fireball-impact"
+      }
+    }
+  },
+  "maps": [
+    {
+      "id": "patrol_road_battle",
+      "title": "Горная дорога · Патруль",
+      "source": "Пролог: проверка бочонков на горной дороге",
+      "playerUnits": [
+        {
+          "id": "charles",
+          "name": "Шарль",
+          "hp": 22,
+          "maxHp": 22,
+          "attack": 5,
+          "defense": 2
+        },
+        {
+          "id": "katarina",
+          "name": "Катарина",
+          "hp": 20,
+          "maxHp": 20,
+          "attack": 4,
+          "defense": 2
+        },
+        {
+          "id": "tan",
+          "name": "Тан",
+          "hp": 28,
+          "maxHp": 28,
+          "attack": 6,
+          "defense": 4
+        }
+      ],
+      "enemyUnits": [
+        {
+          "id": "guard_1",
+          "name": "Патрульный",
+          "hp": 16,
+          "maxHp": 16,
+          "attack": 4,
+          "defense": 2
+        },
+        {
+          "id": "guard_2",
+          "name": "Патрульный",
+          "hp": 16,
+          "maxHp": 16,
+          "attack": 4,
+          "defense": 2
+        },
+        {
+          "id": "guard_3",
+          "name": "Старший патруля",
+          "hp": 20,
+          "maxHp": 20,
+          "attack": 5,
+          "defense": 3
+        }
+      ],
+      "victory": "Телега проходит; репутационные последствия не рассчитываются без авторских правил."
+    },
+    {
+      "id": "cauldron_hall",
+      "title": "Зал котла · Бледные Стражи",
+      "source": "Существующая ветка E3-E5 / encounter battle-cauldron",
+      "playerUnits": [
+        {
+          "id": "celestina",
+          "name": "Селестина",
+          "hp": 26,
+          "maxHp": 26,
+          "attack": 6,
+          "defense": 3
+        },
+        {
+          "id": "tan",
+          "name": "Тан",
+          "hp": 30,
+          "maxHp": 30,
+          "attack": 7,
+          "defense": 4
+        },
+        {
+          "id": "pyrokar",
+          "name": "Пирокар",
+          "hp": 18,
+          "maxHp": 18,
+          "attack": 6,
+          "defense": 2
+        }
+      ],
+      "enemyUnits": [
+        {
+          "id": "pale_guard_1",
+          "name": "Бледный Страж",
+          "hp": 22,
+          "maxHp": 22,
+          "attack": 6,
+          "defense": 3
+        },
+        {
+          "id": "pale_guard_2",
+          "name": "Бледный Страж",
+          "hp": 22,
+          "maxHp": 22,
+          "attack": 6,
+          "defense": 3
+        }
+      ],
+      "victory": "Стражи рассыпаются инеем; сцена продолжается по сюжету."
+    },
+    {
+      "id": "reagent_hall",
+      "title": "Галерея реагентов · Последний рубеж",
+      "source": "Существующий encounter battle-reagent из E10; детальная карта является прототипной конфигурацией.",
+      "playerUnits": [
+        {
+          "id": "celestina",
+          "name": "Селестина",
+          "hp": 26,
+          "maxHp": 26,
+          "attack": 6,
+          "defense": 3
+        },
+        {
+          "id": "tan",
+          "name": "Тан",
+          "hp": 30,
+          "maxHp": 30,
+          "attack": 7,
+          "defense": 4
+        },
+        {
+          "id": "bronn",
+          "name": "Бронн",
+          "hp": 20,
+          "maxHp": 20,
+          "attack": 4,
+          "defense": 3
+        }
+      ],
+      "enemyUnits": [
+        {
+          "id": "pale_guard_3",
+          "name": "Страж реагентов",
+          "hp": 24,
+          "maxHp": 24,
+          "attack": 6,
+          "defense": 3
+        },
+        {
+          "id": "pale_guard_4",
+          "name": "Страж реагентов",
+          "hp": 24,
+          "maxHp": 24,
+          "attack": 6,
+          "defense": 3
+        }
+      ],
+      "victory": "Отряд удерживает проход. Эпизод завершается по сюжетной ветке."
+    }
+  ]
+}

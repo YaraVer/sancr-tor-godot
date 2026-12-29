@@ -1,0 +1,5 @@
+{
+  "flask":{"label":"Флакон","items":["healing_potion","young_wort","alcohol_flask"]},
+  "pouch":{"label":"Подсумок","items":["bread","meat","honey","fresh_hops","wormwood","juniper"]},
+  "loop":{"label":"Петля","items":["Key002-Pdvl","contact_letter","field_notes"]}
+}

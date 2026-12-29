@@ -1,0 +1,11 @@
+{
+ "tactics":{"row":0,"name":"Общие приёмы","actions":["guard","heavy","dash"]},
+ "one":{"row":0,"name":"Одноручное оружие","family":"one","actions":["heavy","dash"]},
+ "two":{"row":0,"name":"Двуручное оружие","family":"two","actions":["heavy","dash"]},
+ "shield":{"row":0,"name":"Щиты","family":"shield","actions":["guard"]},
+ "support":{"row":1,"name":"Сюжетная помощь","actions":["heal"]},
+ "fire":{"row":1,"name":"Магия Огня","school":"fire","actions":["fire"]},
+ "prayer":{"row":2,"name":"Жреческие умения","actions":["shelter","valor","cleanse","mend","ancestors"]},
+ "protection":{"row":2,"name":"Защита","actions":["shelter","cleanse","ancestors"]},
+ "aid":{"row":2,"name":"Поддержка союзников","actions":["valor","mend"]}
+}

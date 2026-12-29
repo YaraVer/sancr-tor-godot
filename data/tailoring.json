@@ -1,0 +1,8 @@
+{
+ "celestina":{"cloth":"ivory","metal":"pearl","capeWidth":1.14,"hem":1.06,"plate":1.01,"skirt":12,"inset":[46,27,10,21],"cut":"0 0,100% 0,90% 82%,55% 100%,10% 86%"},
+ "katarina":{"cloth":"wine","metal":"silver","capeWidth":0.95,"hem":0.94,"plate":0.98,"skirt":16,"inset":[46,26,10,21],"cut":"0 0,100% 0,88% 100%,10% 93%"},
+ "charles":{"cloth":"navy","metal":"gunmetal","capeWidth":1.04,"hem":1,"plate":1.04,"skirt":9,"inset":[46,27,11,20],"cut":"0 0,100% 0,85% 74%,40% 100%,0 80%"},
+ "tan":{"cloth":"umber","metal":"bronze","capeWidth":0.99,"hem":0.79,"plate":1.03,"skirt":5,"inset":[42,49,10,15],"cut":"0 0,100% 0,100% 65%,82% 100%,0 85%"},
+ "bronn":{"cloth":"peat","metal":"ash","capeWidth":1.04,"hem":0.95,"plate":0.97,"skirt":10,"inset":[45,51,9,15],"cut":"0 0,100% 0,97% 100%,12% 94%"},
+ "pyrokar":{"cloth":"ember","metal":"copper","capeWidth":1.06,"hem":1.09,"plate":0.98,"skirt":17,"inset":[44,32,13,22],"cut":"0 0,100% 0,87% 94%,58% 100%,0 90%"}
+}

@@ -1,0 +1,2944 @@
+{
+  "templateRevision": "8a94b1179bf8777ec1bb43fa6212a7d0b5f40ee79c3818ff1e4c285aa33efb98",
+  "revision": "e876a25c1d047a971dc1e553d97944cf9ea618f4cec5e339679cd8847b6ef643",
+  "project": {
+    "projectId": "sancr-tor-web",
+    "projectVersion": "3.4",
+    "bridgeApiVersion": "1.0.0",
+    "toolPluginApiVersion": "1.0.0",
+    "dataSchemaVersion": {
+      "abilities": 1,
+      "anchors": 1,
+      "battles": 1,
+      "bios": 1,
+      "characters": 1,
+      "checks": 1,
+      "codebook": 1,
+      "dialogues": 1,
+      "directives": 1,
+      "disciplines": 1,
+      "endings": 1,
+      "episodes": 1,
+      "equipment": 1,
+      "finale": 1,
+      "fixtures": 1,
+      "grips": 1,
+      "interactions": 1,
+      "interface": 1,
+      "intro": 1,
+      "items": 1,
+      "maps": 1,
+      "pss10": 1,
+      "quests": 1,
+      "retired": 1,
+      "scenario": 1,
+      "studio": 1,
+      "tactics": 1,
+      "tailoring": 1,
+      "tracks": 1,
+      "transitions": 1,
+      "vfx": 1,
+      "saves": 3,
+      "assets": 1,
+      "animation": 1
+    },
+    "capabilities": [
+      "dialogue.inline-edit",
+      "maps.native-objects",
+      "animation.directional-sprites",
+      "assets.character-fitting",
+      "assets.images",
+      "godot.export",
+      "html.build",
+      "tilemap.layers"
+    ],
+    "buildType": "offline-dom",
+    "paths": {
+      "data": "data",
+      "assets": "assets",
+      "src": "src",
+      "styles": "styles",
+      "tools": "tools",
+      "tests": "tests"
+    },
+    "revision": 1,
+    "baselineSha256": "c8bef3626fa357efa7d7c52be3c0a4fdd48f0ca59ad61f03ae477f5eebdfa008",
+    "migrations": [],
+    "godotTargetVersion": "4.8"
+  },
+  "target": "4.8",
+  "maps": {
+    "charles_room": {
+      "objects": 14,
+      "walls": 6,
+      "spawn": [
+        4,
+        4,
+        2
+      ]
+    },
+    "celestina_room": {
+      "objects": 14,
+      "walls": 6,
+      "spawn": [
+        4,
+        4,
+        2
+      ]
+    },
+    "katarina_room": {
+      "objects": 15,
+      "walls": 6,
+      "spawn": [
+        4,
+        4,
+        2
+      ]
+    },
+    "corridor_2f": {
+      "objects": 8,
+      "walls": 12,
+      "spawn": [
+        2,
+        3,
+        0
+      ]
+    },
+    "hall_1f": {
+      "objects": 77,
+      "walls": 16,
+      "spawn": [
+        8,
+        7,
+        0
+      ]
+    },
+    "kitchen": {
+      "objects": 6,
+      "walls": 1,
+      "spawn": [
+        4,
+        4,
+        0
+      ]
+    },
+    "cellar": {
+      "objects": 12,
+      "walls": 0,
+      "spawn": [
+        4,
+        4,
+        3
+      ]
+    },
+    "refugee_camp": {
+      "objects": 15,
+      "walls": 0,
+      "spawn": [
+        4,
+        5,
+        1
+      ]
+    },
+    "hideout": {
+      "objects": 9,
+      "walls": 0,
+      "spawn": [
+        4,
+        5,
+        3
+      ]
+    },
+    "patrol_road": {
+      "objects": 12,
+      "walls": 0,
+      "spawn": [
+        4,
+        5,
+        0
+      ]
+    },
+    "fork": {
+      "objects": 3,
+      "walls": 0,
+      "spawn": [
+        4,
+        5,
+        3
+      ]
+    },
+    "E1": {
+      "objects": 14,
+      "walls": 0,
+      "spawn": [
+        4,
+        5,
+        3
+      ]
+    },
+    "E2": {
+      "objects": 14,
+      "walls": 0,
+      "spawn": [
+        4,
+        5,
+        3
+      ]
+    },
+    "E3": {
+      "objects": 9,
+      "walls": 0,
+      "spawn": [
+        4,
+        5,
+        3
+      ]
+    },
+    "E4": {
+      "objects": 9,
+      "walls": 0,
+      "spawn": [
+        4,
+        5,
+        3
+      ]
+    },
+    "E5": {
+      "objects": 9,
+      "walls": 0,
+      "spawn": [
+        4,
+        5,
+        3
+      ]
+    },
+    "E6": {
+      "objects": 10,
+      "walls": 0,
+      "spawn": [
+        4,
+        5,
+        3
+      ]
+    },
+    "E7": {
+      "objects": 10,
+      "walls": 0,
+      "spawn": [
+        4,
+        5,
+        3
+      ]
+    },
+    "E8": {
+      "objects": 11,
+      "walls": 0,
+      "spawn": [
+        4,
+        5,
+        3
+      ]
+    },
+    "E9": {
+      "objects": 11,
+      "walls": 0,
+      "spawn": [
+        4,
+        5,
+        3
+      ]
+    },
+    "E10": {
+      "objects": 11,
+      "walls": 0,
+      "spawn": [
+        4,
+        5,
+        3
+      ]
+    },
+    "patrol_road_battle": {
+      "objects": 8,
+      "walls": 0,
+      "spawn": [
+        2,
+        4,
+        0
+      ]
+    },
+    "cauldron_hall": {
+      "objects": 7,
+      "walls": 0,
+      "spawn": [
+        2,
+        4,
+        0
+      ]
+    },
+    "reagent_hall": {
+      "objects": 8,
+      "walls": 0,
+      "spawn": [
+        2,
+        4,
+        0
+      ]
+    }
+  },
+  "sourceFiles": {
+    "src": 46,
+    "assets": 271,
+    "styles": 2,
+    "data": 125,
+    "tests": 57,
+    "docs": 151
+  },
+  "html": "0c70ed6ee1d2958c3bf65afa2def12a39d5c4f141a99840725ea42707cda297e",
+  "mapping": [
+    {
+      "file": "data/vfx.json",
+      "target": "data/vfx.json",
+      "status": "копирование",
+      "sha256": "0155d47ff3e454c884a29cf937a47215ca98499b8c74fbdb9b87f5878fe8c150"
+    },
+    {
+      "file": "data/transitions.json",
+      "target": "data/transitions.json",
+      "status": "копирование",
+      "sha256": "b39416a706735fabcf76227fe677f56f026329286e0ed77df81061b9ff38f4aa"
+    },
+    {
+      "file": "data/tracks.json",
+      "target": "data/tracks.json",
+      "status": "копирование",
+      "sha256": "e0d8f9dc39f7b400e07c8785fcc7bd77eb3276fc3a97536ce6b352e715ee6175"
+    },
+    {
+      "file": "data/tailoring.json",
+      "target": "data/tailoring.json",
+      "status": "копирование",
+      "sha256": "7cdce12fdc83c8f9fa28c04d0b456a336ef57751ffaca20660bc8656a1ce7bd7"
+    },
+    {
+      "file": "data/tactics.json",
+      "target": "data/tactics.json",
+      "status": "копирование",
+      "sha256": "768d06d8ae034710944fce47ca6b5bed31696b40a1d875758bdb1d7a7c5e2b58"
+    },
+    {
+      "file": "data/studio.json",
+      "target": "data/studio.json",
+      "status": "копирование",
+      "sha256": "4493f5991bbf3cc666c74577b1216eab81a87f97322137ce71af20597bbd34de"
+    },
+    {
+      "file": "data/scenario.json",
+      "target": "data/scenario.json",
+      "status": "копирование",
+      "sha256": "74d412c77b600138dcb0a19d6032a62f6901e4a2933e15378c7e2495e711b403"
+    },
+    {
+      "file": "data/retired.json",
+      "target": "data/retired.json",
+      "status": "копирование",
+      "sha256": "12a3b3357d1f7448420a9978c553b89d1d73413052b9871a074e25d0e37245a5"
+    },
+    {
+      "file": "data/quests.json",
+      "target": "data/quests.json",
+      "status": "копирование",
+      "sha256": "6c4f719754bae7e67da63f04bbaaf9cc8cfd1a14f4047e9f065fb99795f03cd6"
+    },
+    {
+      "file": "data/pss10.json",
+      "target": "data/pss10.json",
+      "status": "копирование",
+      "sha256": "ff52095988077b01ab05125d401b545703aa339e3da684302a5a292106ffabd5"
+    },
+    {
+      "file": "data/maps.json",
+      "target": "data/maps.json",
+      "status": "копирование",
+      "sha256": "a1ed207b1231fdd1a5677ebe3ab03e30d49a5f225d8926cdfd507fa7ec2bd838"
+    },
+    {
+      "file": "data/items.json",
+      "target": "data/items.json",
+      "status": "копирование",
+      "sha256": "3ea411d9688624bd8bf4b89d7b0049c21a82945e6d959b128e1496087025f242"
+    },
+    {
+      "file": "data/intro.json",
+      "target": "data/intro.json",
+      "status": "копирование",
+      "sha256": "4f8e7bb81a0cce86cd260852b9d8511fdd28a5b7475e1cce266f7cced7405501"
+    },
+    {
+      "file": "data/interface.json",
+      "target": "data/interface.json",
+      "status": "копирование",
+      "sha256": "671ed5845e65fc091704045dff1ec5ce03bf5ae29b47558cb991b70dd23c99ec"
+    },
+    {
+      "file": "data/interactions.json",
+      "target": "data/interactions.json",
+      "status": "копирование",
+      "sha256": "8d937168751a9758278a58447e9a3addca9157f648dfc78da14ef9bc65ea6a9c"
+    },
+    {
+      "file": "data/grips.json",
+      "target": "data/grips.json",
+      "status": "копирование",
+      "sha256": "cae8d1ca21c136aa377483576ba3fcc67d89be6682caefb444271a0950152085"
+    },
+    {
+      "file": "data/fixtures.json",
+      "target": "data/fixtures.json",
+      "status": "копирование",
+      "sha256": "7c5528ee610419bea069c8ca364bb041bdd35d1f6fc36e583144c001ff449ab6"
+    },
+    {
+      "file": "data/finale.json",
+      "target": "data/finale.json",
+      "status": "копирование",
+      "sha256": "c16c4cafe81f435d4e8dc46e754a4bc9248f2d6ecd1b55682725fdae6c4949b6"
+    },
+    {
+      "file": "data/equipment.json",
+      "target": "data/equipment.json",
+      "status": "копирование",
+      "sha256": "63bd7835b29fd394c476c15edbceb84ea144df47c603f940b0fded1d3bd816b9"
+    },
+    {
+      "file": "data/episodes.json",
+      "target": "data/episodes.json",
+      "status": "копирование",
+      "sha256": "334fd30dee895a8227d91edf5df00d4daf9f4a33543af6137eddc1485394d88d"
+    },
+    {
+      "file": "data/endings.json",
+      "target": "data/endings.json",
+      "status": "копирование",
+      "sha256": "a4315cb6b4b4ec7cf46ed8679173be06a31ac99a625b2cc6346ede049bc1b38a"
+    },
+    {
+      "file": "data/disciplines.json",
+      "target": "data/disciplines.json",
+      "status": "копирование",
+      "sha256": "f8f29f71fe9f2e2b16f0b02bb69d4e29df3cd35c1092a061f315b74713ae66aa"
+    },
+    {
+      "file": "data/directives.json",
+      "target": "data/directives.json",
+      "status": "копирование",
+      "sha256": "79ef887f6fbedcf01407c13ce7599b2923325b6457dd4e1ead3b8fdfd715bc88"
+    },
+    {
+      "file": "data/dialogues.json",
+      "target": "data/dialogues.json",
+      "status": "копирование",
+      "sha256": "9561f7b85b42d1f6cda5741f87e0dec7c73096fd544d0784d329e1a0d22b2059"
+    },
+    {
+      "file": "data/codebook.json",
+      "target": "data/codebook.json",
+      "status": "копирование",
+      "sha256": "85eedf800f57d472d7f9c456af09774cc5b054f150b14ad91f0a0e08da4cae0a"
+    },
+    {
+      "file": "data/checks.json",
+      "target": "data/checks.json",
+      "status": "копирование",
+      "sha256": "86021b263b42fa7b94c78f28dee062482051eb223ab8db8a2f2412a93b07e5de"
+    },
+    {
+      "file": "data/characters.json",
+      "target": "data/characters.json",
+      "status": "копирование",
+      "sha256": "39d081fc20d040a91c406d6232d1cc1b3427ebb1d32f18591c2b22266afd6102"
+    },
+    {
+      "file": "data/bios.json",
+      "target": "data/bios.json",
+      "status": "копирование",
+      "sha256": "4245b0a65ce4ac37ecba1a0c968f2e98836f0eb6a03383a30f093aa8efb430fd"
+    },
+    {
+      "file": "data/battles.json",
+      "target": "data/battles.json",
+      "status": "копирование",
+      "sha256": "2ad4db03c4702f3d031d0f8fd61b7121cb9dff540408e20f6ce2e365645581a0"
+    },
+    {
+      "file": "data/anchors.json",
+      "target": "data/anchors.json",
+      "status": "копирование",
+      "sha256": "e95a58ae94877d369d125c9b62414a5c5a87edfe115ec0d93eb4cbb4e664f41a"
+    },
+    {
+      "file": "data/abilities.json",
+      "target": "data/abilities.json",
+      "status": "копирование",
+      "sha256": "3fce58dd219ad530e4f5251d295939ccfd527c6848d211c7be5417261147ee75"
+    },
+    {
+      "file": "data/items/#weapon/index.json",
+      "target": "data/items/#weapon/index.json",
+      "status": "копирование",
+      "sha256": "15e2c75fca2caec4d2faa2678bc74174b3c669be0da154059f15cf3f3f390b06"
+    },
+    {
+      "file": "data/items/#spells/index.json",
+      "target": "data/items/#spells/index.json",
+      "status": "копирование",
+      "sha256": "e7016c267927c0add98e03f98a9925b7adc09cd0083f8008a2841044797b689d"
+    },
+    {
+      "file": "data/items/#quest/index.json",
+      "target": "data/items/#quest/index.json",
+      "status": "копирование",
+      "sha256": "f084b531bcaade2bb9734a585d5ed827eb82a5b43214970bb6380f6722f9862c"
+    },
+    {
+      "file": "data/items/#materials/index.json",
+      "target": "data/items/#materials/index.json",
+      "status": "копирование",
+      "sha256": "2a3bf4bd3418f3745770f0e7817f674b2e1d73fbfcb590f4fe5f55f187d3ca73"
+    },
+    {
+      "file": "data/items/#food/index.json",
+      "target": "data/items/#food/index.json",
+      "status": "копирование",
+      "sha256": "04c37f69207e0f68a093c3c3b40b4938b9f3168bec5f4261678bdd5c3c758c4e"
+    },
+    {
+      "file": "data/items/#books/index.json",
+      "target": "data/items/#books/index.json",
+      "status": "копирование",
+      "sha256": "ab3a368be7783b2caf2dd8c9fbdaa883a2f8aeb24806b4b3b8ee4c84b071428b"
+    },
+    {
+      "file": "data/items/#armor/index.json",
+      "target": "data/items/#armor/index.json",
+      "status": "копирование",
+      "sha256": "837238f1e3397c049ad2f1bec45f15214b3efbcdff92ffd593654b67ae991430"
+    },
+    {
+      "file": "assets/vfx/stagger-flash.png",
+      "target": "assets/vfx/stagger-flash.png",
+      "status": "копирование",
+      "sha256": "16761da2accc099f9221a70ad0b897dad42eb2d2e0252fb6b6f1705f4698112b"
+    },
+    {
+      "file": "assets/vfx/snowfall.png",
+      "target": "assets/vfx/snowfall.png",
+      "status": "копирование",
+      "sha256": "7fd1557d435b414808fb343e7b12cf6e8f3710b5af01f0555eb4c250717b967f"
+    },
+    {
+      "file": "assets/vfx/magic-motes.png",
+      "target": "assets/vfx/magic-motes.png",
+      "status": "копирование",
+      "sha256": "3489d0fe1a1f94cb99cffdd5b18db74da8899372eb9ef0866fee01f7a742ade9"
+    },
+    {
+      "file": "assets/vfx/heavy-cleave.png",
+      "target": "assets/vfx/heavy-cleave.png",
+      "status": "копирование",
+      "sha256": "a85d54ed9a94ed233be2841d2dcc7b33fce1fbba24097dcd87d07671901d28a9"
+    },
+    {
+      "file": "assets/vfx/healing-rain.png",
+      "target": "assets/vfx/healing-rain.png",
+      "status": "копирование",
+      "sha256": "71d758a3d310a90ed6edb4d04dd4e0ded29eefc6eec7ad262cfe5fda43a35f6d"
+    },
+    {
+      "file": "assets/vfx/healing-circle.png",
+      "target": "assets/vfx/healing-circle.png",
+      "status": "копирование",
+      "sha256": "f52ae9b889b9bf55190feb8d6e92672928d0e841836e03950a1ad8618a8ba35b"
+    },
+    {
+      "file": "assets/vfx/fireflies.png",
+      "target": "assets/vfx/fireflies.png",
+      "status": "копирование",
+      "sha256": "2a0a8a3b0f775ccf5b2f0f605f9cf24e32f427404dccc835adae8e43b3be9660"
+    },
+    {
+      "file": "assets/vfx/fireball-impact.png",
+      "target": "assets/vfx/fireball-impact.png",
+      "status": "копирование",
+      "sha256": "93757785c1fdd84176fb1b4c9fa87909aa32f5d39aed06f172170f7cd0a5f13b"
+    },
+    {
+      "file": "assets/vfx/dust-motes.png",
+      "target": "assets/vfx/dust-motes.png",
+      "status": "копирование",
+      "sha256": "011a7a47a5788c3b9ece479e1574bd0699ad5f2413ad486c24e73eb82a93d4a2"
+    },
+    {
+      "file": "assets/vfx/chimney-smoke.png",
+      "target": "assets/vfx/chimney-smoke.png",
+      "status": "копирование",
+      "sha256": "3995d47768cd66051f9c5850d2d8274bfc6136f5b4fb96b0ea35c50366865d38"
+    },
+    {
+      "file": "assets/vfx/candle-flame.png",
+      "target": "assets/vfx/candle-flame.png",
+      "status": "копирование",
+      "sha256": "4a0a675f89b5a03c8214b688406626d551fd7a94169fd0667cf99aabd13f7c03"
+    },
+    {
+      "file": "assets/vfx/campfire-sparks.png",
+      "target": "assets/vfx/campfire-sparks.png",
+      "status": "копирование",
+      "sha256": "c67e647d3b2dee18d69f552a3dbf397c5ae685b62c8810cc41dad14b0cda11c6"
+    },
+    {
+      "file": "assets/vfx/blade-beam-slash.png",
+      "target": "assets/vfx/blade-beam-slash.png",
+      "status": "копирование",
+      "sha256": "5c0d787032be5886500d6d274968996a05a0564ad8c286527c607d7921d11251"
+    },
+    {
+      "file": "assets/vfx/armor-break-shards.png",
+      "target": "assets/vfx/armor-break-shards.png",
+      "status": "копирование",
+      "sha256": "1f230d775fceffbc9bf07781406cc4798abf84dc7e26925d86b10fd10324e2ae"
+    },
+    {
+      "file": "assets/vfx/arcane-burst.png",
+      "target": "assets/vfx/arcane-burst.png",
+      "status": "копирование",
+      "sha256": "c9285adf1af1f339e35535ae6eacccc8fb73c540b9781a64241921fbffac0b02"
+    },
+    {
+      "file": "assets/tiles/iso_tiles.png",
+      "target": "assets/tiles/iso_tiles.png",
+      "status": "копирование",
+      "sha256": "ae9d0266c2599d4da71eabffc5d9ce928a8d2d97a4f1cd8e21f4112c1419b4b0"
+    },
+    {
+      "file": "assets/portraits/zereks.png",
+      "target": "assets/portraits/zereks.png",
+      "status": "копирование",
+      "sha256": "104624c23a6df605292ea9140cb884e5c1a9d53179df49ab0380c0bd3cf3b8d7"
+    },
+    {
+      "file": "assets/portraits/xand.png",
+      "target": "assets/portraits/xand.png",
+      "status": "копирование",
+      "sha256": "a4dc11c67f1114d46ebf5ab46c0e784032c565cdd7cf02682f34cbb3454d2d61"
+    },
+    {
+      "file": "assets/portraits/tardin.png",
+      "target": "assets/portraits/tardin.png",
+      "status": "копирование",
+      "sha256": "88ad7aa26eda4c0b5eb4fb2ec701a5b1f7e3f837a94e695c31e4a186596f1cda"
+    },
+    {
+      "file": "assets/portraits/tan.png",
+      "target": "assets/portraits/tan.png",
+      "status": "копирование",
+      "sha256": "1a41596a4e5585d820acca7bff0315b3c73f5e52936ce1dadc56d020b9958e7a"
+    },
+    {
+      "file": "assets/portraits/pyrokar.png",
+      "target": "assets/portraits/pyrokar.png",
+      "status": "копирование",
+      "sha256": "4ffb2b3aeacab4d5deb59256b8efd0eaf1a8de7d756687aea83d2927878e5b9e"
+    },
+    {
+      "file": "assets/portraits/patrol_guard.png",
+      "target": "assets/portraits/patrol_guard.png",
+      "status": "копирование",
+      "sha256": "1b49defc7f3b54e0c5ff59c2b6c285f4c9a1e57334ecf2cec12a528299aa7098"
+    },
+    {
+      "file": "assets/portraits/minzen.png",
+      "target": "assets/portraits/minzen.png",
+      "status": "копирование",
+      "sha256": "02421c96c72833ea9f7465ef91600b60dce7bad4903ab3bc9e2277e51c21450c"
+    },
+    {
+      "file": "assets/portraits/katarina.png",
+      "target": "assets/portraits/katarina.png",
+      "status": "копирование",
+      "sha256": "e74534bd53bd2a77434536939ea5d27c9b677f006906420d122e26cc36fb5f13"
+    },
+    {
+      "file": "assets/portraits/hillmi.png",
+      "target": "assets/portraits/hillmi.png",
+      "status": "копирование",
+      "sha256": "1726b447c77bafdbbbc190358cdb664e88fbffeec730bf76f57babda72e5b054"
+    },
+    {
+      "file": "assets/portraits/herrick.png",
+      "target": "assets/portraits/herrick.png",
+      "status": "копирование",
+      "sha256": "2ae21db3a72b10219a07ce74a10757c69bfc7eac5833497f82b896579bac1b3b"
+    },
+    {
+      "file": "assets/portraits/grudo.png",
+      "target": "assets/portraits/grudo.png",
+      "status": "копирование",
+      "sha256": "c2d47d341cb9b7aa7f6dbb37153d3fbfc24dbde7c44db906b6dc0d6dd49391bc"
+    },
+    {
+      "file": "assets/portraits/dvalin.png",
+      "target": "assets/portraits/dvalin.png",
+      "status": "копирование",
+      "sha256": "3b59d33dad62933659572a12faae0e8dd47f75dad06c2c4f0e74a271a50df0e1"
+    },
+    {
+      "file": "assets/portraits/charles.png",
+      "target": "assets/portraits/charles.png",
+      "status": "копирование",
+      "sha256": "8024178afa6bd6c88533088e327277d9f75c39c634aa36831a97de0bc3912868"
+    },
+    {
+      "file": "assets/portraits/celestina.png",
+      "target": "assets/portraits/celestina.png",
+      "status": "копирование",
+      "sha256": "39d453453ab7eeb120f6aae92875b3daab1e5e6cf0ae4dc9c928a54936ddafd3"
+    },
+    {
+      "file": "assets/portraits/bronn.png",
+      "target": "assets/portraits/bronn.png",
+      "status": "копирование",
+      "sha256": "f850f7a323dbd77607b54176437dabc6a5923db309ef291842e0b49bbb55b265"
+    },
+    {
+      "file": "assets/portraits/balin.png",
+      "target": "assets/portraits/balin.png",
+      "status": "копирование",
+      "sha256": "3ebcc07cf3285595461313511d9828f8c53d77922a49d5a38267f6d9f65cc0ff"
+    },
+    {
+      "file": "assets/objects/wooden_table.png",
+      "target": "assets/objects/wooden_table.png",
+      "status": "копирование",
+      "sha256": "5ad0d29494a4e63284d5546f7565e82157fff7401719dbd8fb6d37cf4d543e0f"
+    },
+    {
+      "file": "assets/objects/wooden_barrel.png",
+      "target": "assets/objects/wooden_barrel.png",
+      "status": "копирование",
+      "sha256": "33cdbbefb7c891f767600c129c2e0b0847589a522c7dfaf7060949bf675b2a74"
+    },
+    {
+      "file": "assets/objects/scroll.png",
+      "target": "assets/objects/scroll.png",
+      "status": "копирование",
+      "sha256": "169d92fe5891b9526aa058426858d99b4df199fad8f11af7b1376138d3e09101"
+    },
+    {
+      "file": "assets/objects/ration_plate.png",
+      "target": "assets/objects/ration_plate.png",
+      "status": "копирование",
+      "sha256": "b2d2a04f7dad6a46bcc1df30938eb00fee5e5ef858ba62a02109e3a4e04df9bd"
+    },
+    {
+      "file": "assets/objects/meat.png",
+      "target": "assets/objects/meat.png",
+      "status": "копирование",
+      "sha256": "1585443a646a5ec7ca18a659966c4950b707c694c76316c2ec0cf0322cfdcc5e"
+    },
+    {
+      "file": "assets/objects/honey_jar.png",
+      "target": "assets/objects/honey_jar.png",
+      "status": "копирование",
+      "sha256": "2be2e08b1fdcc55eabac1241ff634bd06c1625cdf28c469910ae46c80a633f3b"
+    },
+    {
+      "file": "assets/objects/herb_emblem.png",
+      "target": "assets/objects/herb_emblem.png",
+      "status": "копирование",
+      "sha256": "cf8fcd20d59967d48dff9f2c1a65fe3920d8ed7bf3c2288eed0aee4f030ab02c"
+    },
+    {
+      "file": "assets/objects/herb_bundle.png",
+      "target": "assets/objects/herb_bundle.png",
+      "status": "копирование",
+      "sha256": "f588ad8ad11610d404fdc696e9c331c581b44008151b2658473b0c4da66abed2"
+    },
+    {
+      "file": "assets/objects/bread.png",
+      "target": "assets/objects/bread.png",
+      "status": "копирование",
+      "sha256": "b487742707aa07d47731faed3d08a90b988cbd407c712a52335b4d457af255bf"
+    },
+    {
+      "file": "assets/objects/ale_mug.png",
+      "target": "assets/objects/ale_mug.png",
+      "status": "копирование",
+      "sha256": "d0602459223e4bc12ab7b665cb3c9909357baaec444b87baccf5e0e02cfa8b76"
+    },
+    {
+      "file": "assets/environment/title.webp",
+      "target": "assets/environment/title.webp",
+      "status": "копирование",
+      "sha256": "e259811a8cd6749c13ff962fb9097bb44435719f4bd702e9de71578290d97b7a"
+    },
+    {
+      "file": "assets/environment/snow_sunset.webp",
+      "target": "assets/environment/snow_sunset.webp",
+      "status": "копирование",
+      "sha256": "e55f57baa10ff6f97de4c86e9d811a160420a91de0fe44b2578c3835a6e7c1c7"
+    },
+    {
+      "file": "assets/environment/citadel_keep.webp",
+      "target": "assets/environment/citadel_keep.webp",
+      "status": "копирование",
+      "sha256": "66d9173b054a6dbc368b2390f93de53f7d9356c8012a0d7c067dcd3de718c41b"
+    },
+    {
+      "file": "assets/environment/citadel_gate.webp",
+      "target": "assets/environment/citadel_gate.webp",
+      "status": "копирование",
+      "sha256": "23a733d8f593db135b51d472a5d89d69e56a4bb1df821415e5df55b1450ae0f7"
+    },
+    {
+      "file": "assets/enemies/enemies-vampire_take_damage.png",
+      "target": "assets/enemies/enemies-vampire_take_damage.png",
+      "status": "копирование",
+      "sha256": "19f3407a264396bd4c99071324bf0d07cae1775bbed967e30e908efa668de07d"
+    },
+    {
+      "file": "assets/enemies/enemies-vampire_movement.png",
+      "target": "assets/enemies/enemies-vampire_movement.png",
+      "status": "копирование",
+      "sha256": "d84afcd7da250d7f890a325970e145967168703bcb3bb6e45b2f5a7e75fc903d"
+    },
+    {
+      "file": "assets/enemies/enemies-vampire_idle.png",
+      "target": "assets/enemies/enemies-vampire_idle.png",
+      "status": "копирование",
+      "sha256": "937d7d811d6a264e3a073fe06da1b2e459a534170e0bb915eb163c592388be3b"
+    },
+    {
+      "file": "assets/enemies/enemies-vampire_death.png",
+      "target": "assets/enemies/enemies-vampire_death.png",
+      "status": "копирование",
+      "sha256": "f5e4659049b4889002f606f6b2bb900e3820390f4080501d2cc809ab975c9d9a"
+    },
+    {
+      "file": "assets/enemies/enemies-vampire_attack.png",
+      "target": "assets/enemies/enemies-vampire_attack.png",
+      "status": "копирование",
+      "sha256": "35ae1a86a146309466b8c97cf4e3d359ebc106ddb4b6d942c71495893571508c"
+    },
+    {
+      "file": "assets/enemies/enemies-skeleton2_take_damage.png",
+      "target": "assets/enemies/enemies-skeleton2_take_damage.png",
+      "status": "копирование",
+      "sha256": "97c8b1983cd3067ccf28e00a973333a34c36de518749d5e059ff82d251883a22"
+    },
+    {
+      "file": "assets/enemies/enemies-skeleton2_movemen.png",
+      "target": "assets/enemies/enemies-skeleton2_movemen.png",
+      "status": "копирование",
+      "sha256": "14749bacfb56b557b91c22cdcb5311c6c739492b5f966b7b11445ecbb8941875"
+    },
+    {
+      "file": "assets/enemies/enemies-skeleton2_idle.png",
+      "target": "assets/enemies/enemies-skeleton2_idle.png",
+      "status": "копирование",
+      "sha256": "e73d246d6c3e74fbcc1b4aa1a464455ce3eca03e7d417bdf5a5440a5fabc26df"
+    },
+    {
+      "file": "assets/enemies/enemies-skeleton2_death.png",
+      "target": "assets/enemies/enemies-skeleton2_death.png",
+      "status": "копирование",
+      "sha256": "9f6992451060ee0adc4a9143b4e72d6f73927c379d1bd20905b838cc5f4b5685"
+    },
+    {
+      "file": "assets/enemies/enemies-skeleton2_attack.png",
+      "target": "assets/enemies/enemies-skeleton2_attack.png",
+      "status": "копирование",
+      "sha256": "efc3db596b3669ad172c5c4f5de34670dc6f706d1151c321e1ea816cdbc813f7"
+    },
+    {
+      "file": "assets/enemies/enemies-skeleton1_take_damage.png",
+      "target": "assets/enemies/enemies-skeleton1_take_damage.png",
+      "status": "копирование",
+      "sha256": "5c2003bc20eca1197c57ccc51ca9933e0df95655f7a48892b19a636281c95f46"
+    },
+    {
+      "file": "assets/enemies/enemies-skeleton1_movement.png",
+      "target": "assets/enemies/enemies-skeleton1_movement.png",
+      "status": "копирование",
+      "sha256": "11ad26aaeda377fdad64aa6127e575900fd01198a36dbda6fdb19020d4d85469"
+    },
+    {
+      "file": "assets/enemies/enemies-skeleton1_idle.png",
+      "target": "assets/enemies/enemies-skeleton1_idle.png",
+      "status": "копирование",
+      "sha256": "86b69df707986695d581f037e712668e700713b16ef2f51db10a06a7466035cb"
+    },
+    {
+      "file": "assets/enemies/enemies-skeleton1_death.png",
+      "target": "assets/enemies/enemies-skeleton1_death.png",
+      "status": "копирование",
+      "sha256": "4f5a8ff931afe412a9e015de48225b86a2a4ae22c7ab7dfbeca2ac47d1da8984"
+    },
+    {
+      "file": "assets/enemies/enemies-skeleton1_attack.png",
+      "target": "assets/enemies/enemies-skeleton1_attack.png",
+      "status": "копирование",
+      "sha256": "fa4ce93c93b3d1f2ce67e67596a2f261fd380676ef7756069355805518b379b3"
+    },
+    {
+      "file": "assets/codex/meliox.png",
+      "target": "assets/codex/meliox.png",
+      "status": "копирование",
+      "sha256": "ae55851b818acbcbbbe1abc8f0b2602e3146e7db17fbe442932a163831b5220b"
+    },
+    {
+      "file": "assets/audio/10.Last_Fight.mp3",
+      "target": "assets/audio/10.Last_Fight.mp3",
+      "status": "копирование",
+      "sha256": "c16bfac557a66e31aa06d894e54445e8b8f2a34bdf7e283911263b3f06832de8"
+    },
+    {
+      "file": "assets/audio/09.Another_Dawn.mp3",
+      "target": "assets/audio/09.Another_Dawn.mp3",
+      "status": "копирование",
+      "sha256": "38603b2fecf26dc86f6ec30877b118bdcd773e8e49a4ecbbbcdb5808f22094a2"
+    },
+    {
+      "file": "assets/audio/08.Doom_Prevails.mp3",
+      "target": "assets/audio/08.Doom_Prevails.mp3",
+      "status": "копирование",
+      "sha256": "0bc6e67605de528d7ea544969fd9dcf81cd4bb97b40f3c62f25f4e60ebdf0c7e"
+    },
+    {
+      "file": "assets/audio/08-Synth-Kobra.ogg",
+      "target": "assets/audio/08-Synth-Kobra.ogg",
+      "status": "копирование",
+      "sha256": "6c10e5027efc28f03b6687551f19f19138938afe729ca895dd4b816e24bf9a23"
+    },
+    {
+      "file": "assets/audio/07.Mastering_Madness.mp3",
+      "target": "assets/audio/07.Mastering_Madness.mp3",
+      "status": "копирование",
+      "sha256": "826aae0a4ff902980382b10cdfeee35bee0f64f052d15463ba0bd5b7ff8a499b"
+    },
+    {
+      "file": "assets/audio/07-Electric-Firework.ogg",
+      "target": "assets/audio/07-Electric-Firework.ogg",
+      "status": "копирование",
+      "sha256": "a018f5b37cdb8d24347690c74aeb3cb835b315ed36cf656c195ff194b3432ab6"
+    },
+    {
+      "file": "assets/audio/06.Interlude_To_Chaos.mp3",
+      "target": "assets/audio/06.Interlude_To_Chaos.mp3",
+      "status": "копирование",
+      "sha256": "660a7d5ef5ab5c2656561a09abbae4b7367c734fd5db4dfe2ba9f6f82aa75766"
+    },
+    {
+      "file": "assets/audio/05.Resurrection.mp3",
+      "target": "assets/audio/05.Resurrection.mp3",
+      "status": "копирование",
+      "sha256": "d8df4388228a03493d16e651a908c19823b6e977a13d29469d9340407ee22c05"
+    },
+    {
+      "file": "assets/audio/04.Frozen_Hearts.mp3",
+      "target": "assets/audio/04.Frozen_Hearts.mp3",
+      "status": "копирование",
+      "sha256": "0250e75d2ad07ef104fb72a306dcd9323073a476bfdc107ba8339c6679ad708b"
+    },
+    {
+      "file": "assets/audio/03.Speak_Of_The_Devil.mp3",
+      "target": "assets/audio/03.Speak_Of_The_Devil.mp3",
+      "status": "копирование",
+      "sha256": "e3887b17f0e4f52bf21b26cb582e51510ff01f1ff57107763c26e599839ea09f"
+    },
+    {
+      "file": "assets/audio/02.Fight_Till_Death.mp3",
+      "target": "assets/audio/02.Fight_Till_Death.mp3",
+      "status": "копирование",
+      "sha256": "46d2d3affaba3cd76979e95bbfd746aaed466f269d646e3f2559669447a578e8"
+    },
+    {
+      "file": "assets/audio/01.Forgive_Me.mp3",
+      "target": "assets/audio/01.Forgive_Me.mp3",
+      "status": "копирование",
+      "sha256": "b1881b420d92009edaddb24505138d3e84ec714f96da37b212d32e1653d27123"
+    },
+    {
+      "file": "assets/audio/01-Interstellar.ogg",
+      "target": "assets/audio/01-Interstellar.ogg",
+      "status": "копирование",
+      "sha256": "4fbcfa0c5f26a640c8e20a5c8df39b7d2cefd58275e78b4c96ba438d67de0bf0"
+    },
+    {
+      "file": "assets/atlas/zereks.png",
+      "target": "assets/atlas/zereks.png",
+      "status": "копирование",
+      "sha256": "0c702ba238df969a41267c59b12405a7083ab07c8111c1c0ffe1e7b5a6eab4b5"
+    },
+    {
+      "file": "assets/atlas/terrain3.webp",
+      "target": "assets/atlas/terrain3.webp",
+      "status": "копирование",
+      "sha256": "40a14884308f141c6e8b337740c8881decdd4fa6e6728a23f4a6c652f99ec5f6"
+    },
+    {
+      "file": "assets/atlas/terrain2.webp",
+      "target": "assets/atlas/terrain2.webp",
+      "status": "копирование",
+      "sha256": "72b233650d1ff44d20e623d099e9bcab510e13d5c54aa461b0b5ccbbaf9da52b"
+    },
+    {
+      "file": "assets/atlas/terrain1.webp",
+      "target": "assets/atlas/terrain1.webp",
+      "status": "копирование",
+      "sha256": "18a214a2052e2b34d011f02a05a1051b0d0a15efb6da97435d2199b97d8b2f15"
+    },
+    {
+      "file": "assets/atlas/terrain0.webp",
+      "target": "assets/atlas/terrain0.webp",
+      "status": "копирование",
+      "sha256": "cc052090c7780a0d63bfe0f4f4a6ef9abf94cc3f81c621ac7f91ba6dfb9cdd51"
+    },
+    {
+      "file": "assets/atlas/tardin.png",
+      "target": "assets/atlas/tardin.png",
+      "status": "копирование",
+      "sha256": "ffe71fbe3bb88efdb0b9c2c1eac42c0cc0864ed65859fa0a861d5f08ef08abf2"
+    },
+    {
+      "file": "assets/atlas/rest.png",
+      "target": "assets/atlas/rest.png",
+      "status": "копирование",
+      "sha256": "0054219abcbad32c9970b1089b70cd842acffdf9de0761a6cba36389b371bc81"
+    },
+    {
+      "file": "assets/atlas/patrol_guard.png",
+      "target": "assets/atlas/patrol_guard.png",
+      "status": "копирование",
+      "sha256": "885b0d7f794da3163ee762f9650544792f7294aded05ba330a4c03b72f06d193"
+    },
+    {
+      "file": "assets/atlas/minzen.png",
+      "target": "assets/atlas/minzen.png",
+      "status": "копирование",
+      "sha256": "dfca10cbc90d6f77c9fb21aef1193b3461cfcf6a33313b222d8b4ec61f82233f"
+    },
+    {
+      "file": "assets/atlas/hillmi.png",
+      "target": "assets/atlas/hillmi.png",
+      "status": "копирование",
+      "sha256": "0365d724b21ed570526e4b69055005d8caf80795c0833f4ec721ebfe9a86f23c"
+    },
+    {
+      "file": "assets/atlas/grudo.png",
+      "target": "assets/atlas/grudo.png",
+      "status": "копирование",
+      "sha256": "20792184151bfd01cb08328d63a5893c6566297e1fd0bca17477398d7642dc59"
+    },
+    {
+      "file": "assets/atlas/dvalin.png",
+      "target": "assets/atlas/dvalin.png",
+      "status": "копирование",
+      "sha256": "98b01290f70428c057e9eccbf630c249280c81bfaf1c86b48aa4162deb51278c"
+    },
+    {
+      "file": "assets/atlas/balin.png",
+      "target": "assets/atlas/balin.png",
+      "status": "копирование",
+      "sha256": "5fdb57c1c40620af26ded7914fc402e8da56f58a16507d600d6b980706a8e816"
+    },
+    {
+      "file": "assets/atlas/9.png",
+      "target": "assets/atlas/9.png",
+      "status": "копирование",
+      "sha256": "80a8112dc2b6cdf4df084e40d720a032f79a4a9e5069df4a7e22ec5e89cc7520"
+    },
+    {
+      "file": "assets/atlas/8.png",
+      "target": "assets/atlas/8.png",
+      "status": "копирование",
+      "sha256": "3131d57793d109a3c78947d22603e468976a61b51616e0020ecebd3aeb92c150"
+    },
+    {
+      "file": "assets/atlas/7.png",
+      "target": "assets/atlas/7.png",
+      "status": "копирование",
+      "sha256": "0430b1b00f1d79320a1adcc29e178d62c74aba05897815af7b3a2d8e0d1b6d02"
+    },
+    {
+      "file": "assets/atlas/6.png",
+      "target": "assets/atlas/6.png",
+      "status": "копирование",
+      "sha256": "aa56c32181a7984238f66928f98aa337727ec3077e0b39fafb2bf5f10437a755"
+    },
+    {
+      "file": "assets/atlas/5.png",
+      "target": "assets/atlas/5.png",
+      "status": "копирование",
+      "sha256": "d09537a96bf1b0d98f02160f3be3936b04e60e169624c41c5ef16aa4edf06e7a"
+    },
+    {
+      "file": "assets/atlas/4.png",
+      "target": "assets/atlas/4.png",
+      "status": "копирование",
+      "sha256": "8ca56f808f4c66d3beda80d705e0c0eb5dd828746f7e54e44d3a85ec51e3d046"
+    },
+    {
+      "file": "assets/atlas/3.png",
+      "target": "assets/atlas/3.png",
+      "status": "копирование",
+      "sha256": "3f3bd0fe12c4d09c4fad509cc62825e7caef1f96aa2509f61042905eeb6f02b5"
+    },
+    {
+      "file": "assets/atlas/2.png",
+      "target": "assets/atlas/2.png",
+      "status": "копирование",
+      "sha256": "09265009c3e9a407747dfeaf411bdcb9c98ff031abb15b549adf1a5a82ba0607"
+    },
+    {
+      "file": "assets/atlas/15.png",
+      "target": "assets/atlas/15.png",
+      "status": "копирование",
+      "sha256": "56d26a775ccc91615f95d3f67837f071d5dd4a1168cc65dbd5b0bb317f32782e"
+    },
+    {
+      "file": "assets/atlas/14.png",
+      "target": "assets/atlas/14.png",
+      "status": "копирование",
+      "sha256": "a1c5ca5fcb07ab83339b61450ad2d287ab047adbd4cff389202417ba82c4953f"
+    },
+    {
+      "file": "assets/atlas/13.png",
+      "target": "assets/atlas/13.png",
+      "status": "копирование",
+      "sha256": "91f0da1fc8c4670b94f3d47a9c48f0ca181a1ad6e542a694f9e6d6289ba818d1"
+    },
+    {
+      "file": "assets/atlas/12.png",
+      "target": "assets/atlas/12.png",
+      "status": "копирование",
+      "sha256": "022d7d9f2cab51c85daf94fc49936ded1523ac4b16174ce95eb40eea302fe6df"
+    },
+    {
+      "file": "assets/atlas/11.png",
+      "target": "assets/atlas/11.png",
+      "status": "копирование",
+      "sha256": "2e5c9e0af60fc43957d7f6a65f1878e2a3bd020aa422c55f61f5aedee060f74a"
+    },
+    {
+      "file": "assets/atlas/10.png",
+      "target": "assets/atlas/10.png",
+      "status": "копирование",
+      "sha256": "5ce3b070aae94a8a8dca25056ac7d650199b0767eecd72903b47e49f60689777"
+    },
+    {
+      "file": "assets/atlas/1.png",
+      "target": "assets/atlas/1.png",
+      "status": "копирование",
+      "sha256": "d65c60af01bb8c3d451912e5a7f554b7130782c9e5ba71642d48cc3b594097e2"
+    },
+    {
+      "file": "assets/atlas/0.png",
+      "target": "assets/atlas/0.png",
+      "status": "копирование",
+      "sha256": "394b12b1d314ca3c6b3f0c33f27cbe2658ea9ef1f88f6d69739c23f7c08ddf86"
+    },
+    {
+      "file": "assets/ui/stock/young_wort.png",
+      "target": "assets/ui/stock/young_wort.png",
+      "status": "копирование",
+      "sha256": "25ca3f1fea401b0c97d7e0d051efe7d26e6d28d0fd91d3fae1ef2d41e05df0bd"
+    },
+    {
+      "file": "assets/ui/stock/wormwood.png",
+      "target": "assets/ui/stock/wormwood.png",
+      "status": "копирование",
+      "sha256": "018f2ebc25e3f64b2aee899d4a2952ea19bf721cf4905d265c2cb490564410b8"
+    },
+    {
+      "file": "assets/ui/stock/scrl01-molit.png",
+      "target": "assets/ui/stock/scrl01-molit.png",
+      "status": "копирование",
+      "sha256": "2f072f6c3a2c3b884515ae375397345aea41dcb6c66e2069f69c483828dc18ee"
+    },
+    {
+      "file": "assets/ui/stock/meat.png",
+      "target": "assets/ui/stock/meat.png",
+      "status": "копирование",
+      "sha256": "be97dc12581760ef85f41ffca9c93d358a743f86b60227cb61b112044669714e"
+    },
+    {
+      "file": "assets/ui/stock/juniper.png",
+      "target": "assets/ui/stock/juniper.png",
+      "status": "копирование",
+      "sha256": "3f1c0dc8956dbb5e2ab5605b7e574227f408415bbd454738acf2d0df869e3254"
+    },
+    {
+      "file": "assets/ui/stock/honey.png",
+      "target": "assets/ui/stock/honey.png",
+      "status": "копирование",
+      "sha256": "16c785772de75633d607ac1ca9cd24f83fcf76f8c52f36464370362bedc96c7b"
+    },
+    {
+      "file": "assets/ui/stock/healing_potion.png",
+      "target": "assets/ui/stock/healing_potion.png",
+      "status": "копирование",
+      "sha256": "5e64c70cfaa5a12b739536112aaac23a56d3ad7c8a1475c73a7c9f8cbdf08428"
+    },
+    {
+      "file": "assets/ui/stock/gold.png",
+      "target": "assets/ui/stock/gold.png",
+      "status": "копирование",
+      "sha256": "e816664691df70b304b38af44452f2a084e2da36203b972d9737fed66e65f303"
+    },
+    {
+      "file": "assets/ui/stock/fresh_hops.png",
+      "target": "assets/ui/stock/fresh_hops.png",
+      "status": "копирование",
+      "sha256": "c3a75d8aac807db86c9c94351322e34e2cb9f2bd6821c98763b167c1ec0e5ffd"
+    },
+    {
+      "file": "assets/ui/stock/fire_age_potion.png",
+      "target": "assets/ui/stock/fire_age_potion.png",
+      "status": "копирование",
+      "sha256": "d021880ce895f9b40cf126ff2facfb450d0ea1d64a040bf19452e364a3b065a1"
+    },
+    {
+      "file": "assets/ui/stock/decoy_keg.png",
+      "target": "assets/ui/stock/decoy_keg.png",
+      "status": "копирование",
+      "sha256": "759a00aed5c12a50add796035850767bc3599ba75529e04d721de3a77cdecb7b"
+    },
+    {
+      "file": "assets/ui/stock/contact_letter.png",
+      "target": "assets/ui/stock/contact_letter.png",
+      "status": "копирование",
+      "sha256": "5f48686857c1a6cb452fdd6370d054e21a21af25f6f64cf5a30de1741d2cfed0"
+    },
+    {
+      "file": "assets/ui/stock/collarFit.png",
+      "target": "assets/ui/stock/collarFit.png",
+      "status": "копирование",
+      "sha256": "306e8779e06f5118ceb47b455c2d6134c52c2ceee6bada63e57fb59a2c212803"
+    },
+    {
+      "file": "assets/ui/stock/beer_keg.png",
+      "target": "assets/ui/stock/beer_keg.png",
+      "status": "копирование",
+      "sha256": "3e44524671f0cae6259f661de0897eecbc99400033b38ae4077b453d32b55b33"
+    },
+    {
+      "file": "assets/ui/stock/alcohol_flask.png",
+      "target": "assets/ui/stock/alcohol_flask.png",
+      "status": "копирование",
+      "sha256": "3660e404516d6ba46fc229133cf0930fbed58d26bffd72fc4c6c53dca7c593ae"
+    },
+    {
+      "file": "assets/ui/stock/Key002-Pdvl.png",
+      "target": "assets/ui/stock/Key002-Pdvl.png",
+      "status": "копирование",
+      "sha256": "3fcb23ed572518f60abc1f58e1805a6e3250a381f96fcacf811db282b9288906"
+    },
+    {
+      "file": "assets/ui/spells/ward.png",
+      "target": "assets/ui/spells/ward.png",
+      "status": "копирование",
+      "sha256": "db5f6964e601877e7123247f50d684d2cf04209bca7e9da2292cf1ca93b15e1b"
+    },
+    {
+      "file": "assets/ui/spells/lesson.png",
+      "target": "assets/ui/spells/lesson.png",
+      "status": "копирование",
+      "sha256": "8aa5f9ccd964a8161405d819ea68579100670083843b7cd4205ecade8b2a1ccf"
+    },
+    {
+      "file": "assets/ui/spells/heal.png",
+      "target": "assets/ui/spells/heal.png",
+      "status": "копирование",
+      "sha256": "cfd5d9e934e2a41af4821ab25d8bc390416fa2513daa436fc44ec2c6e4291bfc"
+    },
+    {
+      "file": "assets/ui/spells/fire.png",
+      "target": "assets/ui/spells/fire.png",
+      "status": "копирование",
+      "sha256": "1a84b8a8b37f94a98ec5587264af7d0d77e0f83c8de8f1f1eece5f5ee8fe7508"
+    },
+    {
+      "file": "assets/ui/skills/strike.png",
+      "target": "assets/ui/skills/strike.png",
+      "status": "копирование",
+      "sha256": "3be9e7a651e688643de350a87da1c280cf72662886d4905c71e0c05a2ec688da"
+    },
+    {
+      "file": "assets/ui/skills/guard.png",
+      "target": "assets/ui/skills/guard.png",
+      "status": "копирование",
+      "sha256": "3f65026fa529f5b52125ba1267093c349a99e760419994587d078aaca2baab0f"
+    },
+    {
+      "file": "assets/ui/kit/valor.png",
+      "target": "assets/ui/kit/valor.png",
+      "status": "копирование",
+      "sha256": "6b246bfee9b5dc26fcbb15b1a2ad2f84e8f4043ec837baa85cc8a878b1314c6d"
+    },
+    {
+      "file": "assets/ui/kit/tool34.png",
+      "target": "assets/ui/kit/tool34.png",
+      "status": "копирование",
+      "sha256": "a6909c86069dbcb384bdbecd11661de2e612870cea7e03fb80e6f4346ee36436"
+    },
+    {
+      "file": "assets/ui/kit/stout34.png",
+      "target": "assets/ui/kit/stout34.png",
+      "status": "копирование",
+      "sha256": "069c1af461629dd03d7172b562fea5e1726c5f781cdb59537f4d01abd94e1627"
+    },
+    {
+      "file": "assets/ui/kit/shelter.png",
+      "target": "assets/ui/kit/shelter.png",
+      "status": "копирование",
+      "sha256": "a7275f5ae31c4e0bc0e4987e2e327ba96385a3c712aa4bc57a47c9a8bf96cc9f"
+    },
+    {
+      "file": "assets/ui/kit/shard34.png",
+      "target": "assets/ui/kit/shard34.png",
+      "status": "копирование",
+      "sha256": "119be0dd3f1cc9671686216dd7efbf98d6db7ec027856584c3a733b75872b4be"
+    },
+    {
+      "file": "assets/ui/kit/salted_meat.png",
+      "target": "assets/ui/kit/salted_meat.png",
+      "status": "копирование",
+      "sha256": "6e37d16b1495e18619e5f7edfb401f9848efd50817a470f3c825f2ea3017b2cf"
+    },
+    {
+      "file": "assets/ui/kit/plan34.png",
+      "target": "assets/ui/kit/plan34.png",
+      "status": "копирование",
+      "sha256": "8cd21405047d0b15c05a3700ee57350be0402e8779ace3064c9f6a3469b8092d"
+    },
+    {
+      "file": "assets/ui/kit/mana_small.png",
+      "target": "assets/ui/kit/mana_small.png",
+      "status": "копирование",
+      "sha256": "87b9645e94f7f009ab7ac55971c2dd268703b2ab0428e5587585013b3cf9e463"
+    },
+    {
+      "file": "assets/ui/kit/mana_medium.png",
+      "target": "assets/ui/kit/mana_medium.png",
+      "status": "копирование",
+      "sha256": "0cb06dfe1aceae0f8a036f2faa76c4293b2643c20983293ca55a92eb11960100"
+    },
+    {
+      "file": "assets/ui/kit/mana_large.png",
+      "target": "assets/ui/kit/mana_large.png",
+      "status": "копирование",
+      "sha256": "871cd111259d38c54f9fc6a403ca680277c1d180bca8e6286420be3885f00c58"
+    },
+    {
+      "file": "assets/ui/kit/forge34.png",
+      "target": "assets/ui/kit/forge34.png",
+      "status": "копирование",
+      "sha256": "8592395dedb1350cc79f2446de074ba85d2e2e9a83a96ac90795246aad3d939b"
+    },
+    {
+      "file": "assets/ui/kit/field_notes.png",
+      "target": "assets/ui/kit/field_notes.png",
+      "status": "копирование",
+      "sha256": "712b9cc6a546cf931ab1c89ea67cf9361f56413b16dfccfa5547ed271d3c684f"
+    },
+    {
+      "file": "assets/ui/kit/dash.png",
+      "target": "assets/ui/kit/dash.png",
+      "status": "копирование",
+      "sha256": "894e07c035cc04a9383f16bd5fff4d01999d1ad9c19b10bc039f4f524cc0c341"
+    },
+    {
+      "file": "assets/ui/kit/cleanse.png",
+      "target": "assets/ui/kit/cleanse.png",
+      "status": "копирование",
+      "sha256": "17879b8b59c9725cd337cd6579f98ce8913015ee9ccba062953e6c85045796fb"
+    },
+    {
+      "file": "assets/ui/kit/ancestors.png",
+      "target": "assets/ui/kit/ancestors.png",
+      "status": "копирование",
+      "sha256": "18650fd645be57e85d1461dc8e9a9697855e659bfbcb90ca24d9ae3b9d3b719a"
+    },
+    {
+      "file": "assets/ui/kit/Key01-01.png",
+      "target": "assets/ui/kit/Key01-01.png",
+      "status": "копирование",
+      "sha256": "130683dad2154e8b3e2fb04804968e3a7590099ac214c3a1309ef22e9791dc80"
+    },
+    {
+      "file": "assets/ui/gear/ring2.png",
+      "target": "assets/ui/gear/ring2.png",
+      "status": "копирование",
+      "sha256": "cd6c19531dcfe44a26acf7f315e5e8b0ca5afe5baf8ef6b91ca0b003a7599188"
+    },
+    {
+      "file": "assets/ui/gear/ring1.png",
+      "target": "assets/ui/gear/ring1.png",
+      "status": "копирование",
+      "sha256": "64d87728410b5fba6136b2decd6d6320ca0404366b505fea9eb0843e0863b430"
+    },
+    {
+      "file": "assets/ui/gear/right.png",
+      "target": "assets/ui/gear/right.png",
+      "status": "копирование",
+      "sha256": "e3ad19a92c90d382c0ba947572d2bdbc17bd78ae69aa4af48e742b2782e3be86"
+    },
+    {
+      "file": "assets/ui/gear/neck.png",
+      "target": "assets/ui/gear/neck.png",
+      "status": "копирование",
+      "sha256": "82dab690d90bf3bf2071f6b9a6711e01478e428b9078c8903b0973cfc03b67bf"
+    },
+    {
+      "file": "assets/ui/gear/left.png",
+      "target": "assets/ui/gear/left.png",
+      "status": "копирование",
+      "sha256": "a343a70f35dde60f86bc32761abfa2233588333ef129018bf818f64ec1ed399b"
+    },
+    {
+      "file": "assets/ui/gear/head.png",
+      "target": "assets/ui/gear/head.png",
+      "status": "копирование",
+      "sha256": "8848d3dc87bd3e43b3477c7fd43b3c0a24c2603611295710ccc5afa8695d59a0"
+    },
+    {
+      "file": "assets/ui/gear/feet.png",
+      "target": "assets/ui/gear/feet.png",
+      "status": "копирование",
+      "sha256": "a5cc0c91c9589d1feb0a9bf516185424191f165e1cf3ecb3df96e503c5295c20"
+    },
+    {
+      "file": "assets/ui/gear/cloak.png",
+      "target": "assets/ui/gear/cloak.png",
+      "status": "копирование",
+      "sha256": "5a8a24c04f7fd79e6d8baaba9007f6d915387dcae5f13c0070503d263a50b8ad"
+    },
+    {
+      "file": "assets/ui/gear/belt.png",
+      "target": "assets/ui/gear/belt.png",
+      "status": "копирование",
+      "sha256": "5e572da735a1cbdceacf69b018e2fc47478521f1bb8785e2f8bfa11ccad3b6dd"
+    },
+    {
+      "file": "assets/ui/gear/armor.png",
+      "target": "assets/ui/gear/armor.png",
+      "status": "копирование",
+      "sha256": "fd8b984e80106d0af43cf1e1ccf294d9f5b785d0cb9011554c0d9749a2c2afc8"
+    },
+    {
+      "file": "assets/props/room/writing_desk.png",
+      "target": "assets/props/room/writing_desk.png",
+      "status": "копирование",
+      "sha256": "1731ab03704bec87f17f35335307e574eb9d0135d25ef0ad8f2aa9f1f16b871e"
+    },
+    {
+      "file": "assets/props/room/wooden_door.png",
+      "target": "assets/props/room/wooden_door.png",
+      "status": "копирование",
+      "sha256": "02957a22fc51120196d0b6c9680f3d5a0ff6892fdf0ecd655f7df9f2c114a999"
+    },
+    {
+      "file": "assets/props/room/washstand.png",
+      "target": "assets/props/room/washstand.png",
+      "status": "копирование",
+      "sha256": "3637028392c63ac945b6fd8349d81b1a5e10a7486e845c0ad611e63dffb28618"
+    },
+    {
+      "file": "assets/props/room/warm_masonry_tile.png",
+      "target": "assets/props/room/warm_masonry_tile.png",
+      "status": "копирование",
+      "sha256": "bae3c685956a46fe7bb6937db56afa3314e0833589d396af6eade842983f1a18"
+    },
+    {
+      "file": "assets/props/room/wardrobe.png",
+      "target": "assets/props/room/wardrobe.png",
+      "status": "копирование",
+      "sha256": "eb4831dc5f4f93d595fe4bd5068cdaaa92d1100833e7cd2c9d561938f9326d47"
+    },
+    {
+      "file": "assets/props/room/wall_sconce.png",
+      "target": "assets/props/room/wall_sconce.png",
+      "status": "копирование",
+      "sha256": "bd14dd12019010b6527577007857c0b658ae849ca1adb81cbce1ed1a5d5ef79f"
+    },
+    {
+      "file": "assets/props/room/wall_banner.png",
+      "target": "assets/props/room/wall_banner.png",
+      "status": "копирование",
+      "sha256": "7b162e764a9958c2fdb754b0e85ebffc7d174d8eb811624f39dc1342777b8ea2"
+    },
+    {
+      "file": "assets/props/room/stool.png",
+      "target": "assets/props/room/stool.png",
+      "status": "копирование",
+      "sha256": "b7b003c4fc68b418aba041cab385c221c5b1baf8baf360799ad4f4ce92a41f29"
+    },
+    {
+      "file": "assets/props/room/shutter_window.png",
+      "target": "assets/props/room/shutter_window.png",
+      "status": "копирование",
+      "sha256": "c1ee10229edc1f6d1909d7a318f0d20406eb7570e4f4f275868fa928410c4acf"
+    },
+    {
+      "file": "assets/props/room/room_rug.png",
+      "target": "assets/props/room/room_rug.png",
+      "status": "копирование",
+      "sha256": "3f031c0cd9b32b9838c1f6f95fd6273cacedbdeffcbab160b3bafa06b756c883"
+    },
+    {
+      "file": "assets/props/room/room_chest.png",
+      "target": "assets/props/room/room_chest.png",
+      "status": "копирование",
+      "sha256": "171d0e8469c6bcc4f13dbc9881842e37a6a9c047339d511ac59e439de393da74"
+    },
+    {
+      "file": "assets/props/room/floor_candlestick.png",
+      "target": "assets/props/room/floor_candlestick.png",
+      "status": "копирование",
+      "sha256": "21d623bf2c9c170a5565efa7f9787702c4b3ac03447c0af1c2fe393aae4ba3ab"
+    },
+    {
+      "file": "assets/props/room/crate.png",
+      "target": "assets/props/room/crate.png",
+      "status": "копирование",
+      "sha256": "70eba903af3196b581d84dc75bfec03afb9bef13e6a93d01e4b491491279a0db"
+    },
+    {
+      "file": "assets/props/room/charles_blanket.png",
+      "target": "assets/props/room/charles_blanket.png",
+      "status": "копирование",
+      "sha256": "b4adf86489ca2a539ad986d830cbec45937b069fd416713098b7b10d1fdfca11"
+    },
+    {
+      "file": "assets/props/room/chair.png",
+      "target": "assets/props/room/chair.png",
+      "status": "копирование",
+      "sha256": "5491c64cfeda8e0f4ee95b52bb08dd8c5d6bb73ecd135a3881bbcc07cd8f0776"
+    },
+    {
+      "file": "assets/props/room/bookshelf.png",
+      "target": "assets/props/room/bookshelf.png",
+      "status": "копирование",
+      "sha256": "969fadd7c927969aa725f9f096488696b69423a9d15b6e14c5af07299691299f"
+    },
+    {
+      "file": "assets/props/room/bedside_cabinet.png",
+      "target": "assets/props/room/bedside_cabinet.png",
+      "status": "копирование",
+      "sha256": "6fe00fc03886f407f57debf9a4e56f0a8de89cd1ebf278f6c7dac751a0f9a904"
+    },
+    {
+      "file": "assets/props/room/bed.png",
+      "target": "assets/props/room/bed.png",
+      "status": "копирование",
+      "sha256": "b9527f64bcb098c3ff18c668cf04268c037e45e1c4fff435a07857493d8bc1c5"
+    },
+    {
+      "file": "assets/props/room/barrel.png",
+      "target": "assets/props/room/barrel.png",
+      "status": "копирование",
+      "sha256": "7ed97ee45420f436441cfaee693cffc90248f44b4017d2e24ff8e5a6ce921539"
+    },
+    {
+      "file": "assets/props/fort/window.png",
+      "target": "assets/props/fort/window.png",
+      "status": "копирование",
+      "sha256": "e2c69e589276318db61c6c4c95fcdf78af4bd6d504142c7dd4ad7f2c0fd9094f"
+    },
+    {
+      "file": "assets/props/fort/flag.png",
+      "target": "assets/props/fort/flag.png",
+      "status": "копирование",
+      "sha256": "596bbadd6733e5bfd64273dca5d99d84922538c8d5191209e2a20f677b0de467"
+    },
+    {
+      "file": "assets/props/fort/door.png",
+      "target": "assets/props/fort/door.png",
+      "status": "копирование",
+      "sha256": "3c2a6ae4f2f43d2f94d349c2edfb9f6e0d762b0a2683b3d7749a2e25c76728f4"
+    },
+    {
+      "file": "assets/props/fort/closed-door.png",
+      "target": "assets/props/fort/closed-door.png",
+      "status": "копирование",
+      "sha256": "5280a298087ef31bf489671051bf3a1136c39a5b84e3cd57d90a08f4174fd71e"
+    },
+    {
+      "file": "assets/props/fort/banner.png",
+      "target": "assets/props/fort/banner.png",
+      "status": "копирование",
+      "sha256": "2e2b21ae763d8377f1db91aa43fd8a9dbd7b884347a2c27f20cab8c4ed19a8a5"
+    },
+    {
+      "file": "assets/props/dungeon/keys_1_1.png",
+      "target": "assets/props/dungeon/keys_1_1.png",
+      "status": "копирование",
+      "sha256": "af89a597bdd91751da949fe891a71d19d6a44bcad3047a3fc934cc170deed1d9"
+    },
+    {
+      "file": "assets/props/dungeon/flasks_4_1.png",
+      "target": "assets/props/dungeon/flasks_4_1.png",
+      "status": "копирование",
+      "sha256": "6a7003b1e2dcab5ea4c1db94504c0eeb400e608fa28b2d213e48286df788ec28"
+    },
+    {
+      "file": "assets/props/dungeon/flasks_3_1.png",
+      "target": "assets/props/dungeon/flasks_3_1.png",
+      "status": "копирование",
+      "sha256": "a056e4019b34e83b24bd0229cd9ed1af64d72d65c89a504611e559be6430c186"
+    },
+    {
+      "file": "assets/props/dungeon/flasks_2_1.png",
+      "target": "assets/props/dungeon/flasks_2_1.png",
+      "status": "копирование",
+      "sha256": "f4f9f9755cf54ee3d65f344d4810603192b91f1b241971b8bc1abccead85fcdf"
+    },
+    {
+      "file": "assets/props/dungeon/flasks_1_1.png",
+      "target": "assets/props/dungeon/flasks_1_1.png",
+      "status": "копирование",
+      "sha256": "0765ce56baa31b4ff05bceb6f0ab1e4e5ed2ee908ab71aac852389d8e4bbaf34"
+    },
+    {
+      "file": "assets/props/dungeon/coin_1.png",
+      "target": "assets/props/dungeon/coin_1.png",
+      "status": "копирование",
+      "sha256": "7e5956295c3b484f1d8dc3cc4d620538fe666bd23492a329e485c2a634df5989"
+    },
+    {
+      "file": "assets/props/dungeon/chest_1.png",
+      "target": "assets/props/dungeon/chest_1.png",
+      "status": "копирование",
+      "sha256": "4c8ef8f968cf9df56bd8b911dd83d49cfdcc04072988307d92d7c4329af358ad"
+    },
+    {
+      "file": "assets/characters/wardrobe/tan_walk.png",
+      "target": "assets/characters/wardrobe/tan_walk.png",
+      "status": "копирование",
+      "sha256": "88c5396c29dcdbc11cea3c34b4f89d3f3d99df66cbe10d58aa762eda24555b04"
+    },
+    {
+      "file": "assets/characters/wardrobe/tan_idle.png",
+      "target": "assets/characters/wardrobe/tan_idle.png",
+      "status": "копирование",
+      "sha256": "d1a869f9ea7c7ebddbe285cea271ce4983ee7faeac147fefe0e8220c6668ac39"
+    },
+    {
+      "file": "assets/characters/wardrobe/pyrokar_walk.png",
+      "target": "assets/characters/wardrobe/pyrokar_walk.png",
+      "status": "копирование",
+      "sha256": "06ee38ba727deca87787346a940bc4ebfd3f11b42e661f4161f79dc5472b2d70"
+    },
+    {
+      "file": "assets/characters/wardrobe/pyrokar_idle.png",
+      "target": "assets/characters/wardrobe/pyrokar_idle.png",
+      "status": "копирование",
+      "sha256": "554c36afb234f54779b5e0e04488ac37403576ee015d270dbc5943b056dd7def"
+    },
+    {
+      "file": "assets/characters/wardrobe/katarina_walk.png",
+      "target": "assets/characters/wardrobe/katarina_walk.png",
+      "status": "копирование",
+      "sha256": "d5d39448e4376d68737592e2031405ed95f227787824fc141894d65b27b95005"
+    },
+    {
+      "file": "assets/characters/wardrobe/katarina_idle.png",
+      "target": "assets/characters/wardrobe/katarina_idle.png",
+      "status": "копирование",
+      "sha256": "3e5469876b009865ababb4dc7f885283557eba9581593d0a78bd26a7c6693fea"
+    },
+    {
+      "file": "assets/characters/wardrobe/charles_walk.png",
+      "target": "assets/characters/wardrobe/charles_walk.png",
+      "status": "копирование",
+      "sha256": "14a4c616aed328a63833bb12a4fc0a23133b629bcc192561220c01e629d7353c"
+    },
+    {
+      "file": "assets/characters/wardrobe/charles_idle.png",
+      "target": "assets/characters/wardrobe/charles_idle.png",
+      "status": "копирование",
+      "sha256": "d1d69fe1c2fb26c8c855eb3546a5a7f4bd237a57d6cce2cc3aceca8489d96e5e"
+    },
+    {
+      "file": "assets/characters/wardrobe/celestina_walk.png",
+      "target": "assets/characters/wardrobe/celestina_walk.png",
+      "status": "копирование",
+      "sha256": "28005afbbb179dbddc864a3ff0327d9c5158cfa1acde8dcd520ddf868b7930f0"
+    },
+    {
+      "file": "assets/characters/wardrobe/celestina_idle.png",
+      "target": "assets/characters/wardrobe/celestina_idle.png",
+      "status": "копирование",
+      "sha256": "9ca077eace91d82d04d7c25efa93d30251dc477f8491a4f1650d74f901068355"
+    },
+    {
+      "file": "assets/characters/wardrobe/bronn_walk.png",
+      "target": "assets/characters/wardrobe/bronn_walk.png",
+      "status": "копирование",
+      "sha256": "e0f2962673ae42d0b868aee0a18022bd056be6d70eac18f81020d94d631a954b"
+    },
+    {
+      "file": "assets/characters/wardrobe/bronn_idle.png",
+      "target": "assets/characters/wardrobe/bronn_idle.png",
+      "status": "копирование",
+      "sha256": "b7ee152291d87bdda44bfd3b6c7c300abaf6afe5f622e1e127c709e53a516123"
+    },
+    {
+      "file": "assets/characters/pixel/xand_walk.png",
+      "target": "assets/characters/pixel/xand_walk.png",
+      "status": "копирование",
+      "sha256": "95b90c32ff7d6142661ac595b93edd8afed1dee2987f2561d3570bb102e10666"
+    },
+    {
+      "file": "assets/characters/pixel/xand_idle.png",
+      "target": "assets/characters/pixel/xand_idle.png",
+      "status": "копирование",
+      "sha256": "6bd363cef27affb8410e746826850d2eae0b3b66d6b92975b18fac6ba6a6d587"
+    },
+    {
+      "file": "assets/characters/pixel/xand.png",
+      "target": "assets/characters/pixel/xand.png",
+      "status": "копирование",
+      "sha256": "475dbdbc44b9f3697f967b2d55e00eee16a1f3d685457a1f8ecb449b8a7fac41"
+    },
+    {
+      "file": "assets/characters/pixel/tan_walk.png",
+      "target": "assets/characters/pixel/tan_walk.png",
+      "status": "копирование",
+      "sha256": "2c3132bbf5c0dff1a0bb07527551a7b16c157e8d4edcbafd5da443a94a69190d"
+    },
+    {
+      "file": "assets/characters/pixel/tan_shutdown.png",
+      "target": "assets/characters/pixel/tan_shutdown.png",
+      "status": "копирование",
+      "sha256": "cc1c143930d5c95b4cd0d4a5c0979d7f03b6f51f7aab71eb0bf331938bf3edd2"
+    },
+    {
+      "file": "assets/characters/pixel/tan_idle.png",
+      "target": "assets/characters/pixel/tan_idle.png",
+      "status": "копирование",
+      "sha256": "a0cbed717971ca1c5473893a934833edfe06d9f42ab9c0d59206f6c797fc9c61"
+    },
+    {
+      "file": "assets/characters/pixel/tan.png",
+      "target": "assets/characters/pixel/tan.png",
+      "status": "копирование",
+      "sha256": "a9b36d9527ade848b2eb5bb30607b8e90bdf1fb7d84a821e260e89f81d7b0745"
+    },
+    {
+      "file": "assets/characters/pixel/pyrokar_walk.png",
+      "target": "assets/characters/pixel/pyrokar_walk.png",
+      "status": "копирование",
+      "sha256": "72d54d2de79408ef0331769ab5961f7e54ec549dcd72e682fb3852df3840d9c0"
+    },
+    {
+      "file": "assets/characters/pixel/pyrokar_shutdown.png",
+      "target": "assets/characters/pixel/pyrokar_shutdown.png",
+      "status": "копирование",
+      "sha256": "19be861064b62aae67f197a78c3060d089e13a1fe8dafaad6cb49c07958bce9f"
+    },
+    {
+      "file": "assets/characters/pixel/pyrokar_idle.png",
+      "target": "assets/characters/pixel/pyrokar_idle.png",
+      "status": "копирование",
+      "sha256": "bca835cefd22e7129b3a2ee9cd160cbba10a435b707d6b5326395d595c7e78c9"
+    },
+    {
+      "file": "assets/characters/pixel/pyrokar.png",
+      "target": "assets/characters/pixel/pyrokar.png",
+      "status": "копирование",
+      "sha256": "f6f06997b3c409d50bcd1dfbae9243be62361c5073788c066eef9c85d80ddd47"
+    },
+    {
+      "file": "assets/characters/pixel/patrol_guard_walk.png",
+      "target": "assets/characters/pixel/patrol_guard_walk.png",
+      "status": "копирование",
+      "sha256": "f8e8f52ddb17aa2425f46eecbf549d1cb640822628d768d0d8a57fd6f690d7c7"
+    },
+    {
+      "file": "assets/characters/pixel/patrol_guard_shutdown.png",
+      "target": "assets/characters/pixel/patrol_guard_shutdown.png",
+      "status": "копирование",
+      "sha256": "3bcd45743946481c6910b77e242c96301e6bf22977846692441d5bcaa68b94bf"
+    },
+    {
+      "file": "assets/characters/pixel/patrol_guard_idle.png",
+      "target": "assets/characters/pixel/patrol_guard_idle.png",
+      "status": "копирование",
+      "sha256": "b4a2570ee9f8a6b8f8f663c495b922809cf21d9c3b7f9b5a2e442063639edd3a"
+    },
+    {
+      "file": "assets/characters/pixel/pale_guard_walk.png",
+      "target": "assets/characters/pixel/pale_guard_walk.png",
+      "status": "копирование",
+      "sha256": "c6ea045cfc4a1d6c3a99e49bea736431b73589e38032db75cb4c32364a0a6632"
+    },
+    {
+      "file": "assets/characters/pixel/pale_guard_shutdown.png",
+      "target": "assets/characters/pixel/pale_guard_shutdown.png",
+      "status": "копирование",
+      "sha256": "03188d003521817de7f15c4f6182dcf62994bd9c7c7c337c3787112973c79a8b"
+    },
+    {
+      "file": "assets/characters/pixel/pale_guard_idle.png",
+      "target": "assets/characters/pixel/pale_guard_idle.png",
+      "status": "копирование",
+      "sha256": "f2c4795576e69cd6a7f78abf046ec2a2635da1004d43bf7e397191dfbb568d4f"
+    },
+    {
+      "file": "assets/characters/pixel/katarina_walk.png",
+      "target": "assets/characters/pixel/katarina_walk.png",
+      "status": "копирование",
+      "sha256": "2868ae9f4f542081c415f46b32352a8c8993bd6a3519e91be0210244ccef40c0"
+    },
+    {
+      "file": "assets/characters/pixel/katarina_shutdown.png",
+      "target": "assets/characters/pixel/katarina_shutdown.png",
+      "status": "копирование",
+      "sha256": "955d759a09bb1650de2877b591b982f7638c7256a564703809eb4b6b412ae58a"
+    },
+    {
+      "file": "assets/characters/pixel/katarina_idle.png",
+      "target": "assets/characters/pixel/katarina_idle.png",
+      "status": "копирование",
+      "sha256": "3b01921954c50fa559dcea0d0109918c2d994afa7b59c515739c7ed19c29f499"
+    },
+    {
+      "file": "assets/characters/pixel/katarina.png",
+      "target": "assets/characters/pixel/katarina.png",
+      "status": "копирование",
+      "sha256": "f50c60a2413058bbe8aadf142f2035521253a986a7d5f9a77ac1eeccb6bdb370"
+    },
+    {
+      "file": "assets/characters/pixel/herrick_walk.png",
+      "target": "assets/characters/pixel/herrick_walk.png",
+      "status": "копирование",
+      "sha256": "7f9c5a9c35d5cc61af955c7415f09d8e1c9325d395a5232c80e55db2e12d9a06"
+    },
+    {
+      "file": "assets/characters/pixel/herrick_idle.png",
+      "target": "assets/characters/pixel/herrick_idle.png",
+      "status": "копирование",
+      "sha256": "9cc62748cee18f5ca89dc86534e014421e9b5c3abf7a819cd682e1e901ab9c7b"
+    },
+    {
+      "file": "assets/characters/pixel/herrick.png",
+      "target": "assets/characters/pixel/herrick.png",
+      "status": "копирование",
+      "sha256": "2edec89f3d581dd6c14e071d01f70b6b342790beb65fc50fd5e7c3683c492949"
+    },
+    {
+      "file": "assets/characters/pixel/charles_walk.png",
+      "target": "assets/characters/pixel/charles_walk.png",
+      "status": "копирование",
+      "sha256": "d42630c7530dae4e55d064c97328b71996dbf8f0c713b18fa4ab78f42fb7de41"
+    },
+    {
+      "file": "assets/characters/pixel/charles_shutdown.png",
+      "target": "assets/characters/pixel/charles_shutdown.png",
+      "status": "копирование",
+      "sha256": "d2d7b965420ae3cd2273721a86d93b23c9f5ccfaa0176c527eebeab7d9238eaf"
+    },
+    {
+      "file": "assets/characters/pixel/charles_lying.png",
+      "target": "assets/characters/pixel/charles_lying.png",
+      "status": "копирование",
+      "sha256": "99aa1763f3b6616ec155200ca4539efc7f0619eac40acf3bd66ca8be90d09297"
+    },
+    {
+      "file": "assets/characters/pixel/charles_idle.png",
+      "target": "assets/characters/pixel/charles_idle.png",
+      "status": "копирование",
+      "sha256": "9002e0ccc03001b9110ac9c1ba97d28f8c8c5d224fcb4bbe19ca4a9bf5619dd7"
+    },
+    {
+      "file": "assets/characters/pixel/charles.png",
+      "target": "assets/characters/pixel/charles.png",
+      "status": "копирование",
+      "sha256": "bdf65f47862f17c47c5ccd0ff3278280268dd9f14eedc79d4469651cc237520e"
+    },
+    {
+      "file": "assets/characters/pixel/celestina_walk.png",
+      "target": "assets/characters/pixel/celestina_walk.png",
+      "status": "копирование",
+      "sha256": "b3ae3e67bf32c4984c9437d80357211c1745ab25a605f72e970d37f00a197cc7"
+    },
+    {
+      "file": "assets/characters/pixel/celestina_shutdown.png",
+      "target": "assets/characters/pixel/celestina_shutdown.png",
+      "status": "копирование",
+      "sha256": "df7967bde5e0389b74475c6e2e60ac0f86960e14b86d03334090388e36be0482"
+    },
+    {
+      "file": "assets/characters/pixel/celestina_lying.png",
+      "target": "assets/characters/pixel/celestina_lying.png",
+      "status": "копирование",
+      "sha256": "c745c7a4ffe94b8e4a56c4dcc5925ca89839bf2d23dafeb03dbee3786f0f7a7c"
+    },
+    {
+      "file": "assets/characters/pixel/celestina_idle.png",
+      "target": "assets/characters/pixel/celestina_idle.png",
+      "status": "копирование",
+      "sha256": "d12a7830662dbaf8f702a97d7115c40584b7280093d2db68a86c9bdc6a7b166b"
+    },
+    {
+      "file": "assets/characters/pixel/celestina.png",
+      "target": "assets/characters/pixel/celestina.png",
+      "status": "копирование",
+      "sha256": "4fdd69ff672ca0dd8405e241581b9a9093e3b593098dd8826b8c98d9a5de52ed"
+    },
+    {
+      "file": "assets/characters/pixel/bronn_walk.png",
+      "target": "assets/characters/pixel/bronn_walk.png",
+      "status": "копирование",
+      "sha256": "6f03bce42c215a8bfa960e0d41bace6258ca60b0556d733d6b81e67313c78471"
+    },
+    {
+      "file": "assets/characters/pixel/bronn_shutdown.png",
+      "target": "assets/characters/pixel/bronn_shutdown.png",
+      "status": "копирование",
+      "sha256": "0fcc4d09d0ccd8edf94f1f981d60a5f994cb53b1c600b762c53f8ff88832bd94"
+    },
+    {
+      "file": "assets/characters/pixel/bronn_idle.png",
+      "target": "assets/characters/pixel/bronn_idle.png",
+      "status": "копирование",
+      "sha256": "c9500d3afcd0024b2660f90d3372113b1e9cff06b617392081119f2caf08b98e"
+    },
+    {
+      "file": "assets/characters/pixel/bronn.png",
+      "target": "assets/characters/pixel/bronn.png",
+      "status": "копирование",
+      "sha256": "b57c7f117e2e82ce247bfebdd6937e57eaaf5becf6ea3bdd32fd0054177f729d"
+    },
+    {
+      "file": "assets/characters/fittings/sword.png",
+      "target": "assets/characters/fittings/sword.png",
+      "status": "копирование",
+      "sha256": "a066f6c4f210759ccb5d5a7699e0a1eb8ac5adbf6f9da5c51610bbd13a5c2d11"
+    },
+    {
+      "file": "assets/characters/fittings/steelFront.png",
+      "target": "assets/characters/fittings/steelFront.png",
+      "status": "копирование",
+      "sha256": "c051a3b92724166898bc517730d40101f82115e39355bc9ac037216e98855b35"
+    },
+    {
+      "file": "assets/characters/fittings/steelBack.png",
+      "target": "assets/characters/fittings/steelBack.png",
+      "status": "копирование",
+      "sha256": "30b652f830c65d429de70eb05e3407bfd7ee29eaa6981bd8d9316fe2715cc2fc"
+    },
+    {
+      "file": "assets/characters/fittings/spear.png",
+      "target": "assets/characters/fittings/spear.png",
+      "status": "копирование",
+      "sha256": "99db27802f854837e935d79d838ece4e6549f7ed5def55c52ee63f7830ccafb4"
+    },
+    {
+      "file": "assets/characters/fittings/shield.png",
+      "target": "assets/characters/fittings/shield.png",
+      "status": "копирование",
+      "sha256": "a08dadba49a30291e63b74cca926a507e5df3850d9d79e346f1654be5408c505"
+    },
+    {
+      "file": "assets/characters/fittings/helmRear.png",
+      "target": "assets/characters/fittings/helmRear.png",
+      "status": "копирование",
+      "sha256": "5e3b6465b6acd7f60063fe27db904e0ece01fc29e3cd412e5abf5a52c46fb650"
+    },
+    {
+      "file": "assets/characters/fittings/helm.png",
+      "target": "assets/characters/fittings/helm.png",
+      "status": "копирование",
+      "sha256": "35f9080df740b02f079859bc81d8a2d5d6b88088afdbb52e237a51bb13b6bbc6"
+    },
+    {
+      "file": "assets/characters/fittings/hammer.png",
+      "target": "assets/characters/fittings/hammer.png",
+      "status": "копирование",
+      "sha256": "2db16ca5453556a2794fb5ad6b7a57ce188ce1d13008dfb2c25808258e79e991"
+    },
+    {
+      "file": "assets/characters/fittings/greatsword.png",
+      "target": "assets/characters/fittings/greatsword.png",
+      "status": "копирование",
+      "sha256": "ff8043d06d42b50e0f2ba26addabb6047ffa55ffa61c06da8af061fbdd628b49"
+    },
+    {
+      "file": "assets/characters/fittings/dagger.png",
+      "target": "assets/characters/fittings/dagger.png",
+      "status": "копирование",
+      "sha256": "f168d257426e5d330e166829d03499d07480b802957fe6336b3ba31de63ab751"
+    },
+    {
+      "file": "assets/characters/fittings/crossbow.png",
+      "target": "assets/characters/fittings/crossbow.png",
+      "status": "копирование",
+      "sha256": "cb78955e453c84bf7fa227aa3602691756a32ebd63cc77d3798be4b89c56e0bc"
+    },
+    {
+      "file": "assets/characters/fittings/cloak.png",
+      "target": "assets/characters/fittings/cloak.png",
+      "status": "копирование",
+      "sha256": "ffb1504ec2c7df8a1aae1ddbb71f7a85e2fe6ceab36d497e04bf71b7047cfbd8"
+    },
+    {
+      "file": "assets/characters/fittings/broadFront.png",
+      "target": "assets/characters/fittings/broadFront.png",
+      "status": "копирование",
+      "sha256": "006e744ebb6c038e6c827c5895ac2f30490f5dfc8f55112e3f4711a38d9320ab"
+    },
+    {
+      "file": "assets/characters/fittings/broadBack.png",
+      "target": "assets/characters/fittings/broadBack.png",
+      "status": "копирование",
+      "sha256": "2b57901171fc00887c255da0ac6a83f046516704da5af20820fc8b864ffdde46"
+    },
+    {
+      "file": "assets/characters/fittings/bow.png",
+      "target": "assets/characters/fittings/bow.png",
+      "status": "копирование",
+      "sha256": "48607d6ea96efc48aed9680c114dfcd47b88ca8733b170a240d97bb62aca96b6"
+    },
+    {
+      "file": "assets/characters/fittings/bootRear.png",
+      "target": "assets/characters/fittings/bootRear.png",
+      "status": "копирование",
+      "sha256": "46f48c932f02dd3673382604865af1a7b61585a1fc6d3e073da3d875b2ef1271"
+    },
+    {
+      "file": "assets/characters/fittings/boot.png",
+      "target": "assets/characters/fittings/boot.png",
+      "status": "копирование",
+      "sha256": "38b1c39123a55a46e482a016b0f73a24bdb4dd5b763ce445eb128bd80c2490a0"
+    },
+    {
+      "file": "assets/characters/fittings/belt.png",
+      "target": "assets/characters/fittings/belt.png",
+      "status": "копирование",
+      "sha256": "0228dd6e37909eddf9387e9a145f6c12c9940d9c53e19925809a50be7517c532"
+    },
+    {
+      "file": "assets/characters/fittings/axe.png",
+      "target": "assets/characters/fittings/axe.png",
+      "status": "копирование",
+      "sha256": "4a055e02eee427a52fe8e94cdcc3d37c62cf7c6092b08f4d39a2c0063304e02b"
+    },
+    {
+      "file": "assets/atlas/room/wooden_door.png",
+      "target": "assets/atlas/room/wooden_door.png",
+      "status": "копирование",
+      "sha256": "05696f221ca4bfca0b3bb63dc5f23947f4c214f34a59a770290cf2340293193b"
+    },
+    {
+      "file": "assets/atlas/room/wall_banner.png",
+      "target": "assets/atlas/room/wall_banner.png",
+      "status": "копирование",
+      "sha256": "d7eacb3bebeedfb846063c98cfd289077c57471ccb32e7bda9331b8f232ccc00"
+    },
+    {
+      "file": "assets/atlas/room/stool.png",
+      "target": "assets/atlas/room/stool.png",
+      "status": "копирование",
+      "sha256": "0d3c63e4bffafd23e55f4ada806e830ba1c21910ce6264f01b9b2ec6f8bb3790"
+    },
+    {
+      "file": "assets/atlas/room/stone_flight.png",
+      "target": "assets/atlas/room/stone_flight.png",
+      "status": "копирование",
+      "sha256": "335fdf5e77e00b362afa55ee313987d60768966ef622b69457e8f3e317069873"
+    },
+    {
+      "file": "assets/atlas/room/stairwell.png",
+      "target": "assets/atlas/room/stairwell.png",
+      "status": "копирование",
+      "sha256": "a67043d4e4e1a2b4fef78686ae4a68b24fa634bb2fa8e6bdaf0c2917d6e7f2c6"
+    },
+    {
+      "file": "assets/atlas/room/shutter_window.png",
+      "target": "assets/atlas/room/shutter_window.png",
+      "status": "копирование",
+      "sha256": "3de92475aaed4ad4e401c6bba21c1c2a0bd11d8b9592c6ef702535e02a254c67"
+    },
+    {
+      "file": "assets/atlas/room/room_chest.png",
+      "target": "assets/atlas/room/room_chest.png",
+      "status": "копирование",
+      "sha256": "d9a6dfefaddb331cee03f1d44f50f32a63e2db76a849f717b17379487eb07b97"
+    },
+    {
+      "file": "assets/atlas/room/quilt34.png",
+      "target": "assets/atlas/room/quilt34.png",
+      "status": "копирование",
+      "sha256": "cbf0fe78c2df78046732863bdb7e9ae3c7ff5201b6929dd5ec9c128bc4d6de87"
+    },
+    {
+      "file": "assets/atlas/room/oak_flight.png",
+      "target": "assets/atlas/room/oak_flight.png",
+      "status": "копирование",
+      "sha256": "4d310f1c70f15a056cc634baf358b5a44ce42d6957e54f2dfefd644a4fe57894"
+    },
+    {
+      "file": "assets/atlas/room/linen_charles.png",
+      "target": "assets/atlas/room/linen_charles.png",
+      "status": "копирование",
+      "sha256": "376094bc099cede33b6faf21123f15d8abedb95528d15b01a88cd67290665f56"
+    },
+    {
+      "file": "assets/atlas/room/linen_celestina.png",
+      "target": "assets/atlas/room/linen_celestina.png",
+      "status": "копирование",
+      "sha256": "04ffaa870018e4da9e23015f2589c784f41611dc3aba15d09cf5df6abf1421f4"
+    },
+    {
+      "file": "assets/atlas/room/inn_chair.png",
+      "target": "assets/atlas/room/inn_chair.png",
+      "status": "копирование",
+      "sha256": "88cff5f0ddd3392f9dd02e1c78e736a2ae7ea50da9c79ac481af3af1ab35b306"
+    },
+    {
+      "file": "assets/atlas/room/crate.png",
+      "target": "assets/atlas/room/crate.png",
+      "status": "копирование",
+      "sha256": "bb6cc03e68b809353022675a78311501cc47f6c84fae3bb603af870138e40eaf"
+    },
+    {
+      "file": "assets/atlas/room/coverlet.png",
+      "target": "assets/atlas/room/coverlet.png",
+      "status": "копирование",
+      "sha256": "2b84ea21948122fd9b00c6df7fd60988ba3cb2938a1fc7ee7521b8f46617aca2"
+    },
+    {
+      "file": "assets/atlas/room/bookshelf.png",
+      "target": "assets/atlas/room/bookshelf.png",
+      "status": "копирование",
+      "sha256": "af60ffd5844104e942e28860fa96e217fe98f01ebe22a53ecfa46a849c4714f5"
+    },
+    {
+      "file": "assets/atlas/room/beer_cart.png",
+      "target": "assets/atlas/room/beer_cart.png",
+      "status": "копирование",
+      "sha256": "f179771d459e9200443f300d81dd6d7369e68b7109ea9a7bff1dfdc108a8dbe1"
+    },
+    {
+      "file": "assets/atlas/room/bedside_cabinet.png",
+      "target": "assets/atlas/room/bedside_cabinet.png",
+      "status": "копирование",
+      "sha256": "dce0299358eff6699b39b65234fe8227481b2b4a756af25d71e354785a76b646"
+    },
+    {
+      "file": "assets/atlas/room/bed.png",
+      "target": "assets/atlas/room/bed.png",
+      "status": "копирование",
+      "sha256": "b5fb32b3c6dc003d6d8b572804cb630601130ea4103c1c6bb7d28b601543b51c"
+    },
+    {
+      "file": "assets/atlas/room/barrel.png",
+      "target": "assets/atlas/room/barrel.png",
+      "status": "копирование",
+      "sha256": "a61caca0aed00c668fe0fd86461352e746fec1ff13be133394e185a837ff61bb"
+    },
+    {
+      "file": "src/tools-bridge.js",
+      "target": "scripts/world.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 3,
+        "D.": 15
+      }
+    },
+    {
+      "file": "src/main.js",
+      "target": "scripts/world.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "document": 2
+      }
+    },
+    {
+      "file": "src/layout.html",
+      "target": "scripts/world.gd",
+      "status": "ручная сверка",
+      "dependencies": {}
+    },
+    {
+      "file": "src/geometry-preview.js",
+      "target": "scripts/world.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "document": 2,
+        "S.": 1
+      }
+    },
+    {
+      "file": "src/author.js",
+      "target": "scripts/world.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "document": 8,
+        "S.": 3,
+        "D.": 5,
+        "innerHTML": 3
+      }
+    },
+    {
+      "file": "src/world/render.js",
+      "target": "scripts/world.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 34,
+        "D.": 3,
+        "innerHTML": 1
+      }
+    },
+    {
+      "file": "src/world/iso.js",
+      "target": "scripts/model.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 14,
+        "D.": 3
+      }
+    },
+    {
+      "file": "src/world/animation.js",
+      "target": "scripts/world.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "document": 1,
+        "D.": 5,
+        "innerHTML": 1
+      }
+    },
+    {
+      "file": "src/ui/windows.js",
+      "target": "ui/desk.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "document": 6,
+        "S.": 7,
+        "innerHTML": 1
+      }
+    },
+    {
+      "file": "src/ui/view.js",
+      "target": "scripts/game.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 45,
+        "D.": 6,
+        "innerHTML": 10
+      }
+    },
+    {
+      "file": "src/ui/tooltip.js",
+      "target": "scripts/game.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "document": 2,
+        "D.": 4,
+        "innerHTML": 1
+      }
+    },
+    {
+      "file": "src/ui/study.js",
+      "target": "scripts/game.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "D.": 1
+      }
+    },
+    {
+      "file": "src/ui/stones.js",
+      "target": "scripts/world.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 1
+      }
+    },
+    {
+      "file": "src/ui/rpg-ui-bridge.js",
+      "target": "scripts/world.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 11,
+        "D.": 3,
+        "innerHTML": 1
+      }
+    },
+    {
+      "file": "src/ui/rpg-panels.html",
+      "target": "scripts/world.gd",
+      "status": "ручная сверка",
+      "dependencies": {}
+    },
+    {
+      "file": "src/ui/profile.js",
+      "target": "scripts/game.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 25,
+        "D.": 2
+      }
+    },
+    {
+      "file": "src/ui/input.js",
+      "target": "scripts/game.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "document": 7,
+        "S.": 40,
+        "animate(": 1
+      }
+    },
+    {
+      "file": "src/ui/drag.js",
+      "target": "scripts/world.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "document": 8,
+        "S.": 1
+      }
+    },
+    {
+      "file": "src/ui/discipline.js",
+      "target": "scripts/world.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 5
+      }
+    },
+    {
+      "file": "src/ui/conversation.js",
+      "target": "scripts/game.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 6,
+        "D.": 1,
+        "innerHTML": 2
+      }
+    },
+    {
+      "file": "src/ui/combat.js",
+      "target": "scripts/combat.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "document": 3,
+        "S.": 13,
+        "D.": 4,
+        "animate(": 4
+      }
+    },
+    {
+      "file": "src/ui/bag.js",
+      "target": "ui/player_pack.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 26,
+        "D.": 9
+      }
+    },
+    {
+      "file": "src/ui/abilities.js",
+      "target": "ui/player_pack.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "document": 1,
+        "D.": 8
+      }
+    },
+    {
+      "file": "src/systems/world.js",
+      "target": "scripts/model.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 12,
+        "D.": 2
+      }
+    },
+    {
+      "file": "src/systems/research.js",
+      "target": "scripts/study.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 2,
+        "D.": 9
+      }
+    },
+    {
+      "file": "src/systems/quests.js",
+      "target": "scripts/model.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 46,
+        "D.": 8
+      }
+    },
+    {
+      "file": "src/systems/progression.js",
+      "target": "scripts/combat.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 6,
+        "D.": 7
+      }
+    },
+    {
+      "file": "src/systems/priest.js",
+      "target": "scripts/combat.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 13,
+        "D.": 3
+      }
+    },
+    {
+      "file": "src/systems/opponents.js",
+      "target": "scripts/combat.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 2
+      }
+    },
+    {
+      "file": "src/systems/magic.js",
+      "target": "scripts/progression.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 9,
+        "D.": 2
+      }
+    },
+    {
+      "file": "src/systems/loadout.js",
+      "target": "scripts/paths.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 6,
+        "D.": 6
+      }
+    },
+    {
+      "file": "src/systems/episodes.js",
+      "target": "scripts/game.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 47,
+        "D.": 11
+      }
+    },
+    {
+      "file": "src/systems/enchant.js",
+      "target": "scripts/progression.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 10
+      }
+    },
+    {
+      "file": "src/systems/draughts.js",
+      "target": "scripts/stones.gd",
+      "status": "ручная сверка",
+      "dependencies": {}
+    },
+    {
+      "file": "src/systems/disciplines.js",
+      "target": "scripts/paths.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 7,
+        "D.": 11
+      }
+    },
+    {
+      "file": "src/systems/dialogue.js",
+      "target": "scripts/model.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 32,
+        "D.": 4
+      }
+    },
+    {
+      "file": "src/systems/combat.js",
+      "target": "scripts/combat.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 52,
+        "D.": 13
+      }
+    },
+    {
+      "file": "src/inventory/items.js",
+      "target": "scripts/world.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 29,
+        "D.": 8
+      }
+    },
+    {
+      "file": "src/inventory/grid.js",
+      "target": "scripts/grid.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 3
+      }
+    },
+    {
+      "file": "src/core/store.js",
+      "target": "scripts/storage.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "document": 1,
+        "S.": 6,
+        "D.": 8,
+        "localStorage": 2,
+        "Audio": 1
+      }
+    },
+    {
+      "file": "src/core/state.js",
+      "target": "scripts/model.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "document": 1,
+        "S.": 2,
+        "D.": 11
+      }
+    },
+    {
+      "file": "src/core/media.js",
+      "target": "scripts/world.gd",
+      "status": "ручная сверка",
+      "dependencies": {}
+    },
+    {
+      "file": "src/characters/wardrobe.js",
+      "target": "scripts/wardrobe.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "D.": 7
+      }
+    },
+    {
+      "file": "src/characters/party.js",
+      "target": "scripts/game.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "S.": 46
+      }
+    },
+    {
+      "file": "styles/rpg-ui.css",
+      "target": "scripts/world.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "@keyframes": 3
+      }
+    },
+    {
+      "file": "styles/game.css",
+      "target": "scripts/world.gd",
+      "status": "ручная сверка",
+      "dependencies": {
+        "@keyframes": 9
+      }
+    }
+  ],
+  "remaining": [
+    "Проверить больше игровых маршрутов с разными начальными условиями и сочетаниями боевых эффектов",
+    "Доработать подробности профиля, анимации, эффекты и редкие состояния интерфейса",
+    "Проверить смену снаряжения между боями и длинные продолжения в HTML после вытеснения журнала",
+    "Проверить новую сборку игры в Windows"
+  ],
+  "warnings": [
+    "Native сохраняется без изменения. Визуальный слой стен, пола, кровати и костюмов воспроизведён частично. Переходы с неперенесёнными условиями могут отличаться.",
+    "Тайл Legacy загружается отдельным скриптом."
+  ],
+  "questContract": 1,
+  "generated": {
+    "export_presets.cfg": "afc425451b4f815a8223a931c3fe939a7628dae70d161aa8b0a1474e00dded17",
+    "project.godot": "46ba9f2c793ba8c652c58d4488ce36458d98d80765c4b149e5a742f2e421f8de",
+    "data/visual-map.json": "eb922396259ec7963c622b9f689a88ec52a9a86fb43fcfacf27cbfb096ebd881",
+    "data/quests.json": "6c4f719754bae7e67da63f04bbaaf9cc8cfd1a14f4047e9f065fb99795f03cd6",
+    "data/abilities.json": "3fce58dd219ad530e4f5251d295939ccfd527c6848d211c7be5417261147ee75",
+    "data/anchors.json": "e95a58ae94877d369d125c9b62414a5c5a87edfe115ec0d93eb4cbb4e664f41a",
+    "data/battles.json": "2ad4db03c4702f3d031d0f8fd61b7121cb9dff540408e20f6ce2e365645581a0",
+    "data/bios.json": "4245b0a65ce4ac37ecba1a0c968f2e98836f0eb6a03383a30f093aa8efb430fd",
+    "data/characters.json": "39d081fc20d040a91c406d6232d1cc1b3427ebb1d32f18591c2b22266afd6102",
+    "data/checks.json": "86021b263b42fa7b94c78f28dee062482051eb223ab8db8a2f2412a93b07e5de",
+    "data/codebook.json": "85eedf800f57d472d7f9c456af09774cc5b054f150b14ad91f0a0e08da4cae0a",
+    "data/dialogues.json": "9561f7b85b42d1f6cda5741f87e0dec7c73096fd544d0784d329e1a0d22b2059",
+    "data/directives.json": "79ef887f6fbedcf01407c13ce7599b2923325b6457dd4e1ead3b8fdfd715bc88",
+    "data/disciplines.json": "f8f29f71fe9f2e2b16f0b02bb69d4e29df3cd35c1092a061f315b74713ae66aa",
+    "data/endings.json": "a4315cb6b4b4ec7cf46ed8679173be06a31ac99a625b2cc6346ede049bc1b38a",
+    "data/episodes.json": "334fd30dee895a8227d91edf5df00d4daf9f4a33543af6137eddc1485394d88d",
+    "data/equipment.json": "63bd7835b29fd394c476c15edbceb84ea144df47c603f940b0fded1d3bd816b9",
+    "data/finale.json": "c16c4cafe81f435d4e8dc46e754a4bc9248f2d6ecd1b55682725fdae6c4949b6",
+    "data/fixtures.json": "7c5528ee610419bea069c8ca364bb041bdd35d1f6fc36e583144c001ff449ab6",
+    "data/grips.json": "cae8d1ca21c136aa377483576ba3fcc67d89be6682caefb444271a0950152085",
+    "data/interactions.json": "8d937168751a9758278a58447e9a3addca9157f648dfc78da14ef9bc65ea6a9c",
+    "data/interface.json": "671ed5845e65fc091704045dff1ec5ce03bf5ae29b47558cb991b70dd23c99ec",
+    "data/intro.json": "4f8e7bb81a0cce86cd260852b9d8511fdd28a5b7475e1cce266f7cced7405501",
+    "data/items.json": "3ea411d9688624bd8bf4b89d7b0049c21a82945e6d959b128e1496087025f242",
+    "data/maps.json": "a1ed207b1231fdd1a5677ebe3ab03e30d49a5f225d8926cdfd507fa7ec2bd838",
+    "data/pss10.json": "ff52095988077b01ab05125d401b545703aa339e3da684302a5a292106ffabd5",
+    "data/retired.json": "12a3b3357d1f7448420a9978c553b89d1d73413052b9871a074e25d0e37245a5",
+    "data/scenario.json": "74d412c77b600138dcb0a19d6032a62f6901e4a2933e15378c7e2495e711b403",
+    "data/studio.json": "4493f5991bbf3cc666c74577b1216eab81a87f97322137ce71af20597bbd34de",
+    "data/tactics.json": "768d06d8ae034710944fce47ca6b5bed31696b40a1d875758bdb1d7a7c5e2b58",
+    "data/tailoring.json": "7cdce12fdc83c8f9fa28c04d0b456a336ef57751ffaca20660bc8656a1ce7bd7",
+    "data/tracks.json": "e0d8f9dc39f7b400e07c8785fcc7bd77eb3276fc3a97536ce6b352e715ee6175",
+    "data/transitions.json": "b39416a706735fabcf76227fe677f56f026329286e0ed77df81061b9ff38f4aa",
+    "data/vfx.json": "0155d47ff3e454c884a29cf937a47215ca98499b8c74fbdb9b87f5878fe8c150",
+    "compat/glossary.json": "8020a97f3b316db9d9b1821560fc4c1c38938b57d27425b0da2c3fcddcfb9d19",
+    "compat/html34.json": "20b372e20191ad7fe3f6351fe8fc13fe631dbf727c4539d41b6921d5b0d17a61",
+    "scenes/Game.tscn": "f32300ca2d4da7e8a272f6e495a8f21591c523bb42b48914a1ebd07180fea80d",
+    "scenes/World.tscn": "88d94a6efe2415df5b034e38041f06dc1b8c480559e6fd397b6dfeeae28b3640",
+    "scripts/legacy_tile.gd": "d75bc37c8f358f136ebcbb503f1f854617ff8b4c4b804db3928784b3356d38b6",
+    "scripts/branches.gd": "8375bd8bca7fe074c815e1dc8e1c14aa223d63601b39ec26f5650bd0e5bbb3d9",
+    "scripts/combat.gd": "0a8bd80b9c60653db1e03cb1df385f2b79a998e3590832c530e24aa5dfccf937",
+    "scripts/combat_link.gd": "ac8fce431f4baa91806bfca3523b2a90d2f029c816157c0455e13fd29e9fc239",
+    "scripts/episode_link.gd": "f14a5c2cb9d790685fc7f1e7f72c0acfcc4df04e5a81d07636b776d5558c6468",
+    "scripts/exchange.gd": "9a9db4b0d995fdf252d124cf6896cc19c3affffb1acf407a511415098bd14bdd",
+    "scripts/game.gd": "d85be3c5f1375eb12ae28028d58ec7a4f9162dcf73d0047d83e96e765fd5c1cf",
+    "scripts/grid.gd": "2bd363c14db217416e94e9af6a5ebc943d326c2ce5f49e05d441fab35db08b88",
+    "scripts/party.gd": "95a44c1ffd52a2e3527253b90b9f01a563ce10d2d3e29ce4bea29a2ae6c42dde",
+    "scripts/paths.gd": "3d16da073ae6763a960ac8335107b4c7a82d292cf985ff2a6a1ac03e0961f050",
+    "scripts/progression.gd": "bf46ad04f805dccd9294095de37b944d232401d5279c32c7468e7f351dbf6b9b",
+    "scripts/save_states.gd": "4c8efb35c6bd83baf4fb3d72e7095e04d98fb54a0f8d035299d459594b56e941",
+    "scripts/stones.gd": "d5d5b40f4b35a4bc9661fd42a48710730812013b69ee03acf040d1a16bd39196",
+    "scripts/storage.gd": "44ce021433b36498def4ff74244ed629dff7c9774c27b6a8619053f4b82c0885",
+    "scripts/study.gd": "3d2f1da918d1f057ac1a4e454adb7aba059957f0d05a7572eac47479543d5930",
+    "scripts/wardrobe.gd": "0f2c2dda7096d9903025f515fb0980757d4746c148c77e15b2f6e68c362250f8",
+    "scripts/model.gd": "391c9edcb7748b8bb08a4c337f5c0ac3947de30f19f8511de98bf21742d101e2",
+    "scripts/world.gd": "eead02fcd5cf7dda1ecc672353dcba02b0ae0971878ac85785fdddf6cc13849b",
+    "tests/branches.gd": "bcd7b9bb6030c3b33b20321a760941c390ac36fbbadf875d4ca8e49308af94b2",
+    "tests/campaign.gd": "013bcc00569c05d73d5adef24f9177522e46fcee355dd7f5e4c87236e1a3e889",
+    "tests/capture.gd": "c70193f14493c9730b0b40822ae073a5c36a71346a4a41954ddbf540f04d3c01",
+    "tests/crossing.gd": "a9c391d26dcf729dc98e186f58745d2ff97914cfbce25a1094005b836649b91b",
+    "tests/desktop_input.gd": "706851682557d9be44cc7a9513d177fc195e9d30cce01b7af4870f806da4d45b",
+    "tests/desktop_pair.gd": "c74a697d2a107f11866982755164835cbcf04cd48fca99f31d280ed815f96d90",
+    "tests/editor_geometry.gd": "28a28567db3fbe8e2300ebeb27d8295decfce91eac5d65f1c8232c6aa05958ab",
+    "tests/equipment.gd": "4f3ede541b84b24ca7c8f2ee118b7b82fba66216f788cfdb9e9153286d0671cf",
+    "tests/exchange.gd": "be466874dc0febb9b9cf46ad531add3aac6ac751aae0bb199e20e19111c4809b",
+    "tests/features.gd": "009fdcb420f6f40d8701bc88463a3d8488987bc016ba28fe91d77372a076af9c",
+    "tests/grid_input.gd": "6bb2bdf13e9f184da37b22194c67717d9922382c0372a99e13bdf8f5f702c516",
+    "tests/maps.gd": "540c3dfc2882bf13e48a4c5fea06a4de6e406c515e0f70e4e70be827576096bb",
+    "tests/opening.gd": "2a5a7ebfb6a569dc386bbde90d0a21bc7b6f59b0a42dc0b70a44a01f6d039b6b",
+    "tests/package.gd": "cd9bd25d44ed4fbdaeea29fa3608e47ca104c613948d184c58bb3b43aa2319e2",
+    "tests/player_exchange.gd": "809a8093907dd15d727c1c1d804d5ddbde557d7088c22051aedf8309139ebddf",
+    "tests/player_graph.gd": "e6a3f20a3e81f13114bd86920a4cfe2854c342302b1c6498593d260cfe75b3d3",
+    "tests/player_grid.gd": "ed8a68688b0a46541fefc5409485b164f30ff7303176b03fe4481077f46f9353",
+    "tests/player_story.gd": "605a4266265223f52af4f7877c51e3e4413e9c87b2c75661615dfe1d69e0a2c1",
+    "tests/protection.gd": "adae33a866df0b8dc2ba05e5ce30883e93c3d2b7d19cf11427647aa53bb05cec",
+    "tests/quests.gd": "2c8ec23c47d53c381225af4ec49cea3319e3fc7d75e96fb96d7e9db795024b5b",
+    "tests/replay.gd": "e3d42a3f50aa399e1c9e6c2607bcf3277534089df6ab41532a0f46af86c7761f",
+    "tests/smoke.gd": "4b687145f8373700deb80d78ecc4f61f3b53ab9e040ebb08efd564a31565c075",
+    "tests/story_e2e.gd": "eacc7cef947dca99d6ced3fe08629c004cdcd42a5014a9b5a36ab7764976bf95",
+    "tests/tactics_input.gd": "4672ac759e1223219b7a4af08a58e22ed31aff3a2f87a0955cb5acf844d057f1",
+    "tests/terms.gd": "7dfced15f3201414a21b1e9f2e7acfaadd0a79a4a428bdf713dd7fc738a12c37",
+    "tests/wardrobe_slots.gd": "d30af33f3186310cd0e065ae71027b770ae5d93fdaccdf8d1370a702dafa0410",
+    "tests/compare48.gd": "d851b4d34a218c1c56c9c0f14d4345d56555069b0614df3d2e039df76621e449",
+    "tests/direction48.gd": "4cdfdd731d6f85053b3860d23f78d6fb89344c594b3ff51fdb0c5436e63971da",
+    "ui/consent.txt": "830ce7e418a53a9705941381b890deb251bc81b461f11a9fbce7a81a2281bf0b",
+    "ui/desk.gd": "b66ffc707f7537d79469acd4fe4beb4c0b97b2c80732e624148578a3d8fa3ca6",
+    "ui/glossary.gd": "2c723b601b6148869e77a8f2f66e68ea0fa98532184af7de4ff7d879b89c399d",
+    "ui/help.txt": "2c4f138529b9bf702c62033ad9773ec0ec34161e5daf70925bef4120e70463e6",
+    "ui/ornament.gd": "64c3bd54f24caf0a3e84a080a61a3d734e1c02783eba02d42d6e9077899f1168",
+    "ui/pack.gd": "9305dff17095a6b708553ebbd94ad7ba4d084fc5e140605314752f89c09c9c00",
+    "ui/panel.gd": "9738880563a756eac686c4091ff4c41bf33830b957ea693191a08b9bba29ddaf",
+    "ui/player_pack.gd": "72246e4c90f6ba5868d209ab3904623fa78c6ea723b63287fe9bd84a6a0c4a06",
+    "ui/tactics.gd": "37b043d34d5407173b1c3e2dbdb124435348f709215fa443d7fed75c0abc2a81",
+    "data/items/#armor/index.json": "837238f1e3397c049ad2f1bec45f15214b3efbcdff92ffd593654b67ae991430",
+    "data/items/#books/index.json": "ab3a368be7783b2caf2dd8c9fbdaa883a2f8aeb24806b4b3b8ee4c84b071428b",
+    "data/items/#food/index.json": "04c37f69207e0f68a093c3c3b40b4938b9f3168bec5f4261678bdd5c3c758c4e",
+    "data/items/#materials/index.json": "2a3bf4bd3418f3745770f0e7817f674b2e1d73fbfcb590f4fe5f55f187d3ca73",
+    "data/items/#quest/index.json": "f084b531bcaade2bb9734a585d5ed827eb82a5b43214970bb6380f6722f9862c",
+    "data/items/#spells/index.json": "e7016c267927c0add98e03f98a9925b7adc09cd0083f8008a2841044797b689d",
+    "data/items/#weapon/index.json": "15e2c75fca2caec4d2faa2678bc74174b3c669be0da154059f15cf3f3f390b06",
+    "assets/atlas/0.png": "394b12b1d314ca3c6b3f0c33f27cbe2658ea9ef1f88f6d69739c23f7c08ddf86",
+    "assets/atlas/1.png": "d65c60af01bb8c3d451912e5a7f554b7130782c9e5ba71642d48cc3b594097e2",
+    "assets/atlas/10.png": "5ce3b070aae94a8a8dca25056ac7d650199b0767eecd72903b47e49f60689777",
+    "assets/atlas/11.png": "2e5c9e0af60fc43957d7f6a65f1878e2a3bd020aa422c55f61f5aedee060f74a",
+    "assets/atlas/12.png": "022d7d9f2cab51c85daf94fc49936ded1523ac4b16174ce95eb40eea302fe6df",
+    "assets/atlas/13.png": "91f0da1fc8c4670b94f3d47a9c48f0ca181a1ad6e542a694f9e6d6289ba818d1",
+    "assets/atlas/14.png": "a1c5ca5fcb07ab83339b61450ad2d287ab047adbd4cff389202417ba82c4953f",
+    "assets/atlas/15.png": "56d26a775ccc91615f95d3f67837f071d5dd4a1168cc65dbd5b0bb317f32782e",
+    "assets/atlas/2.png": "09265009c3e9a407747dfeaf411bdcb9c98ff031abb15b549adf1a5a82ba0607",
+    "assets/atlas/3.png": "3f3bd0fe12c4d09c4fad509cc62825e7caef1f96aa2509f61042905eeb6f02b5",
+    "assets/atlas/4.png": "8ca56f808f4c66d3beda80d705e0c0eb5dd828746f7e54e44d3a85ec51e3d046",
+    "assets/atlas/5.png": "d09537a96bf1b0d98f02160f3be3936b04e60e169624c41c5ef16aa4edf06e7a",
+    "assets/atlas/6.png": "aa56c32181a7984238f66928f98aa337727ec3077e0b39fafb2bf5f10437a755",
+    "assets/atlas/7.png": "0430b1b00f1d79320a1adcc29e178d62c74aba05897815af7b3a2d8e0d1b6d02",
+    "assets/atlas/8.png": "3131d57793d109a3c78947d22603e468976a61b51616e0020ecebd3aeb92c150",
+    "assets/atlas/9.png": "80a8112dc2b6cdf4df084e40d720a032f79a4a9e5069df4a7e22ec5e89cc7520",
+    "assets/atlas/balin.png": "5fdb57c1c40620af26ded7914fc402e8da56f58a16507d600d6b980706a8e816",
+    "assets/atlas/dvalin.png": "98b01290f70428c057e9eccbf630c249280c81bfaf1c86b48aa4162deb51278c",
+    "assets/atlas/grudo.png": "20792184151bfd01cb08328d63a5893c6566297e1fd0bca17477398d7642dc59",
+    "assets/atlas/hillmi.png": "0365d724b21ed570526e4b69055005d8caf80795c0833f4ec721ebfe9a86f23c",
+    "assets/atlas/minzen.png": "dfca10cbc90d6f77c9fb21aef1193b3461cfcf6a33313b222d8b4ec61f82233f",
+    "assets/atlas/patrol_guard.png": "885b0d7f794da3163ee762f9650544792f7294aded05ba330a4c03b72f06d193",
+    "assets/atlas/rest.png": "0054219abcbad32c9970b1089b70cd842acffdf9de0761a6cba36389b371bc81",
+    "assets/atlas/tardin.png": "ffe71fbe3bb88efdb0b9c2c1eac42c0cc0864ed65859fa0a861d5f08ef08abf2",
+    "assets/atlas/terrain0.webp": "cc052090c7780a0d63bfe0f4f4a6ef9abf94cc3f81c621ac7f91ba6dfb9cdd51",
+    "assets/atlas/terrain1.webp": "18a214a2052e2b34d011f02a05a1051b0d0a15efb6da97435d2199b97d8b2f15",
+    "assets/atlas/terrain2.webp": "72b233650d1ff44d20e623d099e9bcab510e13d5c54aa461b0b5ccbbaf9da52b",
+    "assets/atlas/terrain3.webp": "40a14884308f141c6e8b337740c8881decdd4fa6e6728a23f4a6c652f99ec5f6",
+    "assets/atlas/zereks.png": "0c702ba238df969a41267c59b12405a7083ab07c8111c1c0ffe1e7b5a6eab4b5",
+    "assets/audio/01-Interstellar.ogg": "4fbcfa0c5f26a640c8e20a5c8df39b7d2cefd58275e78b4c96ba438d67de0bf0",
+    "assets/audio/01.Forgive_Me.mp3": "b1881b420d92009edaddb24505138d3e84ec714f96da37b212d32e1653d27123",
+    "assets/audio/02.Fight_Till_Death.mp3": "46d2d3affaba3cd76979e95bbfd746aaed466f269d646e3f2559669447a578e8",
+    "assets/audio/03.Speak_Of_The_Devil.mp3": "e3887b17f0e4f52bf21b26cb582e51510ff01f1ff57107763c26e599839ea09f",
+    "assets/audio/04.Frozen_Hearts.mp3": "0250e75d2ad07ef104fb72a306dcd9323073a476bfdc107ba8339c6679ad708b",
+    "assets/audio/05.Resurrection.mp3": "d8df4388228a03493d16e651a908c19823b6e977a13d29469d9340407ee22c05",
+    "assets/audio/06.Interlude_To_Chaos.mp3": "660a7d5ef5ab5c2656561a09abbae4b7367c734fd5db4dfe2ba9f6f82aa75766",
+    "assets/audio/07-Electric-Firework.ogg": "a018f5b37cdb8d24347690c74aeb3cb835b315ed36cf656c195ff194b3432ab6",
+    "assets/audio/07.Mastering_Madness.mp3": "826aae0a4ff902980382b10cdfeee35bee0f64f052d15463ba0bd5b7ff8a499b",
+    "assets/audio/08-Synth-Kobra.ogg": "6c10e5027efc28f03b6687551f19f19138938afe729ca895dd4b816e24bf9a23",
+    "assets/audio/08.Doom_Prevails.mp3": "0bc6e67605de528d7ea544969fd9dcf81cd4bb97b40f3c62f25f4e60ebdf0c7e",
+    "assets/audio/09.Another_Dawn.mp3": "38603b2fecf26dc86f6ec30877b118bdcd773e8e49a4ecbbbcdb5808f22094a2",
+    "assets/audio/10.Last_Fight.mp3": "c16bfac557a66e31aa06d894e54445e8b8f2a34bdf7e283911263b3f06832de8",
+    "assets/codex/meliox.png": "ae55851b818acbcbbbe1abc8f0b2602e3146e7db17fbe442932a163831b5220b",
+    "assets/enemies/enemies-skeleton1_attack.png": "fa4ce93c93b3d1f2ce67e67596a2f261fd380676ef7756069355805518b379b3",
+    "assets/enemies/enemies-skeleton1_death.png": "4f5a8ff931afe412a9e015de48225b86a2a4ae22c7ab7dfbeca2ac47d1da8984",
+    "assets/enemies/enemies-skeleton1_idle.png": "86b69df707986695d581f037e712668e700713b16ef2f51db10a06a7466035cb",
+    "assets/enemies/enemies-skeleton1_movement.png": "11ad26aaeda377fdad64aa6127e575900fd01198a36dbda6fdb19020d4d85469",
+    "assets/enemies/enemies-skeleton1_take_damage.png": "5c2003bc20eca1197c57ccc51ca9933e0df95655f7a48892b19a636281c95f46",
+    "assets/enemies/enemies-skeleton2_attack.png": "efc3db596b3669ad172c5c4f5de34670dc6f706d1151c321e1ea816cdbc813f7",
+    "assets/enemies/enemies-skeleton2_death.png": "9f6992451060ee0adc4a9143b4e72d6f73927c379d1bd20905b838cc5f4b5685",
+    "assets/enemies/enemies-skeleton2_idle.png": "e73d246d6c3e74fbcc1b4aa1a464455ce3eca03e7d417bdf5a5440a5fabc26df",
+    "assets/enemies/enemies-skeleton2_movemen.png": "14749bacfb56b557b91c22cdcb5311c6c739492b5f966b7b11445ecbb8941875",
+    "assets/enemies/enemies-skeleton2_take_damage.png": "97c8b1983cd3067ccf28e00a973333a34c36de518749d5e059ff82d251883a22",
+    "assets/enemies/enemies-vampire_attack.png": "35ae1a86a146309466b8c97cf4e3d359ebc106ddb4b6d942c71495893571508c",
+    "assets/enemies/enemies-vampire_death.png": "f5e4659049b4889002f606f6b2bb900e3820390f4080501d2cc809ab975c9d9a",
+    "assets/enemies/enemies-vampire_idle.png": "937d7d811d6a264e3a073fe06da1b2e459a534170e0bb915eb163c592388be3b",
+    "assets/enemies/enemies-vampire_movement.png": "d84afcd7da250d7f890a325970e145967168703bcb3bb6e45b2f5a7e75fc903d",
+    "assets/enemies/enemies-vampire_take_damage.png": "19f3407a264396bd4c99071324bf0d07cae1775bbed967e30e908efa668de07d",
+    "assets/environment/citadel_gate.webp": "23a733d8f593db135b51d472a5d89d69e56a4bb1df821415e5df55b1450ae0f7",
+    "assets/environment/citadel_keep.webp": "66d9173b054a6dbc368b2390f93de53f7d9356c8012a0d7c067dcd3de718c41b",
+    "assets/environment/snow_sunset.webp": "e55f57baa10ff6f97de4c86e9d811a160420a91de0fe44b2578c3835a6e7c1c7",
+    "assets/environment/title.webp": "e259811a8cd6749c13ff962fb9097bb44435719f4bd702e9de71578290d97b7a",
+    "assets/objects/ale_mug.png": "d0602459223e4bc12ab7b665cb3c9909357baaec444b87baccf5e0e02cfa8b76",
+    "assets/objects/bread.png": "b487742707aa07d47731faed3d08a90b988cbd407c712a52335b4d457af255bf",
+    "assets/objects/herb_bundle.png": "f588ad8ad11610d404fdc696e9c331c581b44008151b2658473b0c4da66abed2",
+    "assets/objects/herb_emblem.png": "cf8fcd20d59967d48dff9f2c1a65fe3920d8ed7bf3c2288eed0aee4f030ab02c",
+    "assets/objects/honey_jar.png": "2be2e08b1fdcc55eabac1241ff634bd06c1625cdf28c469910ae46c80a633f3b",
+    "assets/objects/meat.png": "1585443a646a5ec7ca18a659966c4950b707c694c76316c2ec0cf0322cfdcc5e",
+    "assets/objects/ration_plate.png": "b2d2a04f7dad6a46bcc1df30938eb00fee5e5ef858ba62a02109e3a4e04df9bd",
+    "assets/objects/scroll.png": "169d92fe5891b9526aa058426858d99b4df199fad8f11af7b1376138d3e09101",
+    "assets/objects/wooden_barrel.png": "33cdbbefb7c891f767600c129c2e0b0847589a522c7dfaf7060949bf675b2a74",
+    "assets/objects/wooden_table.png": "5ad0d29494a4e63284d5546f7565e82157fff7401719dbd8fb6d37cf4d543e0f",
+    "assets/portraits/balin.png": "3ebcc07cf3285595461313511d9828f8c53d77922a49d5a38267f6d9f65cc0ff",
+    "assets/portraits/bronn.png": "f850f7a323dbd77607b54176437dabc6a5923db309ef291842e0b49bbb55b265",
+    "assets/portraits/celestina.png": "39d453453ab7eeb120f6aae92875b3daab1e5e6cf0ae4dc9c928a54936ddafd3",
+    "assets/portraits/charles.png": "8024178afa6bd6c88533088e327277d9f75c39c634aa36831a97de0bc3912868",
+    "assets/portraits/dvalin.png": "3b59d33dad62933659572a12faae0e8dd47f75dad06c2c4f0e74a271a50df0e1",
+    "assets/portraits/grudo.png": "c2d47d341cb9b7aa7f6dbb37153d3fbfc24dbde7c44db906b6dc0d6dd49391bc",
+    "assets/portraits/herrick.png": "2ae21db3a72b10219a07ce74a10757c69bfc7eac5833497f82b896579bac1b3b",
+    "assets/portraits/hillmi.png": "1726b447c77bafdbbbc190358cdb664e88fbffeec730bf76f57babda72e5b054",
+    "assets/portraits/katarina.png": "e74534bd53bd2a77434536939ea5d27c9b677f006906420d122e26cc36fb5f13",
+    "assets/portraits/minzen.png": "02421c96c72833ea9f7465ef91600b60dce7bad4903ab3bc9e2277e51c21450c",
+    "assets/portraits/patrol_guard.png": "1b49defc7f3b54e0c5ff59c2b6c285f4c9a1e57334ecf2cec12a528299aa7098",
+    "assets/portraits/pyrokar.png": "4ffb2b3aeacab4d5deb59256b8efd0eaf1a8de7d756687aea83d2927878e5b9e",
+    "assets/portraits/tan.png": "1a41596a4e5585d820acca7bff0315b3c73f5e52936ce1dadc56d020b9958e7a",
+    "assets/portraits/tardin.png": "88ad7aa26eda4c0b5eb4fb2ec701a5b1f7e3f837a94e695c31e4a186596f1cda",
+    "assets/portraits/xand.png": "a4dc11c67f1114d46ebf5ab46c0e784032c565cdd7cf02682f34cbb3454d2d61",
+    "assets/portraits/zereks.png": "104624c23a6df605292ea9140cb884e5c1a9d53179df49ab0380c0bd3cf3b8d7",
+    "assets/tiles/iso_tiles.png": "ae9d0266c2599d4da71eabffc5d9ce928a8d2d97a4f1cd8e21f4112c1419b4b0",
+    "assets/vfx/arcane-burst.png": "c9285adf1af1f339e35535ae6eacccc8fb73c540b9781a64241921fbffac0b02",
+    "assets/vfx/armor-break-shards.png": "1f230d775fceffbc9bf07781406cc4798abf84dc7e26925d86b10fd10324e2ae",
+    "assets/vfx/blade-beam-slash.png": "5c0d787032be5886500d6d274968996a05a0564ad8c286527c607d7921d11251",
+    "assets/vfx/campfire-sparks.png": "c67e647d3b2dee18d69f552a3dbf397c5ae685b62c8810cc41dad14b0cda11c6",
+    "assets/vfx/candle-flame.png": "4a0a675f89b5a03c8214b688406626d551fd7a94169fd0667cf99aabd13f7c03",
+    "assets/vfx/chimney-smoke.png": "3995d47768cd66051f9c5850d2d8274bfc6136f5b4fb96b0ea35c50366865d38",
+    "assets/vfx/dust-motes.png": "011a7a47a5788c3b9ece479e1574bd0699ad5f2413ad486c24e73eb82a93d4a2",
+    "assets/vfx/fireball-impact.png": "93757785c1fdd84176fb1b4c9fa87909aa32f5d39aed06f172170f7cd0a5f13b",
+    "assets/vfx/fireflies.png": "2a0a8a3b0f775ccf5b2f0f605f9cf24e32f427404dccc835adae8e43b3be9660",
+    "assets/vfx/healing-circle.png": "f52ae9b889b9bf55190feb8d6e92672928d0e841836e03950a1ad8618a8ba35b",
+    "assets/vfx/healing-rain.png": "71d758a3d310a90ed6edb4d04dd4e0ded29eefc6eec7ad262cfe5fda43a35f6d",
+    "assets/vfx/heavy-cleave.png": "a85d54ed9a94ed233be2841d2dcc7b33fce1fbba24097dcd87d07671901d28a9",
+    "assets/vfx/magic-motes.png": "3489d0fe1a1f94cb99cffdd5b18db74da8899372eb9ef0866fee01f7a742ade9",
+    "assets/vfx/snowfall.png": "7fd1557d435b414808fb343e7b12cf6e8f3710b5af01f0555eb4c250717b967f",
+    "assets/vfx/stagger-flash.png": "16761da2accc099f9221a70ad0b897dad42eb2d2e0252fb6b6f1705f4698112b",
+    "assets/atlas/room/barrel.png": "a61caca0aed00c668fe0fd86461352e746fec1ff13be133394e185a837ff61bb",
+    "assets/atlas/room/bed.png": "b5fb32b3c6dc003d6d8b572804cb630601130ea4103c1c6bb7d28b601543b51c",
+    "assets/atlas/room/bedside_cabinet.png": "dce0299358eff6699b39b65234fe8227481b2b4a756af25d71e354785a76b646",
+    "assets/atlas/room/beer_cart.png": "f179771d459e9200443f300d81dd6d7369e68b7109ea9a7bff1dfdc108a8dbe1",
+    "assets/atlas/room/bookshelf.png": "af60ffd5844104e942e28860fa96e217fe98f01ebe22a53ecfa46a849c4714f5",
+    "assets/atlas/room/coverlet.png": "2b84ea21948122fd9b00c6df7fd60988ba3cb2938a1fc7ee7521b8f46617aca2",
+    "assets/atlas/room/crate.png": "bb6cc03e68b809353022675a78311501cc47f6c84fae3bb603af870138e40eaf",
+    "assets/atlas/room/inn_chair.png": "88cff5f0ddd3392f9dd02e1c78e736a2ae7ea50da9c79ac481af3af1ab35b306",
+    "assets/atlas/room/linen_celestina.png": "04ffaa870018e4da9e23015f2589c784f41611dc3aba15d09cf5df6abf1421f4",
+    "assets/atlas/room/linen_charles.png": "376094bc099cede33b6faf21123f15d8abedb95528d15b01a88cd67290665f56",
+    "assets/atlas/room/oak_flight.png": "4d310f1c70f15a056cc634baf358b5a44ce42d6957e54f2dfefd644a4fe57894",
+    "assets/atlas/room/quilt34.png": "cbf0fe78c2df78046732863bdb7e9ae3c7ff5201b6929dd5ec9c128bc4d6de87",
+    "assets/atlas/room/room_chest.png": "d9a6dfefaddb331cee03f1d44f50f32a63e2db76a849f717b17379487eb07b97",
+    "assets/atlas/room/shutter_window.png": "3de92475aaed4ad4e401c6bba21c1c2a0bd11d8b9592c6ef702535e02a254c67",
+    "assets/atlas/room/stairwell.png": "a67043d4e4e1a2b4fef78686ae4a68b24fa634bb2fa8e6bdaf0c2917d6e7f2c6",
+    "assets/atlas/room/stone_flight.png": "335fdf5e77e00b362afa55ee313987d60768966ef622b69457e8f3e317069873",
+    "assets/atlas/room/stool.png": "0d3c63e4bffafd23e55f4ada806e830ba1c21910ce6264f01b9b2ec6f8bb3790",
+    "assets/atlas/room/wall_banner.png": "d7eacb3bebeedfb846063c98cfd289077c57471ccb32e7bda9331b8f232ccc00",
+    "assets/atlas/room/wooden_door.png": "05696f221ca4bfca0b3bb63dc5f23947f4c214f34a59a770290cf2340293193b",
+    "assets/characters/fittings/axe.png": "4a055e02eee427a52fe8e94cdcc3d37c62cf7c6092b08f4d39a2c0063304e02b",
+    "assets/characters/fittings/belt.png": "0228dd6e37909eddf9387e9a145f6c12c9940d9c53e19925809a50be7517c532",
+    "assets/characters/fittings/boot.png": "38b1c39123a55a46e482a016b0f73a24bdb4dd5b763ce445eb128bd80c2490a0",
+    "assets/characters/fittings/bootRear.png": "46f48c932f02dd3673382604865af1a7b61585a1fc6d3e073da3d875b2ef1271",
+    "assets/characters/fittings/bow.png": "48607d6ea96efc48aed9680c114dfcd47b88ca8733b170a240d97bb62aca96b6",
+    "assets/characters/fittings/broadBack.png": "2b57901171fc00887c255da0ac6a83f046516704da5af20820fc8b864ffdde46",
+    "assets/characters/fittings/broadFront.png": "006e744ebb6c038e6c827c5895ac2f30490f5dfc8f55112e3f4711a38d9320ab",
+    "assets/characters/fittings/cloak.png": "ffb1504ec2c7df8a1aae1ddbb71f7a85e2fe6ceab36d497e04bf71b7047cfbd8",
+    "assets/characters/fittings/crossbow.png": "cb78955e453c84bf7fa227aa3602691756a32ebd63cc77d3798be4b89c56e0bc",
+    "assets/characters/fittings/dagger.png": "f168d257426e5d330e166829d03499d07480b802957fe6336b3ba31de63ab751",
+    "assets/characters/fittings/greatsword.png": "ff8043d06d42b50e0f2ba26addabb6047ffa55ffa61c06da8af061fbdd628b49",
+    "assets/characters/fittings/hammer.png": "2db16ca5453556a2794fb5ad6b7a57ce188ce1d13008dfb2c25808258e79e991",
+    "assets/characters/fittings/helm.png": "35f9080df740b02f079859bc81d8a2d5d6b88088afdbb52e237a51bb13b6bbc6",
+    "assets/characters/fittings/helmRear.png": "5e3b6465b6acd7f60063fe27db904e0ece01fc29e3cd412e5abf5a52c46fb650",
+    "assets/characters/fittings/shield.png": "a08dadba49a30291e63b74cca926a507e5df3850d9d79e346f1654be5408c505",
+    "assets/characters/fittings/spear.png": "99db27802f854837e935d79d838ece4e6549f7ed5def55c52ee63f7830ccafb4",
+    "assets/characters/fittings/steelBack.png": "30b652f830c65d429de70eb05e3407bfd7ee29eaa6981bd8d9316fe2715cc2fc",
+    "assets/characters/fittings/steelFront.png": "c051a3b92724166898bc517730d40101f82115e39355bc9ac037216e98855b35",
+    "assets/characters/fittings/sword.png": "a066f6c4f210759ccb5d5a7699e0a1eb8ac5adbf6f9da5c51610bbd13a5c2d11",
+    "assets/characters/pixel/bronn.png": "b57c7f117e2e82ce247bfebdd6937e57eaaf5becf6ea3bdd32fd0054177f729d",
+    "assets/characters/pixel/bronn_idle.png": "c9500d3afcd0024b2660f90d3372113b1e9cff06b617392081119f2caf08b98e",
+    "assets/characters/pixel/bronn_shutdown.png": "0fcc4d09d0ccd8edf94f1f981d60a5f994cb53b1c600b762c53f8ff88832bd94",
+    "assets/characters/pixel/bronn_walk.png": "6f03bce42c215a8bfa960e0d41bace6258ca60b0556d733d6b81e67313c78471",
+    "assets/characters/pixel/celestina.png": "4fdd69ff672ca0dd8405e241581b9a9093e3b593098dd8826b8c98d9a5de52ed",
+    "assets/characters/pixel/celestina_idle.png": "d12a7830662dbaf8f702a97d7115c40584b7280093d2db68a86c9bdc6a7b166b",
+    "assets/characters/pixel/celestina_lying.png": "c745c7a4ffe94b8e4a56c4dcc5925ca89839bf2d23dafeb03dbee3786f0f7a7c",
+    "assets/characters/pixel/celestina_shutdown.png": "df7967bde5e0389b74475c6e2e60ac0f86960e14b86d03334090388e36be0482",
+    "assets/characters/pixel/celestina_walk.png": "b3ae3e67bf32c4984c9437d80357211c1745ab25a605f72e970d37f00a197cc7",
+    "assets/characters/pixel/charles.png": "bdf65f47862f17c47c5ccd0ff3278280268dd9f14eedc79d4469651cc237520e",
+    "assets/characters/pixel/charles_idle.png": "9002e0ccc03001b9110ac9c1ba97d28f8c8c5d224fcb4bbe19ca4a9bf5619dd7",
+    "assets/characters/pixel/charles_lying.png": "99aa1763f3b6616ec155200ca4539efc7f0619eac40acf3bd66ca8be90d09297",
+    "assets/characters/pixel/charles_shutdown.png": "d2d7b965420ae3cd2273721a86d93b23c9f5ccfaa0176c527eebeab7d9238eaf",
+    "assets/characters/pixel/charles_walk.png": "d42630c7530dae4e55d064c97328b71996dbf8f0c713b18fa4ab78f42fb7de41",
+    "assets/characters/pixel/herrick.png": "2edec89f3d581dd6c14e071d01f70b6b342790beb65fc50fd5e7c3683c492949",
+    "assets/characters/pixel/herrick_idle.png": "9cc62748cee18f5ca89dc86534e014421e9b5c3abf7a819cd682e1e901ab9c7b",
+    "assets/characters/pixel/herrick_walk.png": "7f9c5a9c35d5cc61af955c7415f09d8e1c9325d395a5232c80e55db2e12d9a06",
+    "assets/characters/pixel/katarina.png": "f50c60a2413058bbe8aadf142f2035521253a986a7d5f9a77ac1eeccb6bdb370",
+    "assets/characters/pixel/katarina_idle.png": "3b01921954c50fa559dcea0d0109918c2d994afa7b59c515739c7ed19c29f499",
+    "assets/characters/pixel/katarina_shutdown.png": "955d759a09bb1650de2877b591b982f7638c7256a564703809eb4b6b412ae58a",
+    "assets/characters/pixel/katarina_walk.png": "2868ae9f4f542081c415f46b32352a8c8993bd6a3519e91be0210244ccef40c0",
+    "assets/characters/pixel/pale_guard_idle.png": "f2c4795576e69cd6a7f78abf046ec2a2635da1004d43bf7e397191dfbb568d4f",
+    "assets/characters/pixel/pale_guard_shutdown.png": "03188d003521817de7f15c4f6182dcf62994bd9c7c7c337c3787112973c79a8b",
+    "assets/characters/pixel/pale_guard_walk.png": "c6ea045cfc4a1d6c3a99e49bea736431b73589e38032db75cb4c32364a0a6632",
+    "assets/characters/pixel/patrol_guard_idle.png": "b4a2570ee9f8a6b8f8f663c495b922809cf21d9c3b7f9b5a2e442063639edd3a",
+    "assets/characters/pixel/patrol_guard_shutdown.png": "3bcd45743946481c6910b77e242c96301e6bf22977846692441d5bcaa68b94bf",
+    "assets/characters/pixel/patrol_guard_walk.png": "f8e8f52ddb17aa2425f46eecbf549d1cb640822628d768d0d8a57fd6f690d7c7",
+    "assets/characters/pixel/pyrokar.png": "f6f06997b3c409d50bcd1dfbae9243be62361c5073788c066eef9c85d80ddd47",
+    "assets/characters/pixel/pyrokar_idle.png": "bca835cefd22e7129b3a2ee9cd160cbba10a435b707d6b5326395d595c7e78c9",
+    "assets/characters/pixel/pyrokar_shutdown.png": "19be861064b62aae67f197a78c3060d089e13a1fe8dafaad6cb49c07958bce9f",
+    "assets/characters/pixel/pyrokar_walk.png": "72d54d2de79408ef0331769ab5961f7e54ec549dcd72e682fb3852df3840d9c0",
+    "assets/characters/pixel/tan.png": "a9b36d9527ade848b2eb5bb30607b8e90bdf1fb7d84a821e260e89f81d7b0745",
+    "assets/characters/pixel/tan_idle.png": "a0cbed717971ca1c5473893a934833edfe06d9f42ab9c0d59206f6c797fc9c61",
+    "assets/characters/pixel/tan_shutdown.png": "cc1c143930d5c95b4cd0d4a5c0979d7f03b6f51f7aab71eb0bf331938bf3edd2",
+    "assets/characters/pixel/tan_walk.png": "2c3132bbf5c0dff1a0bb07527551a7b16c157e8d4edcbafd5da443a94a69190d",
+    "assets/characters/pixel/xand.png": "475dbdbc44b9f3697f967b2d55e00eee16a1f3d685457a1f8ecb449b8a7fac41",
+    "assets/characters/pixel/xand_idle.png": "6bd363cef27affb8410e746826850d2eae0b3b66d6b92975b18fac6ba6a6d587",
+    "assets/characters/pixel/xand_walk.png": "95b90c32ff7d6142661ac595b93edd8afed1dee2987f2561d3570bb102e10666",
+    "assets/characters/wardrobe/bronn_idle.png": "b7ee152291d87bdda44bfd3b6c7c300abaf6afe5f622e1e127c709e53a516123",
+    "assets/characters/wardrobe/bronn_walk.png": "e0f2962673ae42d0b868aee0a18022bd056be6d70eac18f81020d94d631a954b",
+    "assets/characters/wardrobe/celestina_idle.png": "9ca077eace91d82d04d7c25efa93d30251dc477f8491a4f1650d74f901068355",
+    "assets/characters/wardrobe/celestina_walk.png": "28005afbbb179dbddc864a3ff0327d9c5158cfa1acde8dcd520ddf868b7930f0",
+    "assets/characters/wardrobe/charles_idle.png": "d1d69fe1c2fb26c8c855eb3546a5a7f4bd237a57d6cce2cc3aceca8489d96e5e",
+    "assets/characters/wardrobe/charles_walk.png": "14a4c616aed328a63833bb12a4fc0a23133b629bcc192561220c01e629d7353c",
+    "assets/characters/wardrobe/katarina_idle.png": "3e5469876b009865ababb4dc7f885283557eba9581593d0a78bd26a7c6693fea",
+    "assets/characters/wardrobe/katarina_walk.png": "d5d39448e4376d68737592e2031405ed95f227787824fc141894d65b27b95005",
+    "assets/characters/wardrobe/pyrokar_idle.png": "554c36afb234f54779b5e0e04488ac37403576ee015d270dbc5943b056dd7def",
+    "assets/characters/wardrobe/pyrokar_walk.png": "06ee38ba727deca87787346a940bc4ebfd3f11b42e661f4161f79dc5472b2d70",
+    "assets/characters/wardrobe/tan_idle.png": "d1a869f9ea7c7ebddbe285cea271ce4983ee7faeac147fefe0e8220c6668ac39",
+    "assets/characters/wardrobe/tan_walk.png": "88c5396c29dcdbc11cea3c34b4f89d3f3d99df66cbe10d58aa762eda24555b04",
+    "assets/props/dungeon/chest_1.png": "4c8ef8f968cf9df56bd8b911dd83d49cfdcc04072988307d92d7c4329af358ad",
+    "assets/props/dungeon/coin_1.png": "7e5956295c3b484f1d8dc3cc4d620538fe666bd23492a329e485c2a634df5989",
+    "assets/props/dungeon/flasks_1_1.png": "0765ce56baa31b4ff05bceb6f0ab1e4e5ed2ee908ab71aac852389d8e4bbaf34",
+    "assets/props/dungeon/flasks_2_1.png": "f4f9f9755cf54ee3d65f344d4810603192b91f1b241971b8bc1abccead85fcdf",
+    "assets/props/dungeon/flasks_3_1.png": "a056e4019b34e83b24bd0229cd9ed1af64d72d65c89a504611e559be6430c186",
+    "assets/props/dungeon/flasks_4_1.png": "6a7003b1e2dcab5ea4c1db94504c0eeb400e608fa28b2d213e48286df788ec28",
+    "assets/props/dungeon/keys_1_1.png": "af89a597bdd91751da949fe891a71d19d6a44bcad3047a3fc934cc170deed1d9",
+    "assets/props/fort/banner.png": "2e2b21ae763d8377f1db91aa43fd8a9dbd7b884347a2c27f20cab8c4ed19a8a5",
+    "assets/props/fort/closed-door.png": "5280a298087ef31bf489671051bf3a1136c39a5b84e3cd57d90a08f4174fd71e",
+    "assets/props/fort/door.png": "3c2a6ae4f2f43d2f94d349c2edfb9f6e0d762b0a2683b3d7749a2e25c76728f4",
+    "assets/props/fort/flag.png": "596bbadd6733e5bfd64273dca5d99d84922538c8d5191209e2a20f677b0de467",
+    "assets/props/fort/window.png": "e2c69e589276318db61c6c4c95fcdf78af4bd6d504142c7dd4ad7f2c0fd9094f",
+    "assets/props/room/barrel.png": "7ed97ee45420f436441cfaee693cffc90248f44b4017d2e24ff8e5a6ce921539",
+    "assets/props/room/bed.png": "b9527f64bcb098c3ff18c668cf04268c037e45e1c4fff435a07857493d8bc1c5",
+    "assets/props/room/bedside_cabinet.png": "6fe00fc03886f407f57debf9a4e56f0a8de89cd1ebf278f6c7dac751a0f9a904",
+    "assets/props/room/bookshelf.png": "969fadd7c927969aa725f9f096488696b69423a9d15b6e14c5af07299691299f",
+    "assets/props/room/chair.png": "5491c64cfeda8e0f4ee95b52bb08dd8c5d6bb73ecd135a3881bbcc07cd8f0776",
+    "assets/props/room/charles_blanket.png": "b4adf86489ca2a539ad986d830cbec45937b069fd416713098b7b10d1fdfca11",
+    "assets/props/room/crate.png": "70eba903af3196b581d84dc75bfec03afb9bef13e6a93d01e4b491491279a0db",
+    "assets/props/room/floor_candlestick.png": "21d623bf2c9c170a5565efa7f9787702c4b3ac03447c0af1c2fe393aae4ba3ab",
+    "assets/props/room/room_chest.png": "171d0e8469c6bcc4f13dbc9881842e37a6a9c047339d511ac59e439de393da74",
+    "assets/props/room/room_rug.png": "3f031c0cd9b32b9838c1f6f95fd6273cacedbdeffcbab160b3bafa06b756c883",
+    "assets/props/room/shutter_window.png": "c1ee10229edc1f6d1909d7a318f0d20406eb7570e4f4f275868fa928410c4acf",
+    "assets/props/room/stool.png": "b7b003c4fc68b418aba041cab385c221c5b1baf8baf360799ad4f4ce92a41f29",
+    "assets/props/room/wall_banner.png": "7b162e764a9958c2fdb754b0e85ebffc7d174d8eb811624f39dc1342777b8ea2",
+    "assets/props/room/wall_sconce.png": "bd14dd12019010b6527577007857c0b658ae849ca1adb81cbce1ed1a5d5ef79f",
+    "assets/props/room/wardrobe.png": "eb4831dc5f4f93d595fe4bd5068cdaaa92d1100833e7cd2c9d561938f9326d47",
+    "assets/props/room/warm_masonry_tile.png": "bae3c685956a46fe7bb6937db56afa3314e0833589d396af6eade842983f1a18",
+    "assets/props/room/washstand.png": "3637028392c63ac945b6fd8349d81b1a5e10a7486e845c0ad611e63dffb28618",
+    "assets/props/room/wooden_door.png": "02957a22fc51120196d0b6c9680f3d5a0ff6892fdf0ecd655f7df9f2c114a999",
+    "assets/props/room/writing_desk.png": "1731ab03704bec87f17f35335307e574eb9d0135d25ef0ad8f2aa9f1f16b871e",
+    "assets/ui/gear/armor.png": "fd8b984e80106d0af43cf1e1ccf294d9f5b785d0cb9011554c0d9749a2c2afc8",
+    "assets/ui/gear/belt.png": "5e572da735a1cbdceacf69b018e2fc47478521f1bb8785e2f8bfa11ccad3b6dd",
+    "assets/ui/gear/cloak.png": "5a8a24c04f7fd79e6d8baaba9007f6d915387dcae5f13c0070503d263a50b8ad",
+    "assets/ui/gear/feet.png": "a5cc0c91c9589d1feb0a9bf516185424191f165e1cf3ecb3df96e503c5295c20",
+    "assets/ui/gear/head.png": "8848d3dc87bd3e43b3477c7fd43b3c0a24c2603611295710ccc5afa8695d59a0",
+    "assets/ui/gear/left.png": "a343a70f35dde60f86bc32761abfa2233588333ef129018bf818f64ec1ed399b",
+    "assets/ui/gear/neck.png": "82dab690d90bf3bf2071f6b9a6711e01478e428b9078c8903b0973cfc03b67bf",
+    "assets/ui/gear/right.png": "e3ad19a92c90d382c0ba947572d2bdbc17bd78ae69aa4af48e742b2782e3be86",
+    "assets/ui/gear/ring1.png": "64d87728410b5fba6136b2decd6d6320ca0404366b505fea9eb0843e0863b430",
+    "assets/ui/gear/ring2.png": "cd6c19531dcfe44a26acf7f315e5e8b0ca5afe5baf8ef6b91ca0b003a7599188",
+    "assets/ui/kit/Key01-01.png": "130683dad2154e8b3e2fb04804968e3a7590099ac214c3a1309ef22e9791dc80",
+    "assets/ui/kit/ancestors.png": "18650fd645be57e85d1461dc8e9a9697855e659bfbcb90ca24d9ae3b9d3b719a",
+    "assets/ui/kit/cleanse.png": "17879b8b59c9725cd337cd6579f98ce8913015ee9ccba062953e6c85045796fb",
+    "assets/ui/kit/dash.png": "894e07c035cc04a9383f16bd5fff4d01999d1ad9c19b10bc039f4f524cc0c341",
+    "assets/ui/kit/field_notes.png": "712b9cc6a546cf931ab1c89ea67cf9361f56413b16dfccfa5547ed271d3c684f",
+    "assets/ui/kit/forge34.png": "8592395dedb1350cc79f2446de074ba85d2e2e9a83a96ac90795246aad3d939b",
+    "assets/ui/kit/mana_large.png": "871cd111259d38c54f9fc6a403ca680277c1d180bca8e6286420be3885f00c58",
+    "assets/ui/kit/mana_medium.png": "0cb06dfe1aceae0f8a036f2faa76c4293b2643c20983293ca55a92eb11960100",
+    "assets/ui/kit/mana_small.png": "87b9645e94f7f009ab7ac55971c2dd268703b2ab0428e5587585013b3cf9e463",
+    "assets/ui/kit/plan34.png": "8cd21405047d0b15c05a3700ee57350be0402e8779ace3064c9f6a3469b8092d",
+    "assets/ui/kit/salted_meat.png": "6e37d16b1495e18619e5f7edfb401f9848efd50817a470f3c825f2ea3017b2cf",
+    "assets/ui/kit/shard34.png": "119be0dd3f1cc9671686216dd7efbf98d6db7ec027856584c3a733b75872b4be",
+    "assets/ui/kit/shelter.png": "a7275f5ae31c4e0bc0e4987e2e327ba96385a3c712aa4bc57a47c9a8bf96cc9f",
+    "assets/ui/kit/stout34.png": "069c1af461629dd03d7172b562fea5e1726c5f781cdb59537f4d01abd94e1627",
+    "assets/ui/kit/tool34.png": "a6909c86069dbcb384bdbecd11661de2e612870cea7e03fb80e6f4346ee36436",
+    "assets/ui/kit/valor.png": "6b246bfee9b5dc26fcbb15b1a2ad2f84e8f4043ec837baa85cc8a878b1314c6d",
+    "assets/ui/skills/guard.png": "3f65026fa529f5b52125ba1267093c349a99e760419994587d078aaca2baab0f",
+    "assets/ui/skills/strike.png": "3be9e7a651e688643de350a87da1c280cf72662886d4905c71e0c05a2ec688da",
+    "assets/ui/spells/fire.png": "1a84b8a8b37f94a98ec5587264af7d0d77e0f83c8de8f1f1eece5f5ee8fe7508",
+    "assets/ui/spells/heal.png": "cfd5d9e934e2a41af4821ab25d8bc390416fa2513daa436fc44ec2c6e4291bfc",
+    "assets/ui/spells/lesson.png": "8aa5f9ccd964a8161405d819ea68579100670083843b7cd4205ecade8b2a1ccf",
+    "assets/ui/spells/ward.png": "db5f6964e601877e7123247f50d684d2cf04209bca7e9da2292cf1ca93b15e1b",
+    "assets/ui/stock/Key002-Pdvl.png": "3fcb23ed572518f60abc1f58e1805a6e3250a381f96fcacf811db282b9288906",
+    "assets/ui/stock/alcohol_flask.png": "3660e404516d6ba46fc229133cf0930fbed58d26bffd72fc4c6c53dca7c593ae",
+    "assets/ui/stock/beer_keg.png": "3e44524671f0cae6259f661de0897eecbc99400033b38ae4077b453d32b55b33",
+    "assets/ui/stock/collarFit.png": "306e8779e06f5118ceb47b455c2d6134c52c2ceee6bada63e57fb59a2c212803",
+    "assets/ui/stock/contact_letter.png": "5f48686857c1a6cb452fdd6370d054e21a21af25f6f64cf5a30de1741d2cfed0",
+    "assets/ui/stock/decoy_keg.png": "759a00aed5c12a50add796035850767bc3599ba75529e04d721de3a77cdecb7b",
+    "assets/ui/stock/fire_age_potion.png": "d021880ce895f9b40cf126ff2facfb450d0ea1d64a040bf19452e364a3b065a1",
+    "assets/ui/stock/fresh_hops.png": "c3a75d8aac807db86c9c94351322e34e2cb9f2bd6821c98763b167c1ec0e5ffd",
+    "assets/ui/stock/gold.png": "e816664691df70b304b38af44452f2a084e2da36203b972d9737fed66e65f303",
+    "assets/ui/stock/healing_potion.png": "5e64c70cfaa5a12b739536112aaac23a56d3ad7c8a1475c73a7c9f8cbdf08428",
+    "assets/ui/stock/honey.png": "16c785772de75633d607ac1ca9cd24f83fcf76f8c52f36464370362bedc96c7b",
+    "assets/ui/stock/juniper.png": "3f1c0dc8956dbb5e2ab5605b7e574227f408415bbd454738acf2d0df869e3254",
+    "assets/ui/stock/meat.png": "be97dc12581760ef85f41ffca9c93d358a743f86b60227cb61b112044669714e",
+    "assets/ui/stock/scrl01-molit.png": "2f072f6c3a2c3b884515ae375397345aea41dcb6c66e2069f69c483828dc18ee",
+    "assets/ui/stock/wormwood.png": "018f2ebc25e3f64b2aee899d4a2952ea19bf721cf4905d265c2cb490564410b8",
+    "assets/ui/stock/young_wort.png": "25ca3f1fea401b0c97d7e0d051efe7d26e6d28d0fd91d3fae1ef2d41e05df0bd"
+  }
+}

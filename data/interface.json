@@ -1,0 +1,41 @@
+{
+ "tabs": {
+  "all": "Все",
+  "#armor": "Броня",
+  "#weapon": "Оружие",
+  "#books": "Книги",
+  "#spells": "Заклинания",
+  "#food": "Еда",
+  "#materials": "Материалы",
+  "#quest": "Квестовые"
+ },
+ "slots": {
+  "head": "Голова",
+  "neck": "Шея",
+  "cloak": "Плащ",
+  "armor": "Броня",
+  "right": "Правая рука",
+  "left": "Левая рука",
+  "ring1": "Кольцо 1",
+  "ring2": "Кольцо 2",
+  "belt": "Пояс",
+  "feet": "Сапоги"
+ },
+ "keys": [
+  "skill",
+  "skill",
+  "skill",
+  "skill",
+  "skill",
+  "spell",
+  "spell",
+  "spell",
+  "spell",
+  "spell",
+  "divine",
+  "divine",
+  "divine",
+  "divine",
+  "divine"
+ ]
+}

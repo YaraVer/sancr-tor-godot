@@ -1,0 +1,4708 @@
+{
+ "charles_room": {
+  "id": "charles_room",
+  "title": "Комната Шарля",
+  "w": 9,
+  "h": 9,
+  "spawn": [
+   4,
+   4,
+   2
+  ],
+  "style": "room",
+  "tile": 1,
+  "objects": [
+   {
+    "asset": "",
+    "x": 0,
+    "y": 6,
+    "width": 0,
+    "id": "room_door",
+    "label": "В коридор",
+    "z": 0,
+    "solid": false,
+    "flip": false
+   },
+   {
+    "asset": "bed",
+    "x": 2.45,
+    "y": 2.7,
+    "width": 175,
+    "id": "bed_charles",
+    "label": "Шарль",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "cells": [
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "asset": "bedside_cabinet",
+    "x": 3,
+    "y": 0,
+    "width": 50,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "floor_candlestick",
+    "x": 1,
+    "y": 1,
+    "width": 39,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "depthOffset": 1
+   },
+   {
+    "asset": "wardrobe",
+    "x": 0,
+    "y": 1,
+    "width": 81,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "cells": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "asset": "bookshelf",
+    "x": 0,
+    "y": 3.55,
+    "width": 77,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "cells": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ]
+    ]
+   },
+   {
+    "asset": "room_chest",
+    "x": 1,
+    "y": 7,
+    "width": 85,
+    "id": "chest",
+    "label": "Сундук Шарля",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "writing_desk",
+    "x": 7,
+    "y": 2,
+    "width": 122,
+    "id": "table_potion",
+    "label": "Лечебное зелье",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "cells": [
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      7,
+      3
+     ]
+    ]
+   },
+   {
+    "asset": "chair",
+    "x": 6,
+    "y": 3,
+    "width": 44,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "washstand",
+    "x": 7,
+    "y": 0,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "room_rug",
+    "x": 4,
+    "y": 4.7,
+    "width": 300,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": false,
+    "flip": false
+   },
+   {
+    "asset": "barrel",
+    "x": 7,
+    "y": 6,
+    "width": 56,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "crate",
+    "x": 8,
+    "y": 6,
+    "width": 66,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "floor_candlestick",
+    "x": 6,
+    "y": 7,
+    "width": 40,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "depthOffset": 1
+   }
+  ],
+  "walls": [
+   {
+    "asset": "wooden_door",
+    "side": "l",
+    "n": 6,
+    "width": 91,
+    "z": 0,
+    "id": "room_door",
+    "label": "В коридор"
+   },
+   {
+    "asset": "shutter_window",
+    "side": "r",
+    "n": 5,
+    "width": 76,
+    "z": 0.8,
+    "id": "",
+    "label": ""
+   },
+   {
+    "asset": "wall_banner",
+    "side": "l",
+    "n": 2.3,
+    "width": 55,
+    "z": 1.45,
+    "id": "",
+    "label": ""
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "r",
+    "n": 3.4,
+    "width": 35,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": 3.4,
+    "y": -0.5,
+    "depthOffset": -7
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "r",
+    "n": 6.5,
+    "width": 35,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": 6.5,
+    "y": -0.5,
+    "depthOffset": -7
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "l",
+    "n": 7.6,
+    "width": 35,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": -0.5,
+    "y": 7.6,
+    "depthOffset": -7
+   }
+  ]
+ },
+ "celestina_room": {
+  "id": "celestina_room",
+  "title": "Комната Селестины",
+  "w": 9,
+  "h": 9,
+  "spawn": [
+   4,
+   4,
+   2
+  ],
+  "style": "room",
+  "tile": 1,
+  "objects": [
+   {
+    "asset": "",
+    "x": 0,
+    "y": 6,
+    "width": 0,
+    "id": "back_corridor",
+    "label": "В коридор",
+    "z": 0,
+    "solid": false,
+    "flip": false
+   },
+   {
+    "asset": "bed",
+    "x": 2.45,
+    "y": 2.7,
+    "width": 175,
+    "id": "rest",
+    "label": "Прилечь",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "cells": [
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "asset": "bedside_cabinet",
+    "x": 3,
+    "y": 0,
+    "width": 50,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "floor_candlestick",
+    "x": 1,
+    "y": 1,
+    "width": 39,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "depthOffset": 1
+   },
+   {
+    "asset": "wardrobe",
+    "x": 0,
+    "y": 1,
+    "width": 81,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "cells": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "asset": "bookshelf",
+    "x": 0,
+    "y": 3.55,
+    "width": 77,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "cells": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ]
+    ]
+   },
+   {
+    "asset": "room_chest",
+    "x": 1,
+    "y": 7,
+    "width": 85,
+    "id": "",
+    "label": "Сундук Шарля",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "writing_desk",
+    "x": 7,
+    "y": 2,
+    "width": 122,
+    "id": "",
+    "label": "Лечебное зелье",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "cells": [
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      7,
+      3
+     ]
+    ]
+   },
+   {
+    "asset": "chair",
+    "x": 6,
+    "y": 3,
+    "width": 44,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "washstand",
+    "x": 7,
+    "y": 0,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "room_rug",
+    "x": 4,
+    "y": 4.7,
+    "width": 300,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": false,
+    "flip": false
+   },
+   {
+    "asset": "barrel",
+    "x": 7,
+    "y": 6,
+    "width": 56,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "crate",
+    "x": 8,
+    "y": 6,
+    "width": 66,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "floor_candlestick",
+    "x": 6,
+    "y": 7,
+    "width": 40,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "depthOffset": 1
+   }
+  ],
+  "walls": [
+   {
+    "asset": "wooden_door",
+    "side": "l",
+    "n": 6,
+    "width": 91,
+    "z": 0,
+    "id": "back_corridor",
+    "label": "В коридор"
+   },
+   {
+    "asset": "shutter_window",
+    "side": "r",
+    "n": 5,
+    "width": 76,
+    "z": 0.8,
+    "id": "",
+    "label": ""
+   },
+   {
+    "asset": "wall_banner",
+    "side": "l",
+    "n": 2.3,
+    "width": 55,
+    "z": 1.45,
+    "id": "",
+    "label": ""
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "r",
+    "n": 3.4,
+    "width": 35,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": 3.4,
+    "y": -0.5,
+    "depthOffset": -7
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "r",
+    "n": 6.5,
+    "width": 35,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": 6.5,
+    "y": -0.5,
+    "depthOffset": -7
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "l",
+    "n": 7.6,
+    "width": 35,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": -0.5,
+    "y": 7.6,
+    "depthOffset": -7
+   }
+  ]
+ },
+ "katarina_room": {
+  "id": "katarina_room",
+  "title": "Комната Катарины",
+  "w": 9,
+  "h": 9,
+  "spawn": [
+   4,
+   4,
+   2
+  ],
+  "style": "room",
+  "tile": 1,
+  "objects": [
+   {
+    "asset": "",
+    "x": 0,
+    "y": 6,
+    "width": 0,
+    "id": "back_corridor",
+    "label": "В коридор",
+    "z": 0,
+    "solid": false,
+    "flip": false
+   },
+   {
+    "asset": "bed",
+    "x": 2.45,
+    "y": 2.7,
+    "width": 175,
+    "id": "",
+    "label": "Прилечь",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "cells": [
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "asset": "bedside_cabinet",
+    "x": 3,
+    "y": 0,
+    "width": 50,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "floor_candlestick",
+    "x": 1,
+    "y": 1,
+    "width": 39,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "depthOffset": 1
+   },
+   {
+    "asset": "wardrobe",
+    "x": 0,
+    "y": 1,
+    "width": 81,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "cells": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "asset": "bookshelf",
+    "x": 0,
+    "y": 3.55,
+    "width": 77,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "cells": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ]
+    ]
+   },
+   {
+    "asset": "room_chest",
+    "x": 1,
+    "y": 7,
+    "width": 85,
+    "id": "",
+    "label": "Сундук Шарля",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "writing_desk",
+    "x": 7,
+    "y": 2,
+    "width": 122,
+    "id": "",
+    "label": "Лечебное зелье",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "cells": [
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      7,
+      3
+     ]
+    ]
+   },
+   {
+    "asset": "chair",
+    "x": 6,
+    "y": 3,
+    "width": 44,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "washstand",
+    "x": 7,
+    "y": 0,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "room_rug",
+    "x": 4,
+    "y": 4.7,
+    "width": 300,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": false,
+    "flip": false
+   },
+   {
+    "asset": "barrel",
+    "x": 7,
+    "y": 6,
+    "width": 56,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "crate",
+    "x": 8,
+    "y": 6,
+    "width": 66,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "floor_candlestick",
+    "x": 6,
+    "y": 7,
+    "width": 40,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "depthOffset": 1
+   },
+   {
+    "asset": "@katarina",
+    "x": 3,
+    "y": 4,
+    "width": 80,
+    "id": "katarina",
+    "label": "Катарина",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 0
+   }
+  ],
+  "walls": [
+   {
+    "asset": "wooden_door",
+    "side": "l",
+    "n": 6,
+    "width": 91,
+    "z": 0,
+    "id": "back_corridor",
+    "label": "В коридор"
+   },
+   {
+    "asset": "shutter_window",
+    "side": "r",
+    "n": 5,
+    "width": 76,
+    "z": 0.8,
+    "id": "",
+    "label": ""
+   },
+   {
+    "asset": "wall_banner",
+    "side": "l",
+    "n": 2.3,
+    "width": 55,
+    "z": 1.45,
+    "id": "",
+    "label": ""
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "r",
+    "n": 3.4,
+    "width": 35,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": 3.4,
+    "y": -0.5,
+    "depthOffset": -7
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "r",
+    "n": 6.5,
+    "width": 35,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": 6.5,
+    "y": -0.5,
+    "depthOffset": -7
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "l",
+    "n": 7.6,
+    "width": 35,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": -0.5,
+    "y": 7.6,
+    "depthOffset": -7
+   }
+  ]
+ },
+ "corridor_2f": {
+  "id": "corridor_2f",
+  "title": "Второй этаж",
+  "w": 10,
+  "h": 10,
+  "spawn": [
+   2,
+   3,
+   0
+  ],
+  "style": "room",
+  "tile": 0,
+  "objects": [
+   {
+    "asset": "",
+    "x": 0,
+    "y": 1,
+    "width": 0,
+    "id": "door_charles",
+    "label": "Комната Шарля",
+    "z": 0,
+    "solid": false,
+    "flip": false
+   },
+   {
+    "asset": "",
+    "x": 0,
+    "y": 4,
+    "width": 0,
+    "id": "door_katarina",
+    "label": "Комната Катарины",
+    "z": 0,
+    "solid": false,
+    "flip": false
+   },
+   {
+    "asset": "",
+    "x": 0,
+    "y": 7,
+    "width": 0,
+    "id": "door_celestina",
+    "label": "Комната Селестины",
+    "z": 0,
+    "solid": false,
+    "flip": false
+   },
+   {
+    "asset": "",
+    "x": 1,
+    "y": 0,
+    "width": 0,
+    "id": "door_pyrokar",
+    "label": "Комната Пирокара",
+    "z": 0,
+    "solid": false,
+    "flip": false
+   },
+   {
+    "asset": "",
+    "x": 4,
+    "y": 0,
+    "width": 0,
+    "id": "door_aylin",
+    "label": "Комната Айлин",
+    "z": 0,
+    "solid": false,
+    "flip": false
+   },
+   {
+    "asset": "",
+    "x": 7,
+    "y": 0,
+    "width": 0,
+    "id": "door_iledai",
+    "label": "Комната Иледэй",
+    "z": 0,
+    "solid": false,
+    "flip": false
+   },
+   {
+    "asset": "stairwell",
+    "x": 8,
+    "y": 8,
+    "width": 128,
+    "id": "stairs_down",
+    "label": "В таверну",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "floor_candlestick",
+    "x": 1,
+    "y": 8,
+    "width": 43,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "depthOffset": 1
+   }
+  ],
+  "walls": [
+   {
+    "asset": "wooden_door",
+    "side": "l",
+    "n": 1,
+    "width": 86,
+    "z": 0,
+    "id": "door_charles",
+    "label": "Комната Шарля"
+   },
+   {
+    "asset": "wooden_door",
+    "side": "l",
+    "n": 4,
+    "width": 86,
+    "z": 0,
+    "id": "door_katarina",
+    "label": "Комната Катарины"
+   },
+   {
+    "asset": "wooden_door",
+    "side": "l",
+    "n": 7,
+    "width": 86,
+    "z": 0,
+    "id": "door_celestina",
+    "label": "Комната Селестины"
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "l",
+    "n": 2.5,
+    "width": 32,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": -0.5,
+    "y": 2.5,
+    "depthOffset": -7
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "l",
+    "n": 5.5,
+    "width": 32,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": -0.5,
+    "y": 5.5,
+    "depthOffset": -7
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "l",
+    "n": 8.5,
+    "width": 32,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": -0.5,
+    "y": 8.5,
+    "depthOffset": -7
+   },
+   {
+    "asset": "wooden_door",
+    "side": "r",
+    "n": 1,
+    "width": 86,
+    "z": 0,
+    "id": "door_pyrokar",
+    "label": "Комната Пирокара"
+   },
+   {
+    "asset": "wooden_door",
+    "side": "r",
+    "n": 4,
+    "width": 86,
+    "z": 0,
+    "id": "door_aylin",
+    "label": "Комната Айлин"
+   },
+   {
+    "asset": "wooden_door",
+    "side": "r",
+    "n": 7,
+    "width": 86,
+    "z": 0,
+    "id": "door_iledai",
+    "label": "Комната Иледэй"
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "r",
+    "n": 2.5,
+    "width": 32,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": 2.5,
+    "y": -0.5,
+    "depthOffset": -7
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "r",
+    "n": 5.5,
+    "width": 32,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": 5.5,
+    "y": -0.5,
+    "depthOffset": -7
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "r",
+    "n": 8.5,
+    "width": 32,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": 8.5,
+    "y": -0.5,
+    "depthOffset": -7
+   }
+  ],
+  "carpet": true
+ },
+ "hall_1f": {
+  "id": "hall_1f",
+  "title": "Последний Приют",
+  "w": 17,
+  "h": 17,
+  "spawn": [
+   8,
+   7,
+   0
+  ],
+  "style": "hall",
+  "tile": 1,
+  "objects": [
+   {
+    "asset": "",
+    "x": 15,
+    "y": 0,
+    "width": 0,
+    "id": "kitchen_door",
+    "label": "На кухню",
+    "z": 0,
+    "solid": false,
+    "flip": false
+   },
+   {
+    "asset": "oak_flight",
+    "x": 1,
+    "y": 1,
+    "width": 105,
+    "id": "stairs_up",
+    "label": "На второй этаж",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "stairwell",
+    "x": 15,
+    "y": 14,
+    "width": 128,
+    "id": "stairs_cellar",
+    "label": "В подвал",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#7",
+    "x": 8,
+    "y": 16,
+    "width": 128,
+    "id": "front_door",
+    "label": "В лагерь беженцев",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#14",
+    "x": 8,
+    "y": 0,
+    "width": 139,
+    "id": "hearth",
+    "label": "Очаг",
+    "z": 0,
+    "solid": true,
+    "flip": true,
+    "cells": [
+     [
+      7,
+      0
+     ],
+     [
+      8,
+      0
+     ],
+     [
+      9,
+      0
+     ]
+    ]
+   },
+   {
+    "asset": "#12",
+    "x": 2,
+    "y": 4,
+    "width": 104,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 2,
+    "y": 5,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "inn_chair",
+    "x": 2,
+    "y": 3,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 3,
+    "y": 4,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 1,
+    "y": 4,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "#12",
+    "x": 2,
+    "y": 8,
+    "width": 104,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 2,
+    "y": 9,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "inn_chair",
+    "x": 2,
+    "y": 7,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 3,
+    "y": 8,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 1,
+    "y": 8,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "#12",
+    "x": 2,
+    "y": 12,
+    "width": 104,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 2,
+    "y": 13,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "inn_chair",
+    "x": 2,
+    "y": 11,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 3,
+    "y": 12,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 1,
+    "y": 12,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "#12",
+    "x": 5,
+    "y": 4,
+    "width": 104,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 5,
+    "y": 5,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "inn_chair",
+    "x": 5,
+    "y": 3,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 6,
+    "y": 4,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 4,
+    "y": 4,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "#12",
+    "x": 5,
+    "y": 8,
+    "width": 104,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 5,
+    "y": 9,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "inn_chair",
+    "x": 5,
+    "y": 7,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 6,
+    "y": 8,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 4,
+    "y": 8,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "#12",
+    "x": 5,
+    "y": 12,
+    "width": 104,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 5,
+    "y": 13,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "inn_chair",
+    "x": 5,
+    "y": 11,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 6,
+    "y": 12,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 4,
+    "y": 12,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "#12",
+    "x": 11,
+    "y": 4,
+    "width": 104,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 11,
+    "y": 5,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "inn_chair",
+    "x": 11,
+    "y": 3,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 12,
+    "y": 4,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 10,
+    "y": 4,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "#12",
+    "x": 11,
+    "y": 8,
+    "width": 104,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 11,
+    "y": 9,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "inn_chair",
+    "x": 11,
+    "y": 7,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 12,
+    "y": 8,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 10,
+    "y": 8,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "#12",
+    "x": 11,
+    "y": 12,
+    "width": 104,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 11,
+    "y": 13,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "inn_chair",
+    "x": 11,
+    "y": 11,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 12,
+    "y": 12,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 10,
+    "y": 12,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "#12",
+    "x": 14,
+    "y": 4,
+    "width": 104,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 14,
+    "y": 5,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "inn_chair",
+    "x": 14,
+    "y": 3,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 15,
+    "y": 4,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 13,
+    "y": 4,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "#12",
+    "x": 14,
+    "y": 8,
+    "width": 104,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 14,
+    "y": 9,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "inn_chair",
+    "x": 14,
+    "y": 7,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 15,
+    "y": 8,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 13,
+    "y": 8,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "#12",
+    "x": 14,
+    "y": 12,
+    "width": 104,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 14,
+    "y": 13,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "inn_chair",
+    "x": 14,
+    "y": 11,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 15,
+    "y": 12,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "inn_chair",
+    "x": 13,
+    "y": 12,
+    "width": 37,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true
+   },
+   {
+    "asset": "#13",
+    "x": 4,
+    "y": 15,
+    "width": 162,
+    "id": "counter",
+    "label": "Прилавок Геррика",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "cells": [
+     [
+      3,
+      15
+     ],
+     [
+      4,
+      15
+     ],
+     [
+      5,
+      15
+     ]
+    ]
+   },
+   {
+    "asset": "@tan",
+    "x": 6,
+    "y": 13,
+    "width": 80,
+    "id": "tan",
+    "label": "Тан Громвал Громовой Молот",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 2
+   },
+   {
+    "asset": "@bronn",
+    "x": 7,
+    "y": 11,
+    "width": 80,
+    "id": "bronn",
+    "label": "Бронн из Мирдрана",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   },
+   {
+    "asset": "@pyrokar",
+    "x": 10,
+    "y": 6,
+    "width": 80,
+    "id": "pyrokar",
+    "label": "Пирокар Чигаро",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 1
+   },
+   {
+    "asset": "@xand",
+    "x": 12,
+    "y": 10,
+    "width": 80,
+    "id": "xand",
+    "label": "Ксанд из Нивии",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 1
+   },
+   {
+    "asset": "@herrick",
+    "x": 3,
+    "y": 14,
+    "width": 80,
+    "id": "herrick",
+    "label": "Геррик",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 0
+   },
+   {
+    "asset": "@tardin",
+    "x": 5,
+    "y": 6,
+    "width": 80,
+    "id": "tardin",
+    "label": "Тардин",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 0
+   },
+   {
+    "asset": "@grudo",
+    "x": 3,
+    "y": 6,
+    "width": 80,
+    "id": "grudo",
+    "label": "Грудо",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 0
+   },
+   {
+    "asset": "@balin",
+    "x": 13,
+    "y": 2,
+    "width": 80,
+    "id": "balin",
+    "label": "Балин",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 1
+   },
+   {
+    "asset": "@dvalin",
+    "x": 15,
+    "y": 2,
+    "width": 80,
+    "id": "dvalin",
+    "label": "Двалин",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 1
+   },
+   {
+    "asset": "@minzen",
+    "x": 11,
+    "y": 14,
+    "width": 80,
+    "id": "minzen",
+    "label": "Минзен",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 1
+   },
+   {
+    "asset": "@katarina",
+    "x": 7,
+    "y": 6,
+    "width": 80,
+    "id": "katarina",
+    "label": "Катарина",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 0,
+    "until": "talkedKatarina"
+   }
+  ],
+  "walls": [
+   {
+    "asset": "shutter_window",
+    "side": "l",
+    "n": 1,
+    "width": 68,
+    "z": 1,
+    "id": "",
+    "label": ""
+   },
+   {
+    "asset": "shutter_window",
+    "side": "l",
+    "n": 5,
+    "width": 68,
+    "z": 1,
+    "id": "",
+    "label": ""
+   },
+   {
+    "asset": "wall_banner",
+    "side": "l",
+    "n": 9,
+    "width": 68,
+    "z": 1,
+    "id": "",
+    "label": ""
+   },
+   {
+    "asset": "shutter_window",
+    "side": "l",
+    "n": 13,
+    "width": 68,
+    "z": 1,
+    "id": "",
+    "label": ""
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "l",
+    "n": 3,
+    "width": 35,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": -0.5,
+    "y": 3,
+    "depthOffset": -7
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "l",
+    "n": 7,
+    "width": 35,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": -0.5,
+    "y": 7,
+    "depthOffset": -7
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "l",
+    "n": 11,
+    "width": 35,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": -0.5,
+    "y": 11,
+    "depthOffset": -7
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "l",
+    "n": 15,
+    "width": 35,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": -0.5,
+    "y": 15,
+    "depthOffset": -7
+   },
+   {
+    "asset": "shutter_window",
+    "side": "r",
+    "n": 1,
+    "width": 68,
+    "z": 1,
+    "id": "",
+    "label": ""
+   },
+   {
+    "asset": "shutter_window",
+    "side": "r",
+    "n": 5,
+    "width": 68,
+    "z": 1,
+    "id": "",
+    "label": ""
+   },
+   {
+    "asset": "shutter_window",
+    "side": "r",
+    "n": 11,
+    "width": 68,
+    "z": 1,
+    "id": "",
+    "label": ""
+   },
+   {
+    "asset": "shutter_window",
+    "side": "r",
+    "n": 13,
+    "width": 68,
+    "z": 1,
+    "id": "",
+    "label": ""
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "r",
+    "n": 3,
+    "width": 35,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": 3,
+    "y": -0.5,
+    "depthOffset": -7
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "r",
+    "n": 6.35,
+    "width": 35,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": 6.35,
+    "y": -0.5,
+    "depthOffset": -7
+   },
+   {
+    "asset": "wall_sconce",
+    "side": "r",
+    "n": 9.7,
+    "width": 35,
+    "z": 1.86,
+    "id": "",
+    "label": "",
+    "x": 9.7,
+    "y": -0.5,
+    "depthOffset": -7
+   },
+   {
+    "asset": "wooden_door",
+    "side": "r",
+    "n": 15,
+    "width": 96,
+    "z": 0,
+    "id": "kitchen_door",
+    "label": "На кухню"
+   }
+  ],
+  "carpet": true
+ },
+ "kitchen": {
+  "id": "kitchen",
+  "title": "Кухня",
+  "w": 8,
+  "h": 7,
+  "spawn": [
+   4,
+   4,
+   0
+  ],
+  "style": "room",
+  "tile": 1,
+  "objects": [
+   {
+    "asset": "",
+    "x": 0,
+    "y": 4,
+    "width": 0,
+    "id": "back_hall",
+    "label": "В зал",
+    "z": 0,
+    "solid": false,
+    "flip": false
+   },
+   {
+    "asset": "#14",
+    "x": 2,
+    "y": 0,
+    "width": 137,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": true,
+    "cells": [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ]
+   },
+   {
+    "asset": "bookshelf",
+    "x": 5,
+    "y": 0,
+    "width": 94,
+    "id": "shelf_ingredients",
+    "label": "Припасы",
+    "z": 0,
+    "solid": true,
+    "flip": true,
+    "cells": [
+     [
+      5,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ]
+   },
+   {
+    "asset": "washstand",
+    "x": 0,
+    "y": 1,
+    "width": 88,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#12",
+    "x": 5,
+    "y": 4,
+    "width": 133,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "barrel",
+    "x": 6,
+    "y": 2,
+    "width": 74,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   }
+  ],
+  "walls": [
+   {
+    "asset": "wooden_door",
+    "side": "l",
+    "n": 4,
+    "width": 85,
+    "z": 0,
+    "id": "back_hall",
+    "label": "В зал"
+   }
+  ]
+ },
+ "cellar": {
+  "id": "cellar",
+  "title": "Холодный подвал",
+  "w": 10,
+  "h": 9,
+  "spawn": [
+   4,
+   4,
+   3
+  ],
+  "style": "cellar",
+  "tile": 0,
+  "objects": [
+   {
+    "asset": "stone_flight",
+    "x": 1,
+    "y": 6,
+    "width": 108,
+    "id": "stairs_hall",
+    "label": "В таверну",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "barrel",
+    "x": 1,
+    "y": 1,
+    "width": 70,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "crate",
+    "x": 1,
+    "y": 7,
+    "width": 70,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "barrel",
+    "x": 3,
+    "y": 1,
+    "width": 70,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "crate",
+    "x": 3,
+    "y": 7,
+    "width": 70,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "barrel",
+    "x": 5,
+    "y": 1,
+    "width": 70,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "crate",
+    "x": 5,
+    "y": 7,
+    "width": 70,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "barrel",
+    "x": 7,
+    "y": 1,
+    "width": 70,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "crate",
+    "x": 7,
+    "y": 7,
+    "width": 70,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "barrel",
+    "x": 7,
+    "y": 4,
+    "width": 92,
+    "id": "cold_cellar",
+    "label": "Подготовить бочонки",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "floor_candlestick",
+    "x": 4,
+    "y": 1,
+    "width": 42,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "depthOffset": 1
+   },
+   {
+    "asset": "wardrobe",
+    "x": 0,
+    "y": 3,
+    "width": 90,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "cells": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ]
+    ]
+   }
+  ],
+  "walls": []
+ },
+ "refugee_camp": {
+  "id": "refugee_camp",
+  "title": "Лагерь беженцев",
+  "w": 10,
+  "h": 10,
+  "spawn": [
+   4,
+   5,
+   1
+  ],
+  "style": "winter",
+  "tile": 3,
+  "objects": [
+   {
+    "asset": "#0",
+    "x": 0,
+    "y": 2,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 2,
+    "y": 0,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 0,
+    "y": 7,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 9,
+    "y": 1,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 8,
+    "y": 9,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 3,
+    "y": 9,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 0,
+    "y": 9,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#1",
+    "x": 6,
+    "y": 0,
+    "width": 123,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#1",
+    "x": 9,
+    "y": 7,
+    "width": 119,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#7",
+    "x": 1,
+    "y": 4,
+    "width": 160,
+    "id": "back_to_tavern",
+    "label": "В Приют",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#15",
+    "x": 4,
+    "y": 1,
+    "width": 186,
+    "id": "market_crates",
+    "label": "Торговые ряды",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "@hillmi",
+    "x": 6,
+    "y": 4,
+    "width": 80,
+    "id": "hillmi",
+    "label": "Хиллми",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 1
+   },
+   {
+    "asset": "#2",
+    "x": 2,
+    "y": 7,
+    "width": 164,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 5,
+    "y": 6,
+    "width": 60,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#11",
+    "x": 8,
+    "y": 5,
+    "width": 138,
+    "id": "mountain_gate",
+    "label": "К схрону",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   }
+  ],
+  "walls": []
+ },
+ "hideout": {
+  "id": "hideout",
+  "title": "Схрон братьев",
+  "w": 10,
+  "h": 9,
+  "spawn": [
+   4,
+   5,
+   3
+  ],
+  "style": "crypt",
+  "tile": 4,
+  "objects": [
+   {
+    "asset": "stone_flight",
+    "x": 1,
+    "y": 6,
+    "width": 108,
+    "id": "cave_exit",
+    "label": "В лагерь",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#5",
+    "x": 2,
+    "y": 1,
+    "width": 173,
+    "id": "ancestor_altar",
+    "label": "Алтарь Предков",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#3",
+    "x": 8,
+    "y": 5,
+    "width": 166,
+    "id": "road_exit",
+    "label": "На дорогу",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "barrel",
+    "x": 5,
+    "y": 1,
+    "width": 68,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "barrel",
+    "x": 6,
+    "y": 1,
+    "width": 68,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "barrel",
+    "x": 7,
+    "y": 1,
+    "width": 68,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "barrel",
+    "x": 8,
+    "y": 1,
+    "width": 68,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "barrel",
+    "x": 6,
+    "y": 2,
+    "width": 72,
+    "id": "barrels_hidden",
+    "label": "Поменять бочонки",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "@grudo",
+    "x": 3,
+    "y": 3,
+    "width": 80,
+    "id": "grudo",
+    "label": "Грудо",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 0
+   }
+  ],
+  "walls": []
+ },
+ "patrol_road": {
+  "id": "patrol_road",
+  "title": "Горная дорога",
+  "w": 10,
+  "h": 10,
+  "spawn": [
+   4,
+   5,
+   0
+  ],
+  "style": "winter",
+  "tile": 3,
+  "objects": [
+   {
+    "asset": "#0",
+    "x": 0,
+    "y": 2,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 2,
+    "y": 0,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 0,
+    "y": 7,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 9,
+    "y": 1,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 8,
+    "y": 9,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 3,
+    "y": 9,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 0,
+    "y": 9,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#1",
+    "x": 6,
+    "y": 0,
+    "width": 123,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#1",
+    "x": 9,
+    "y": 7,
+    "width": 119,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "beer_cart",
+    "x": 3,
+    "y": 3,
+    "width": 133,
+    "id": "wagon",
+    "label": "Телега с бочонками",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "@patrol_guard",
+    "x": 6,
+    "y": 5,
+    "width": 80,
+    "id": "patrol_guard",
+    "label": "Дварфийский патруль",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 1
+   },
+   {
+    "asset": "#11",
+    "x": 1,
+    "y": 6,
+    "width": 106,
+    "id": "road_back",
+    "label": "В лагерь",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   }
+  ],
+  "walls": []
+ },
+ "fork": {
+  "id": "fork",
+  "title": "Санкр-Тор · Развилка",
+  "w": 9,
+  "h": 9,
+  "spawn": [
+   4,
+   5,
+   3
+  ],
+  "style": "crypt",
+  "tile": 4,
+  "objects": [
+   {
+    "asset": "#7",
+    "x": 2,
+    "y": 1,
+    "width": 182,
+    "id": "charles",
+    "label": "Шарль · К выходу",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "stone_flight",
+    "x": 7,
+    "y": 2,
+    "width": 108,
+    "id": "celestina",
+    "label": "Селестина · В глубину",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 4,
+    "y": 1,
+    "width": 67,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   }
+  ],
+  "walls": []
+ },
+ "E1": {
+  "id": "E1",
+  "title": "Развилка у Чёрного ельника",
+  "w": 10,
+  "h": 10,
+  "spawn": [
+   4,
+   5,
+   3
+  ],
+  "style": "winter",
+  "tile": 3,
+  "objects": [
+   {
+    "asset": "#0",
+    "x": 0,
+    "y": 2,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 2,
+    "y": 0,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 0,
+    "y": 7,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 9,
+    "y": 1,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 8,
+    "y": 9,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 3,
+    "y": 9,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 0,
+    "y": 9,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#1",
+    "x": 6,
+    "y": 0,
+    "width": 123,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#1",
+    "x": 9,
+    "y": 7,
+    "width": 119,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 5,
+    "y": 2,
+    "width": 70,
+    "id": "advance",
+    "label": "Продолжить путь",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 2,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 7,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "@tan",
+    "x": 5,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Тан Громвал Громовой Молот",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   },
+   {
+    "asset": "@bronn",
+    "x": 3,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Бронн из Мирдрана",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   }
+  ],
+  "walls": []
+ },
+ "E2": {
+  "id": "E2",
+  "title": "Внешние ворота Санкр-Тора",
+  "w": 10,
+  "h": 10,
+  "spawn": [
+   4,
+   5,
+   3
+  ],
+  "style": "winter",
+  "tile": 3,
+  "objects": [
+   {
+    "asset": "#0",
+    "x": 0,
+    "y": 2,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 2,
+    "y": 0,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 0,
+    "y": 7,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 9,
+    "y": 1,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 8,
+    "y": 9,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 3,
+    "y": 9,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#0",
+    "x": 0,
+    "y": 9,
+    "width": 152,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#1",
+    "x": 6,
+    "y": 0,
+    "width": 123,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#1",
+    "x": 9,
+    "y": 7,
+    "width": 119,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#7",
+    "x": 5,
+    "y": 2,
+    "width": 180,
+    "id": "advance",
+    "label": "Продолжить путь",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 2,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 7,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "@tan",
+    "x": 5,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Тан Громвал Громовой Молот",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   },
+   {
+    "asset": "@bronn",
+    "x": 3,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Бронн из Мирдрана",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   }
+  ],
+  "walls": []
+ },
+ "E3": {
+  "id": "E3",
+  "title": "Зал котла",
+  "w": 10,
+  "h": 10,
+  "spawn": [
+   4,
+   5,
+   3
+  ],
+  "style": "crypt",
+  "tile": 4,
+  "objects": [
+   {
+    "asset": "#6",
+    "x": 1,
+    "y": 1,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 1,
+    "y": 7,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 1,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 7,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#4",
+    "x": 5,
+    "y": 2,
+    "width": 180,
+    "id": "advance",
+    "label": "Продолжить путь",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 2,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 7,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "@tan",
+    "x": 5,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Тан Громвал Громовой Молот",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   },
+   {
+    "asset": "@bronn",
+    "x": 3,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Бронн из Мирдрана",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   }
+  ],
+  "walls": []
+ },
+ "E4": {
+  "id": "E4",
+  "title": "Зал котла, пик боя",
+  "w": 10,
+  "h": 10,
+  "spawn": [
+   4,
+   5,
+   3
+  ],
+  "style": "crypt",
+  "tile": 4,
+  "objects": [
+   {
+    "asset": "#6",
+    "x": 1,
+    "y": 1,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 1,
+    "y": 7,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 1,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 7,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#4",
+    "x": 5,
+    "y": 2,
+    "width": 180,
+    "id": "advance",
+    "label": "Продолжить путь",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 2,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 7,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "@tan",
+    "x": 5,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Тан Громвал Громовой Молот",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   },
+   {
+    "asset": "@pyrokar",
+    "x": 3,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Пирокар Чигаро",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   }
+  ],
+  "walls": []
+ },
+ "E5": {
+  "id": "E5",
+  "title": "Зал котла, после удара",
+  "w": 10,
+  "h": 10,
+  "spawn": [
+   4,
+   5,
+   3
+  ],
+  "style": "crypt",
+  "tile": 4,
+  "objects": [
+   {
+    "asset": "#6",
+    "x": 1,
+    "y": 1,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 1,
+    "y": 7,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 1,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 7,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#4",
+    "x": 5,
+    "y": 2,
+    "width": 180,
+    "id": "advance",
+    "label": "Продолжить путь",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 2,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 7,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "@tan",
+    "x": 5,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Тан Громвал Громовой Молот",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   },
+   {
+    "asset": "@bronn",
+    "x": 3,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Бронн из Мирдрана",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   }
+  ],
+  "walls": []
+ },
+ "E6": {
+  "id": "E6",
+  "title": "Коридор с алхимическими плитами",
+  "w": 10,
+  "h": 10,
+  "spawn": [
+   4,
+   5,
+   3
+  ],
+  "style": "crypt",
+  "tile": 4,
+  "objects": [
+   {
+    "asset": "#6",
+    "x": 1,
+    "y": 1,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 1,
+    "y": 7,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 1,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 7,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#8",
+    "x": 5,
+    "y": 2,
+    "width": 180,
+    "id": "advance",
+    "label": "Продолжить путь",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 2,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 7,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "@tan",
+    "x": 5,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Тан Громвал Громовой Молот",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   },
+   {
+    "asset": "@bronn",
+    "x": 3,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Бронн из Мирдрана",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   },
+   {
+    "asset": "#8",
+    "x": 6,
+    "y": 7,
+    "width": 132,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   }
+  ],
+  "walls": []
+ },
+ "E7": {
+  "id": "E7",
+  "title": "Проход под обстрелом",
+  "w": 10,
+  "h": 10,
+  "spawn": [
+   4,
+   5,
+   3
+  ],
+  "style": "crypt",
+  "tile": 4,
+  "objects": [
+   {
+    "asset": "#6",
+    "x": 1,
+    "y": 1,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 1,
+    "y": 7,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 1,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 7,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 5,
+    "y": 2,
+    "width": 180,
+    "id": "advance",
+    "label": "Продолжить путь",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 2,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 7,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "@tan",
+    "x": 5,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Тан Громвал Громовой Молот",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   },
+   {
+    "asset": "@bronn",
+    "x": 3,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Бронн из Мирдрана",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   },
+   {
+    "asset": "#10",
+    "x": 6,
+    "y": 7,
+    "width": 132,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   }
+  ],
+  "walls": []
+ },
+ "E8": {
+  "id": "E8",
+  "title": "Карнизы над провалом",
+  "w": 10,
+  "h": 10,
+  "spawn": [
+   4,
+   5,
+   3
+  ],
+  "style": "crypt",
+  "tile": 4,
+  "objects": [
+   {
+    "asset": "#6",
+    "x": 1,
+    "y": 1,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 1,
+    "y": 7,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 1,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 7,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#10",
+    "x": 5,
+    "y": 2,
+    "width": 180,
+    "id": "advance",
+    "label": "Продолжить путь",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 2,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 7,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "@tan",
+    "x": 5,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Тан Громвал Громовой Молот",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   },
+   {
+    "asset": "@bronn",
+    "x": 3,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Бронн из Мирдрана",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   },
+   {
+    "asset": "#10",
+    "x": 6,
+    "y": 7,
+    "width": 132,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "@zereks",
+    "x": 7,
+    "y": 1,
+    "width": 80,
+    "id": "",
+    "label": "Зерекс Илийский",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 1
+   }
+  ],
+  "walls": []
+ },
+ "E9": {
+  "id": "E9",
+  "title": "Тьма над пропастью",
+  "w": 10,
+  "h": 10,
+  "spawn": [
+   4,
+   5,
+   3
+  ],
+  "style": "crypt",
+  "tile": 4,
+  "objects": [
+   {
+    "asset": "#6",
+    "x": 1,
+    "y": 1,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 1,
+    "y": 7,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 1,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 7,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#10",
+    "x": 5,
+    "y": 2,
+    "width": 180,
+    "id": "advance",
+    "label": "Продолжить путь",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 2,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 7,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "@tan",
+    "x": 5,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Тан Громвал Громовой Молот",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   },
+   {
+    "asset": "@bronn",
+    "x": 3,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Бронн из Мирдрана",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   },
+   {
+    "asset": "#10",
+    "x": 6,
+    "y": 7,
+    "width": 132,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "@zereks",
+    "x": 7,
+    "y": 1,
+    "width": 80,
+    "id": "",
+    "label": "Зерекс Илийский",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 1
+   }
+  ],
+  "walls": []
+ },
+ "E10": {
+  "id": "E10",
+  "title": "Запертая бронзовая дверь",
+  "w": 10,
+  "h": 10,
+  "spawn": [
+   4,
+   5,
+   3
+  ],
+  "style": "crypt",
+  "tile": 4,
+  "objects": [
+   {
+    "asset": "#6",
+    "x": 1,
+    "y": 1,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 1,
+    "y": 7,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 1,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 7,
+    "width": 87,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#7",
+    "x": 5,
+    "y": 2,
+    "width": 180,
+    "id": "advance",
+    "label": "Продолжить путь",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 2,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#9",
+    "x": 7,
+    "y": 4,
+    "width": 61,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "@tan",
+    "x": 5,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Тан Громвал Громовой Молот",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   },
+   {
+    "asset": "@bronn",
+    "x": 3,
+    "y": 6,
+    "width": 80,
+    "id": "",
+    "label": "Бронн из Мирдрана",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 3
+   },
+   {
+    "asset": "#8",
+    "x": 6,
+    "y": 7,
+    "width": 132,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "@zereks",
+    "x": 7,
+    "y": 1,
+    "width": 80,
+    "id": "",
+    "label": "Зерекс Илийский",
+    "z": 0,
+    "solid": true,
+    "flip": false,
+    "dir": 1
+   }
+  ],
+  "walls": []
+ },
+ "patrol_road_battle": {
+  "id": "patrol_road_battle",
+  "title": "Горная дорога · Патруль",
+  "w": 9,
+  "h": 8,
+  "spawn": [
+   2,
+   4,
+   0
+  ],
+  "style": "winter",
+  "tile": 3,
+  "objects": [
+   {
+    "asset": "#1",
+    "x": 4,
+    "y": 2,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#1",
+    "x": 4,
+    "y": 5,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#1",
+    "x": 0,
+    "y": 0,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#1",
+    "x": 8,
+    "y": 0,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#1",
+    "x": 0,
+    "y": 7,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#1",
+    "x": 8,
+    "y": 7,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#3",
+    "x": 3,
+    "y": 0,
+    "width": 145,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "x": 1,
+    "y": 4,
+    "z": 0,
+    "width": 95,
+    "solid": true,
+    "asset": "beer_cart",
+    "label": "",
+    "id": "",
+    "flip": false
+   }
+  ],
+  "walls": [],
+  "allies": [
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    5
+   ]
+  ],
+  "foes": [
+   [
+    6,
+    3
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    7,
+    5
+   ]
+  ]
+ },
+ "cauldron_hall": {
+  "id": "cauldron_hall",
+  "title": "Зал котла · Бледные Стражи",
+  "w": 9,
+  "h": 8,
+  "spawn": [
+   2,
+   4,
+   0
+  ],
+  "style": "crypt",
+  "tile": 0,
+  "objects": [
+   {
+    "asset": "#6",
+    "x": 4,
+    "y": 2,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 4,
+    "y": 5,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 0,
+    "y": 0,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 0,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 0,
+    "y": 7,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 7,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#4",
+    "x": 3,
+    "y": 0,
+    "width": 145,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   }
+  ],
+  "walls": [],
+  "allies": [
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    5
+   ]
+  ],
+  "foes": [
+   [
+    6,
+    3
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    7,
+    5
+   ]
+  ]
+ },
+ "reagent_hall": {
+  "id": "reagent_hall",
+  "title": "Галерея реагентов · Последний рубеж",
+  "w": 9,
+  "h": 8,
+  "spawn": [
+   2,
+   4,
+   0
+  ],
+  "style": "crypt",
+  "tile": 0,
+  "objects": [
+   {
+    "asset": "#6",
+    "x": 4,
+    "y": 2,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 4,
+    "y": 5,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 0,
+    "y": 0,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 0,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 0,
+    "y": 7,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#6",
+    "x": 8,
+    "y": 7,
+    "width": 78,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "asset": "#8",
+    "x": 3,
+    "y": 0,
+    "width": 145,
+    "id": "",
+    "label": "",
+    "z": 0,
+    "solid": true,
+    "flip": false
+   },
+   {
+    "x": 5,
+    "y": 4,
+    "z": 0,
+    "width": 44,
+    "solid": true,
+    "asset": "reagents34",
+    "label": "",
+    "id": "",
+    "flip": false
+   }
+  ],
+  "walls": [],
+  "allies": [
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    5
+   ]
+  ],
+  "foes": [
+   [
+    6,
+    3
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    7,
+    5
+   ]
+  ]
+ }
+}

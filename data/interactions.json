@@ -1,0 +1,170 @@
+{
+  "charles_room": {
+    "bed_charles": {
+      "id": "inspect_charles",
+      "label": "Шарль",
+      "action": "talk_charles"
+    },
+    "table_potion": {
+      "id": "healing_potion",
+      "label": "Лечебное зелье",
+      "action": "collect_healing_potion"
+    },
+    "room_door": {
+      "id": "room_exit",
+      "label": "Дверь в коридор",
+      "action": "transition"
+    }
+  },
+  "corridor_2f": {
+    "door_charles": {
+      "id": "charles_room",
+      "label": "Комната Шарля",
+      "action": "transition"
+    },
+    "door_celestina": {
+      "id": "celestina_room",
+      "label": "Комната Селестины",
+      "action": "transition"
+    },
+    "stairs_down": {
+      "id": "stairs_down",
+      "label": "Спуститься в таверну",
+      "action": "transition"
+    },
+    "door_katarina": {
+      "id": "katarina_room",
+      "label": "Комната Катарины",
+      "action": "transition"
+    },
+    "door_pyrokar": {
+      "id": "pyrokar_room",
+      "label": "Комната Пирокара",
+      "action": "transition"
+    },
+    "attic_door": {
+      "id": "attic",
+      "label": "Чердак",
+      "action": "transition"
+    }
+  },
+  "celestina_room": {
+    "celestina_bed": {
+      "id": "rest",
+      "label": "Кровать Селестины",
+      "action": "rest_celestina"
+    },
+    "back_corridor": {
+      "id": "back",
+      "label": "Вернуться в коридор",
+      "action": "transition"
+    }
+  },
+  "hall_1f": {
+    "counter": {
+      "id": "herrick_counter",
+      "label": "Прилавок Геррика",
+      "action": "dialogue_herrick"
+    },
+    "hearth": {
+      "id": "hearth",
+      "label": "Очаг",
+      "action": "inspect_hearth"
+    },
+    "stairs_up": {
+      "id": "stairs_up",
+      "label": "На второй этаж",
+      "action": "transition"
+    },
+    "stairs_cellar": {
+      "id": "stairs_cellar",
+      "label": "В подвал",
+      "action": "transition"
+    },
+    "kitchen_door": {
+      "id": "kitchen",
+      "label": "Кухня",
+      "action": "transition"
+    },
+    "front_door": {
+      "id": "front_door",
+      "label": "Выйти во двор",
+      "action": "transition"
+    }
+  },
+  "kitchen": {
+    "shelf_ingredients": {
+      "id": "ingredients",
+      "label": "Припасы на полке",
+      "action": "collect_ingredients"
+    },
+    "back_hall": {
+      "id": "back_hall",
+      "label": "В зал",
+      "action": "transition"
+    }
+  },
+  "cellar": {
+    "cold_cellar": {
+      "id": "cold_cellar",
+      "label": "Холодный подвал",
+      "action": "prepare_cold_cellar"
+    },
+    "stairs_hall": {
+      "id": "stairs_hall",
+      "label": "Вернуться в зал",
+      "action": "transition"
+    }
+  },
+  "refugee_camp": {
+    "market_crates": {
+      "id": "market_crates",
+      "label": "Торговые ряды",
+      "action": "market_info"
+    },
+    "mountain_gate": {
+      "id": "mountain_gate",
+      "label": "Расщелина к схрону",
+      "action": "transition"
+    },
+    "back_to_tavern": {
+      "id": "back_to_tavern",
+      "label": "В Последний Приют",
+      "action": "transition"
+    }
+  },
+  "hideout": {
+    "barrels_hidden": {
+      "id": "barrels_hidden",
+      "label": "Схрон бочонков",
+      "action": "swap_barrels"
+    },
+    "ancestor_altar": {
+      "id": "ancestor_altar",
+      "label": "Алтарь Предков",
+      "action": "open_offering"
+    },
+    "cave_exit": {
+      "id": "cave_exit",
+      "label": "Выход из схрона",
+      "action": "transition"
+    },
+    "road_exit": {
+      "id": "road_exit",
+      "label": "Вывести телегу на горную дорогу",
+      "action": "transition"
+    }
+  },
+  "patrol_road": {
+    "wagon": {
+      "id": "wagon",
+      "label": "Телега с бочонками",
+      "action": "talk_patrol"
+    },
+    "road_back": {
+      "id": "road_back",
+      "label": "Назад",
+      "action": "transition"
+    }
+  }
+}

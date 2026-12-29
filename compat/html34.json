@@ -1,0 +1,369 @@
+{
+ "version": 3,
+ "state": {
+  "mode": "play",
+  "rpg": {
+   "tab": "all",
+   "docked": false,
+   "positions": {},
+   "actions": {},
+   "rows": {},
+   "paths": {},
+   "banks": {}
+  },
+  "mapId": "charles_room",
+  "activeCharacter": "celestina",
+  "player": {
+   "x": 4,
+   "y": 4,
+   "dir": 2
+  },
+  "objective": "Помогите Шарлю.",
+  "inventory": {
+   "healing_potion": 0,
+   "fire_age_potion": 0,
+   "beer_keg": 0,
+   "decoy_keg": 0,
+   "contact_letter": 0,
+   "bread": 1,
+   "meat": 0,
+   "honey": 0,
+   "young_wort": 0,
+   "fresh_hops": 0,
+   "wormwood": 0,
+   "juniper": 0,
+   "alcohol_flask": 0,
+   "gold": 35,
+   "field_notes": 0,
+   "salted_meat": 0,
+   "Key01-01": 0,
+   "scrl01-molit": 0,
+   "Key002-Pdvl": 0,
+   "blade34": 0,
+   "mail34": 0,
+   "ring34": 0,
+   "focus34": 0,
+   "shield34": 0,
+   "stout34": 0,
+   "mana_small": 0,
+   "mana_medium": 0,
+   "mana_large": 0,
+   "suit_charles": 1,
+   "suit_katarina": 1,
+   "suit_tan": 1,
+   "suit_celestina": 1,
+   "suit_bronn": 1,
+   "suit_pyrokar": 1,
+   "tool34": 0,
+   "plan34": 0,
+   "shard34": 0,
+   "collarFit": 0,
+   "bandFit": 0,
+   "helmetFit": 0,
+   "bootsFit": 0,
+   "capeFit": 0,
+   "waistFit": 0
+  },
+  "inventorySelection": "healing_potion",
+  "flags": {
+   "tutorialStarted": false,
+   "charlesSpellHealed": false,
+   "potionTaken": false,
+   "charlesRecovered": false,
+   "prologue1Complete": false,
+   "prologue2Complete": false,
+   "prologue3Complete": false,
+   "introRead": false,
+   "katarinaJoined": false,
+   "pyrokarSpoken": false,
+   "beerStarted": false,
+   "raidRoute": false,
+   "herrickRoute": false,
+   "letterPending": false,
+   "letterReceived": false,
+   "kegsSwapped": false,
+   "patrolPassed": false,
+   "marketInfo": false,
+   "kegsInspected": false,
+   "coldCellarReady": false,
+   "repairSediment": false,
+   "repairSparkle": false,
+   "repairFlavour": false,
+   "beerRepaired": false,
+   "beerRaidComplete": false,
+   "beerHerrickComplete": false,
+   "beerTurnedIn": false,
+   "oldMenStarted": false,
+   "ancestorOffering": false,
+   "katarinaBlessing": false,
+   "chapter1Unlocked": false,
+   "campaignStarted": false,
+   "chapterComplete": false
+  },
+  "characters": {
+   "charles": {
+    "status": "Тяжело ранен",
+    "canMove": false,
+    "healthLabel": "Тяжёлые раны",
+    "role": "Сержант Легиона Норд-Альт",
+    "progress": {
+     "hp": 22,
+     "stamina": 14,
+     "mana": 0,
+     "level": 1,
+     "xp": 0,
+     "skills": {
+      "one": 45,
+      "shield": 40
+     },
+     "practice": {},
+     "exhaustion": 0,
+     "school": null,
+     "spells": {}
+    }
+   },
+   "celestina": {
+    "status": "На ногах",
+    "canMove": true,
+    "healthLabel": "Состояние устойчивое",
+    "role": "Паладин · командир отряда",
+    "progress": {
+     "hp": 26,
+     "stamina": 15,
+     "mana": 0,
+     "level": 1,
+     "xp": 0,
+     "skills": {
+      "one": 50,
+      "shield": 44
+     },
+     "practice": {},
+     "exhaustion": 0,
+     "school": null,
+     "spells": {},
+     "priest": {
+      "name": "Мелиокс",
+      "base": 12,
+      "energy": 12,
+      "sense": 0,
+      "calls": 0,
+      "visit": -1,
+      "history": [],
+      "free": false
+     }
+    }
+   },
+   "katarina": {
+    "status": "В строю",
+    "canMove": false,
+    "healthLabel": "Состояние устойчивое",
+    "role": "Боевая сестра паладинов Мелиокса",
+    "progress": {
+     "hp": 20,
+     "stamina": 14,
+     "mana": 0,
+     "level": 1,
+     "xp": 0,
+     "skills": {
+      "one": 40,
+      "shield": 42
+     },
+     "practice": {},
+     "exhaustion": 0,
+     "school": null,
+     "spells": {},
+     "priest": {
+      "name": "Мелиокс",
+      "base": 10,
+      "energy": 10,
+      "sense": 0,
+      "calls": 0,
+      "visit": -1,
+      "history": [],
+      "free": false
+     }
+    }
+   },
+   "tan": {
+    "status": "В строю",
+    "canMove": false,
+    "healthLabel": "В строю",
+    "role": "Дварф · командир 12-го хирда",
+    "progress": {
+     "hp": 30,
+     "stamina": 18,
+     "mana": 0,
+     "level": 1,
+     "xp": 0,
+     "skills": {
+      "two": 64,
+      "shield": 52
+     },
+     "practice": {},
+     "exhaustion": 0,
+     "school": null,
+     "spells": {}
+    }
+   },
+   "bronn": {
+    "status": "В строю",
+    "canMove": false,
+    "healthLabel": "В строю",
+    "role": "Дварф · жрец Предков",
+    "progress": {
+     "hp": 20,
+     "stamina": 12,
+     "mana": 0,
+     "level": 1,
+     "xp": 0,
+     "skills": {},
+     "practice": {},
+     "exhaustion": 0,
+     "school": null,
+     "spells": {},
+     "priest": {
+      "name": "Предки",
+      "base": 10,
+      "energy": 10,
+      "sense": 0,
+      "calls": 0,
+      "visit": -1,
+      "history": [],
+      "free": false
+     }
+    }
+   },
+   "pyrokar": {
+    "status": "В строю",
+    "canMove": false,
+    "healthLabel": "В строю",
+    "role": "Маг Огня · наставник Ксанда",
+    "progress": {
+     "hp": 18,
+     "stamina": 16,
+     "mana": 16,
+     "level": 1,
+     "xp": 0,
+     "skills": {},
+     "practice": {},
+     "exhaustion": 0,
+     "school": {
+      "id": "fire",
+      "xp": 0,
+      "talents": 0
+     },
+     "spells": {
+      "fire": {
+       "xp": 0,
+       "boost": 0
+      }
+     }
+    }
+   },
+   "xand": {
+    "status": "Истощён",
+    "canMove": false,
+    "healthLabel": "Усталость",
+    "role": "Ученик Пирокара"
+   }
+  },
+  "party": [
+   "celestina"
+  ],
+  "followers": {},
+  "quests": {},
+  "resources": {
+   "faith": 3,
+   "unity": 3,
+   "frost": 0,
+   "gold": 35,
+   "ancestorReputation": null
+  },
+  "story": {
+   "tags": {
+    "C": 0,
+    "G": 0,
+    "D": 0
+   },
+   "flags": {},
+   "losses": []
+  },
+  "episodeIndex": 0,
+  "currentEpisode": null,
+  "currentBattleId": null,
+  "currentTarget": null,
+  "dialogueId": null,
+  "tutorial": {
+   "id": "healing",
+   "step": 0,
+   "visible": true
+  },
+  "journal": [],
+  "seen": {},
+  "done": [],
+  "phase": "world",
+  "positions": {
+   "charles_room": {
+    "x": 0,
+    "y": 0,
+    "dir": 1
+   }
+  },
+  "log": [],
+  "volume": 0.28,
+  "zoom": 1,
+  "uiTab": "status",
+  "sceneReturn": null,
+  "lastNotice": "",
+  "receipts": {},
+  "visit": 1,
+  "pack": {
+   "next": 8,
+   "items": [
+    {
+     "id": "bread",
+     "uid": "it1",
+     "owner": "shared",
+     "slot": ""
+    },
+    {
+     "id": "suit_charles",
+     "uid": "it2",
+     "owner": "charles",
+     "slot": "armor"
+    },
+    {
+     "id": "suit_katarina",
+     "uid": "it3",
+     "owner": "katarina",
+     "slot": "armor"
+    },
+    {
+     "id": "suit_tan",
+     "uid": "it4",
+     "owner": "tan",
+     "slot": "armor"
+    },
+    {
+     "id": "suit_celestina",
+     "uid": "it5",
+     "owner": "celestina",
+     "slot": "armor"
+    },
+    {
+     "id": "suit_bronn",
+     "uid": "it6",
+     "owner": "bronn",
+     "slot": "armor"
+    },
+    {
+     "id": "suit_pyrokar",
+     "uid": "it7",
+     "owner": "pyrokar",
+     "slot": "armor"
+    }
+   ]
+  },
+  "talk": null
+ }
+}

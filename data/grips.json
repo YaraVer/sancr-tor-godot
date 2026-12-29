@@ -1,0 +1,110 @@
+{
+ "sword": {
+  "width": 14,
+  "height": 49,
+  "pivot": [
+   0.5,
+   0.82
+  ],
+  "rest": 26,
+  "attack": 63,
+  "guard": 12,
+  "second": 0
+ },
+ "greatsword": {
+  "width": 22,
+  "height": 62,
+  "pivot": [
+   0.5,
+   0.68
+  ],
+  "rest": 39,
+  "attack": 66,
+  "guard": 21,
+  "second": 10
+ },
+ "axe": {
+  "width": 21,
+  "height": 40,
+  "pivot": [
+   0.28,
+   0.8
+  ],
+  "rest": 21,
+  "attack": 53,
+  "guard": 12,
+  "second": 0
+ },
+ "hammer": {
+  "width": 24,
+  "height": 39,
+  "pivot": [
+   0.5,
+   0.75
+  ],
+  "rest": 20,
+  "attack": 58,
+  "guard": 14,
+  "second": 0
+ },
+ "dagger": {
+  "width": 10,
+  "height": 27,
+  "pivot": [
+   0.5,
+   0.78
+  ],
+  "rest": 27,
+  "attack": 73,
+  "guard": 11,
+  "second": 0
+ },
+ "spear": {
+  "width": 9,
+  "height": 79,
+  "pivot": [
+   0.5,
+   0.63
+  ],
+  "rest": 16,
+  "attack": 75,
+  "guard": 7,
+  "second": 0
+ },
+ "bow": {
+  "width": 14,
+  "height": 61,
+  "pivot": [
+   0.32,
+   0.49
+  ],
+  "rest": 9,
+  "attack": 0,
+  "guard": 3,
+  "second": 0
+ },
+ "crossbow": {
+  "width": 33,
+  "height": 39,
+  "pivot": [
+   0.5,
+   0.78
+  ],
+  "rest": 49,
+  "attack": 80,
+  "guard": 40,
+  "second": 0
+ },
+ "shield": {
+  "width": 22,
+  "height": 34,
+  "pivot": [
+   0.5,
+   0.49
+  ],
+  "rest": 6,
+  "attack": 9,
+  "guard": 0,
+  "second": 0
+ }
+}

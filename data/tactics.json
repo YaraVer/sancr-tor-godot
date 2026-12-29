@@ -1,0 +1,175 @@
+{
+ "note": "Настройки баланса 3.4. Числа и варианты действий не фиксируют авторский канон.",
+ "ap": 2,
+ "steps": 3,
+ "ranks": [
+  0,
+  40,
+  60,
+  85
+ ],
+ "rankNames": [
+  "Новичок",
+  "Ветеран",
+  "Мастер",
+  "Чемпион"
+ ],
+ "spellThresholds": [
+  0,
+  100,
+  300,
+  600,
+  1000
+ ],
+ "schoolThresholds": [
+  0,
+  500,
+  1200,
+  2100,
+  3200
+ ],
+ "families": {
+  "one": "Одноручное",
+  "two": "Двуручное",
+  "pole": "Древковое",
+  "bow": "Луки и арбалеты",
+  "shield": "Щиты"
+ },
+ "heroes": {
+  "charles": {
+   "role": "Командир",
+   "hp": 22,
+   "power": 5,
+   "armor": 2,
+   "strength": 1,
+   "stamina": 14,
+   "skills": {
+    "one": 45,
+    "shield": 40
+   }
+  },
+  "katarina": {
+   "role": "Боевая сестра",
+   "hp": 20,
+   "power": 5,
+   "armor": 2,
+   "strength": 1,
+   "stamina": 14,
+   "skills": {
+    "one": 40,
+    "shield": 42
+   }
+  },
+  "tan": {
+   "role": "Тяжёлый боец",
+   "hp": 30,
+   "power": 7,
+   "armor": 4,
+   "strength": 2,
+   "stamina": 18,
+   "skills": {
+    "two": 64,
+    "shield": 52
+   }
+  },
+  "celestina": {
+   "role": "Паладин · целитель",
+   "hp": 26,
+   "power": 6,
+   "armor": 3,
+   "strength": 1,
+   "stamina": 15,
+   "skills": {
+    "one": 50,
+    "shield": 44
+   }
+  },
+  "bronn": {
+   "role": "Жрец Предков",
+   "hp": 20,
+   "power": 5,
+   "armor": 3,
+   "strength": 1,
+   "stamina": 12,
+   "skills": {}
+  },
+  "pyrokar": {
+   "role": "Маг Огня",
+   "hp": 18,
+   "power": 4,
+   "armor": 2,
+   "strength": 0,
+   "stamina": 16,
+   "mana": 16,
+   "skills": {},
+   "school": "fire",
+   "resist": {
+    "fire": 20
+   }
+  }
+ },
+ "objectives": {
+  "patrol_road_battle": {
+   "goal": "Освободите дорогу для телеги с двумя бочонками",
+   "next": "hall_1f",
+   "type": "cargo",
+   "cargo": [
+    1,
+    4
+   ]
+  },
+  "cauldron_hall": {
+   "goal": "Одолейте Бледных Стражей. У котла действует скверна",
+   "next": "nextEpisode",
+   "type": "defeat",
+   "hazard": [
+    4,
+    3
+   ],
+   "damage": "necrotic"
+  },
+  "reagent_hall": {
+   "goal": "Подойдите к реагентам и обезвредьте их. Удержите проход до 4-го раунда или победите стражей",
+   "next": "nextEpisode",
+   "type": "secure",
+   "reach": [
+    5,
+    4
+   ],
+   "round": 4,
+   "hazard": [
+    5,
+    4
+   ],
+   "damage": "fire"
+  }
+ },
+ "devotion": [
+  0,
+  20,
+  40,
+  60,
+  80
+ ],
+ "tiers": [
+  "Без внимания",
+  "Знак присутствия",
+  "Ответ",
+  "Постоянное благоволение",
+  "Особое благословение"
+ ],
+ "traditions": {
+  "katarina": {
+   "name": "Мелиокс",
+   "energy": 10
+  },
+  "celestina": {
+   "name": "Мелиокс",
+   "energy": 12
+  },
+  "bronn": {
+   "name": "Предки",
+   "energy": 10
+  }
+ }
+}
